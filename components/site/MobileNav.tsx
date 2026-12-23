@@ -6,7 +6,6 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { AccountArea } from "@/components/AccountArea";
 
 export function MobileNav({ items }: { items: { label: string; href: string }[] }) {
   const [open, setOpen] = useState(false);
@@ -45,7 +44,6 @@ export function MobileNav({ items }: { items: { label: string; href: string }[] 
               </Link>
             ))}
           </nav>
-          <AccountArea layout="list" />
         </div>
       ) : null}
     </div>

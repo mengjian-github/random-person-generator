@@ -780,3 +780,50 @@ details.rp-json {
   }
 }
 
+
+/* ---------- chrome edge + phone fixes ---------- */
+.site-header-inner,
+.site-footer-inner {
+  width: 100%;
+  max-width: var(--rp-edge);
+  margin-inline: auto;
+  padding-inline: clamp(16px, 4vw, 32px);
+}
+.site-header-inner > * {
+  min-width: 0;
+}
+.site-brand {
+  min-width: 0;
+}
+.site-brand-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.site-nav {
+  flex: none;
+}
+.site-mobile-nav {
+  flex: none;
+}
+.site-menu-icon,
+.site-menu-icon span {
+  width: 16px;
+  min-width: 0;
+}
+.site-footer-smallprint {
+  width: 100%;
+  max-width: var(--rp-edge);
+  margin-inline: auto;
+  padding-inline: clamp(16px, 4vw, 32px);
+}
+.site-footer-group h2 {
+  font-family: "Karla", system-ui, sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--rp-muted, #5b5f6b);
+  margin: 0 0 10px;
+}

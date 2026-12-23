@@ -204,7 +204,7 @@ export function profilesToCsv(profiles: Profile[]): string {
 }
 
 export function profilesToJson(profiles: Profile[]): string {
-  return JSON.stringify({ seed: profiles[0]?.seed ?? "", count: profiles.length, profiles }, null, 2);
+  return JSON.stringify(profiles, null, 2);
 }
 
 /**

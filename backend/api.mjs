@@ -311,6 +311,25 @@ export async function handleApiRequest(request, env, ctx) {
 
   if (path === "/api/_site/contact" && method === "POST") return await contactPost(request, env);
 
+  if (path === "/api/_site/events" && method === "POST") {
+    try {
+      const body = await request.json();
+      if (body && typeof body.name === "string" && body.name.length <= 100) {
+        // Aggregate mode: sid and attempt_id are dropped, never stored.
+        const { name, path: eventPath, props } = body;
+        const clean = props && typeof props === "object" ? { ...props } : {};
+        delete clean.sid;
+        delete clean.attempt_id;
+        await env.DB.prepare(
+          "INSERT INTO shipsite_events (name, path, props_json) VALUES (?, ?, ?)"
+        ).bind(name, String(eventPath || ""), JSON.stringify(clean)).run();
+      }
+      return json({ ok: true });
+    } catch {
+      return json({ ok: true });
+    }
+  }
+
   if (path.startsWith("/api/")) {
     return json({ ok: false, error: "not_found", message: "No such API route." }, 404);
   }

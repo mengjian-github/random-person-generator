@@ -50,5 +50,15 @@
     "@type": "WebPage",
     "name": "Contact",
     "url": "https://random-person-generator.com/contact/"
-  }
+  },
+  "faq": [
+    {
+      "question": "How fast do you reply?",
+      "answer": "Usually within a couple of days. Billing and privacy requests are handled before feature suggestions, because they concern money and your data."
+    },
+    {
+      "question": "Is the form the only way in?",
+      "answer": "Yes — it is the one monitored channel, and every message lands with the site's owner, who answers by email."
+    }
+  ]
 }

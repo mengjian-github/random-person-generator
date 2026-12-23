@@ -7,50 +7,32 @@
     {
       "label": "Buy Starter Pack — $4.99",
       "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "starter-pack",
-      "provider": "stripe"
+      "primary": false
     },
     {
       "label": "Get Pro — $8/mo",
       "href": "/pricing/",
-      "primary": true,
-      "action": "checkout",
-      "product": "pro",
-      "provider": "stripe"
+      "primary": true
     },
     {
       "label": "Get Pro yearly — $80/yr",
       "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "pro-annual",
-      "provider": "stripe"
+      "primary": false
     },
     {
       "label": "Get Studio — $20/mo",
       "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "studio",
-      "provider": "stripe"
+      "primary": false
     },
     {
       "label": "Get Studio yearly — $200/yr",
       "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "studio-annual",
-      "provider": "stripe"
+      "primary": false
     },
     {
       "label": "Buy Studio Pack — $9.99",
       "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "studio-pack",
-      "provider": "stripe"
+      "primary": false
     }
   ],
   "sections": [
@@ -65,11 +47,11 @@
         },
         {
           "title": "Starter Pack — $4.99 once",
-          "body": "One purchase, no subscription: 40 profile cards you can use whenever you like — they never expire. Generate up to 10 cards per run, export CSV, JSON and avatar PNG, keep your cards on your account after sign-in. For one novel or one round of test data."
+          "body": "One purchase, no subscription: 40 profile cards you can use whenever you like — they never expire. Generate up to 10 cards per run, export CSV, JSON and avatar PNG, keep your cards on your account after sign-in. Sized for one novel or one round of test data."
         },
         {
           "title": "Pro — $8/month",
-          "body": "For writers and game masters who open new characters every week: up to 150 cards a month, up to 50 in one run. Includes the batch panel with preview table, custom field templates you save and reuse, and one-click ZIP export of cards, CSV, JSON and avatar PNGs. $8/month, cancel anytime."
+          "body": "For writers and game masters who open new characters every week: up to 150 cards a month, up to 50 in one run. Includes the batch panel with preview table, custom field templates you save and reuse, and one-click ZIP export of cards, CSV, JSON and avatar PNGs. Cancel anytime."
         },
         {
           "title": "Pro yearly — $6.67 /mo",
@@ -179,7 +161,7 @@
     {
       "id": "trust",
       "title": "Verified payment methods",
-      "body": "All checkout runs through Stripe."
+      "body": "All checkout runs through Stripe, so your card details never touch this site's servers. Subscriptions renew on the same day each month or year until you cancel, and one-off packs never renew at all."
     }
   ],
   "schema": {
@@ -262,5 +244,31 @@
         ]
       }
     ]
-  }
+  },
+  "faq": [
+    {
+      "question": "Can I use the generator without paying?",
+      "answer": "Yes. The generator on the home page is free with no sign-up: one complete profile card at a time, with CSV, JSON and avatar PNG downloads. Nothing about the card itself is cut down on the free tier."
+    },
+    {
+      "question": "What happens when I reach a limit?",
+      "answer": "Signed-in free accounts keep up to 50 cards a month; the count resets at the start of the next month and generation continues free. A pack's cards never expire, and Pro or Studio simply renew until you cancel."
+    },
+    {
+      "question": "How do I cancel a subscription?",
+      "answer": "Cancel from your account's billing portal, or write to us through the contact form. You keep everything your plan allows until the end of the period you have already paid for."
+    },
+    {
+      "question": "Do the packs expire?",
+      "answer": "No. Starter Pack (40 cards) and Studio Pack (80 cards) are one-off purchases: the cards stay available on your account until you have used them, whenever that is."
+    },
+    {
+      "question": "Which payment methods do you take?",
+      "answer": "Checkout runs on Stripe and takes major cards, Apple Pay, Google Pay and Link. This site never sees your card details."
+    },
+    {
+      "question": "Can I get a refund?",
+      "answer": "Refunds and cancellations follow the refund policy page, which spells out when a charge can be returned and how to ask."
+    }
+  ]
 }

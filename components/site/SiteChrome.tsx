@@ -1,26 +1,36 @@
+"use client";
+
 // The site's shared chrome: one header and one footer every page renders.
 // The look is this site's own (the warm-paper casting-desk recipe in
-// components/native/recipe-styles.ts and app/globals.css); the words come from
-// lib/site-config.json (nav, footerGroups, footerNote). SiteEvents is mounted
-// here so measurement runs on every page.
+// components/native/recipe-styles.ts and app/globals.css); the words come
+// from the site config passed as `config` (nav, footerGroups, footerNote).
+// SiteEvents is mounted here so measurement runs on every page.
 
 import Link from "next/link";
-import { siteConfig } from "@/lib/site-config";
-import { AccountArea } from "@/components/AccountArea";
+import { usePathname } from "next/navigation";
 import { SiteEvents } from "@/components/SiteEvents";
 import { MobileNav } from "./MobileNav";
+import { siteConfig, type SiteConfig } from "@/lib/site-config";
 
-const nav = siteConfig.nav;
-const footerGroups = siteConfig.footerGroups ?? [];
-const note = siteConfig.footerNote ?? null;
-
-export function SiteHeader({ route = "/" }: { route?: string }) {
-  const here = route.length > 1 ? route : "/";
+export function SiteHeader({
+  config = siteConfig,
+  currentPath,
+  route,
+}: {
+  config?: SiteConfig;
+  currentPath?: string;
+  route?: string;
+}) {
+  const pathname = usePathname();
+  const here = currentPath ?? route ?? (pathname || "/");
+  const nav = config.nav ?? [];
   return (
     <header className="site-header">
       <div className="site-header-inner">
         <Link href="/" className="site-brand" aria-label="Random Person Generator — home">
-          <img src={siteConfig.brandLogo ?? "/brand/logo.svg"} alt="" width={30} height={30} className="site-brand-mark" />
+          {config.brandLogo ? (
+            <img src={config.brandLogo} alt="" width={34} height={34} className="brand-logo site-brand-mark" />
+          ) : null}
           <span className="site-brand-name">Random Person Generator</span>
         </Link>
         <nav className="site-nav" aria-label="Site">
@@ -33,22 +43,23 @@ export function SiteHeader({ route = "/" }: { route?: string }) {
             );
           })}
         </nav>
-        <div className="site-header-account">
-          <AccountArea />
-        </div>
         <MobileNav items={nav} />
       </div>
     </header>
   );
 }
 
-export function SiteFooter() {
+export function SiteFooter({ config = siteConfig }: { config?: SiteConfig }) {
+  const footerGroups = config.footerGroups ?? [];
+  const note = config.footerNote ?? null;
   return (
     <footer className="site-footer">
       <SiteEvents />
       <div className="site-footer-inner">
         <div className="site-footer-brand">
-          <img src={siteConfig.brandLogo ?? "/brand/logo.svg"} alt="" width={26} height={26} className="site-brand-mark" />
+          {config.brandLogo ? (
+            <img src={config.brandLogo} alt="" width={26} height={26} className="site-brand-mark" />
+          ) : null}
           <p className="site-footer-name">Random Person Generator</p>
           {note ? <p className="site-footer-note">{note}</p> : null}
         </div>

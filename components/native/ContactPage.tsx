@@ -66,6 +66,26 @@ export default function ContactPage() {
           );
         })}
 
+        {(() => {
+          const faq = (contact as { faq?: { question: string; answer: string }[] }).faq ?? [];
+          if (faq.length === 0) return null;
+          return (
+            <section id="faq" className="rp-section rp-section-alt">
+              <div className="rp-shell rp-prose-block">
+                <h2>Questions about this form</h2>
+                <dl className="rp-faq">
+                  {faq.map((item) => (
+                    <div key={item.question} className="rp-faq-item">
+                      <dt>{item.question}</dt>
+                      <dd><Body text={item.answer} /></dd>
+                    </div>
+                  ))}
+                </dl>
+              </div>
+            </section>
+          );
+        })()}
+
         <section className="rp-closing">
           <div className="rp-shell rp-closing-inner">
             {contact.ctas.map((cta) =>
