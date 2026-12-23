@@ -1,0 +1,45 @@
+{
+  "title": "Privacy Policy — Random Person Generator",
+  "description": "What this site collects and what it does not: generation runs in your browser, accounts hold your email and saved cards, payments stay with Stripe.",
+  "h1": "Privacy Policy",
+  "heroText": "This page explains what information this site collects, where it is kept, and how to have it deleted.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "what-the-tool-sends-nowhere",
+      "title": "What the tool sends nowhere",
+      "body": "Generating a profile card happens entirely in your browser. The names, bios and avatars the tool makes, and the files you export, never leave your device unless you choose to save a card to your account."
+    },
+    {
+      "id": "what-we-store",
+      "title": "What we store",
+      "body": "If you sign in with Google, we keep your account email and the cards you save, so you can find them again on another device. They are kept while your account is open and deleted when you ask us to close it."
+    },
+    {
+      "id": "payments",
+      "title": "Payments",
+      "body": "Purchases go through Stripe's hosted checkout. Your payment details are held by Stripe and are never sent to or stored by this site; we receive only a record that a purchase happened."
+    },
+    {
+      "id": "cookies",
+      "title": "Cookies",
+      "body": "This site uses no advertising or tracking cookies. The only cookies are the ones sign-in and checkout need to work. Clearing this site's cookies in your browser ends both."
+    },
+    {
+      "id": "your-rights",
+      "title": "Your rights and how to use them",
+      "body": "You can ask what we hold about you, ask for a copy, or ask us to delete it. Write through the form on the [contact page](/contact/) and include the email you signed in with, and we will act on the request."
+    },
+    {
+      "id": "who-runs-this",
+      "title": "Who runs this site",
+      "body": "Random Person Generator is an independent site run by its owner, and it is not affiliated with any other tool or brand it may mention. Questions about this policy go through the [contact form](/contact/) too."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Privacy Policy",
+    "url": "https://random-person-generator.com/privacy/"
+  }
+}

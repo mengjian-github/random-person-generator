@@ -1,0 +1,16 @@
+{
+  "name": "Random Person Generator",
+  "short_name": "Random Person Generator",
+  "description": "Generate free random people with original avatars — name, age, job, interests and a short bio. Runs in your browser, no sign-up. Copy or export CSV, JSON and PNG.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#f2ecdd",
+  "theme_color": "#f2ecdd",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any"
+    }
+  ]
+}

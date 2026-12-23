@@ -1,0 +1,266 @@
+{
+  "title": "Pricing — Random Person Generator",
+  "description": "Free cards stay free. Plans for writers, game masters and teams who need batches: one-off packs from $4.99, Pro at $8/month, Studio at $20/month.",
+  "h1": "Random Person Generator pricing",
+  "heroText": "The free generator on our home page stays free for everyone. These plans are for people who turn out characters every week and want bigger batches, reusable field templates and one-file ZIP exports.",
+  "ctas": [
+    {
+      "label": "Buy Starter Pack — $4.99",
+      "href": "/pricing/",
+      "primary": false,
+      "action": "checkout",
+      "product": "starter-pack",
+      "provider": "stripe"
+    },
+    {
+      "label": "Get Pro — $8/mo",
+      "href": "/pricing/",
+      "primary": true,
+      "action": "checkout",
+      "product": "pro",
+      "provider": "stripe"
+    },
+    {
+      "label": "Get Pro yearly — $80/yr",
+      "href": "/pricing/",
+      "primary": false,
+      "action": "checkout",
+      "product": "pro-annual",
+      "provider": "stripe"
+    },
+    {
+      "label": "Get Studio — $20/mo",
+      "href": "/pricing/",
+      "primary": false,
+      "action": "checkout",
+      "product": "studio",
+      "provider": "stripe"
+    },
+    {
+      "label": "Get Studio yearly — $200/yr",
+      "href": "/pricing/",
+      "primary": false,
+      "action": "checkout",
+      "product": "studio-annual",
+      "provider": "stripe"
+    },
+    {
+      "label": "Buy Studio Pack — $9.99",
+      "href": "/pricing/",
+      "primary": false,
+      "action": "checkout",
+      "product": "studio-pack",
+      "provider": "stripe"
+    }
+  ],
+  "sections": [
+    {
+      "id": "plans",
+      "title": "Plans",
+      "body": "One free tier, two subscriptions and two one-off packs. Every paid tier unlocks a batch panel with a preview table, and you can cancel a subscription any time.",
+      "items": [
+        {
+          "title": "Free — $0",
+          "body": "Generate one complete profile card at a time in your browser, no sign-up, no watermark. Copy the card or download CSV, JSON and avatar PNG. After one Google sign-in you can keep up to 50 cards a month on your account."
+        },
+        {
+          "title": "Starter Pack — $4.99 once",
+          "body": "One purchase, no subscription: 40 profile cards you can use whenever you like — they never expire. Generate up to 10 cards per run, export CSV, JSON and avatar PNG, keep your cards on your account after sign-in. For one novel or one round of test data."
+        },
+        {
+          "title": "Pro — $8/month",
+          "body": "For writers and game masters who open new characters every week: up to 150 cards a month, up to 50 in one run. Includes the batch panel with preview table, custom field templates you save and reuse, and one-click ZIP export of cards, CSV, JSON and avatar PNGs. $8/month, cancel anytime."
+        },
+        {
+          "title": "Pro yearly — $6.67 /mo",
+          "body": "Billed $80 yearly — the price of ten months, two months free, saving 17% against paying monthly."
+        },
+        {
+          "title": "Studio — $20/month",
+          "body": "For developers building test data and hosts casting a whole season: up to 500 cards a month, up to 100 in one run, everything in Pro included — batch panel, custom field templates, ZIP export."
+        },
+        {
+          "title": "Studio yearly — $16.67 /mo",
+          "body": "Billed $200 yearly — the price of ten months, two months free, saving 17% against paying monthly."
+        },
+        {
+          "title": "Studio Pack — $9.99 once",
+          "body": "One purchase, no subscription: 80 profile cards that never expire, with batches of up to 10 cards per run and CSV, JSON and avatar PNG exports. Same per-card price as Starter Pack, twice the cards."
+        },
+        {
+          "title": "Payment",
+          "body": "Checkout runs on Stripe and takes card, Apple Pay, Google Pay and Link. Refunds and cancellations are set out on the [refund policy](/refund/)."
+        }
+      ]
+    },
+    {
+      "id": "comparison",
+      "title": "What differs between the plans",
+      "body": "Every plan makes the same quality of card. The table below is everything else that changes.",
+      "table": {
+        "caption": "Plan features compared",
+        "columns": [
+          "Feature",
+          "Free",
+          "Packs",
+          "Pro",
+          "Studio"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Cards per run",
+              "1",
+              "10",
+              "50",
+              "100"
+            ],
+            "status": "working"
+          },
+          {
+            "cells": [
+              "Custom field templates",
+              "No",
+              "No",
+              "Yes",
+              "Yes"
+            ],
+            "status": "working"
+          },
+          {
+            "cells": [
+              "One-click ZIP export",
+              "No",
+              "No",
+              "Yes",
+              "Yes"
+            ],
+            "status": "working"
+          },
+          {
+            "cells": [
+              "Batch panel with preview table",
+              "No",
+              "No",
+              "Yes",
+              "Yes"
+            ],
+            "status": "working"
+          },
+          {
+            "cells": [
+              "Cards kept on your account",
+              "50/month after sign-in",
+              "After sign-in",
+              "150/month",
+              "500/month"
+            ],
+            "status": "working"
+          },
+          {
+            "cells": [
+              "When they run out",
+              "Free again next month",
+              "Buy another pack",
+              "Renews or cancel",
+              "Renews or cancel"
+            ],
+            "status": "working"
+          }
+        ],
+        "lastCheckedAt": "2026-12-24"
+      }
+    },
+    {
+      "id": "faq",
+      "title": "Billing questions",
+      "body": "The billing rules in one place; the refund policy page has the details."
+    },
+    {
+      "id": "trust",
+      "title": "Verified payment methods",
+      "body": "All checkout runs through Stripe."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Random Person Generator",
+        "url": "https://random-person-generator.com/pricing/",
+        "applicationCategory": "UtilityApplication",
+        "operatingSystem": "Web",
+        "offers": [
+          {
+            "@type": "Offer",
+            "name": "Starter Pack",
+            "price": "4.99",
+            "priceCurrency": "USD",
+            "description": "One-time purchase: 40 profile cards, never expire, batches of up to 10"
+          },
+          {
+            "@type": "Offer",
+            "name": "Pro",
+            "price": "8.00",
+            "priceCurrency": "USD",
+            "description": "Monthly subscription: 150 cards a month, up to 50 per run, templates and ZIP export",
+            "priceSpecification": {
+              "@type": "UnitPriceSpecification",
+              "price": "8.00",
+              "priceCurrency": "USD",
+              "billingDuration": 1,
+              "billingIncrement": 1,
+              "unitCode": "MON"
+            }
+          },
+          {
+            "@type": "Offer",
+            "name": "Pro yearly",
+            "price": "80.00",
+            "priceCurrency": "USD",
+            "description": "Yearly subscription: same entitlements as Pro monthly"
+          },
+          {
+            "@type": "Offer",
+            "name": "Studio",
+            "price": "20.00",
+            "priceCurrency": "USD",
+            "description": "Monthly subscription: 500 cards a month, up to 100 per run"
+          },
+          {
+            "@type": "Offer",
+            "name": "Studio yearly",
+            "price": "200.00",
+            "priceCurrency": "USD",
+            "description": "Yearly subscription: same entitlements as Studio monthly"
+          },
+          {
+            "@type": "Offer",
+            "name": "Studio Pack",
+            "price": "9.99",
+            "priceCurrency": "USD",
+            "description": "One-time purchase: 80 profile cards, never expire"
+          }
+        ]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://random-person-generator.com/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Pricing",
+            "item": "https://random-person-generator.com/pricing/"
+          }
+        ]
+      }
+    ]
+  }
+}

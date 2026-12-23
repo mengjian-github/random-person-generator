@@ -1,0 +1,11 @@
+{
+  "available": [
+    "/images/entities/cards-per-run.svg",
+    "/images/entities/custom-field-templates.svg",
+    "/images/entities/one-click-zip-export.svg",
+    "/images/entities/batch-panel-with-preview-table.svg",
+    "/images/entities/cards-kept-on-your-account.svg",
+    "/images/entities/when-they-run-out.svg"
+  ],
+  "missing": []
+}

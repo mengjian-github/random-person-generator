@@ -1,0 +1,51 @@
+{
+  "title": "Cookies Policy — Random Person Generator",
+  "description": "How Random Person Generator uses cookies and browser storage: what stays on your device, what payment needs, and what we never set.",
+  "h1": "Cookies Policy",
+  "heroText": "Random Person Generator is built to keep your data on your device. This page lists what the site stores in your browser, what it never stores, and how payment providers fit in.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "local-storage",
+      "title": "What stays in your browser",
+      "body": "The generator keeps your working session on your own device: your current seed, the fields you chose to lock, and your tool preferences such as batch size. This is local browser storage, not a cookie we read back, and clearing your browser data removes it. No profile you generate is sent to or kept on our servers."
+    },
+    {
+      "id": "essential",
+      "title": "Cookies the site may set",
+      "body": "We set only what the site needs to work: a basic preference cookie if your browser does not support local storage, and session cookies used during checkout so a purchase completes correctly. These are essential cookies; the site builds no advertising profile of you."
+    },
+    {
+      "id": "payment-providers",
+      "title": "Payments",
+      "body": "Paid plans are handled by Stripe. During checkout Stripe may set its own cookies for fraud prevention and payment security under its own policies. We do not receive advertising identifiers from Stripe or anyone else."
+    },
+    {
+      "id": "no-tracking",
+      "title": "What we do not use",
+      "body": "No advertising cookies, no cross-site trackers, no analytics that follow you to other sites. If that ever changes, this page and the [Privacy Policy](/privacy/) will say so first. Questions go through the form on the [contact page](/contact/)."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Random Person Generator",
+            "item": "https://random-person-generator.com/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Cookies Policy",
+            "item": "https://random-person-generator.com/cookies/"
+          }
+        ]
+      }
+    ]
+  }
+}

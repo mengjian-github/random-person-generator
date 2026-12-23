@@ -1,0 +1,54 @@
+{
+  "title": "Contact — Random Person Generator",
+  "description": "Write to the team behind Random Person Generator through the message form: wrong-looking results, missing options, billing or privacy questions.",
+  "h1": "Contact",
+  "heroText": "Use the message form on this page for anything about the generator or your account. Every message goes to the site's owner, and you will get a reply by email.",
+  "ctas": [
+    {
+      "label": "Back to the generator",
+      "href": "/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-to-write",
+      "title": "What you can write about",
+      "body": "Common reasons people get in touch:",
+      "items": [
+        {
+          "title": "A result that looks wrong",
+          "body": "A name, age or bio that does not hold together, or an export that opens badly."
+        },
+        {
+          "title": "A missing option",
+          "body": "A field, format or batch size you wish the tool had."
+        },
+        {
+          "title": "A plan or billing question",
+          "body": "Anything about the packs, subscriptions or a charge."
+        },
+        {
+          "title": "A privacy request",
+          "body": "Deleting your account or the cards saved on it."
+        }
+      ]
+    },
+    {
+      "id": "what-to-include",
+      "title": "What to include",
+      "body": "The more you tell us, the faster we can act. For a wrong-looking result, include the seed shown on the card, what you entered and what you expected instead. For a billing question, include the date and amount of the charge. For a privacy request, include the email you signed in with."
+    },
+    {
+      "id": "what-we-cannot-help-with",
+      "title": "What we cannot help with",
+      "body": "This site only makes fictional people, so we cannot provide real individuals' details, identity documents or photographs of real faces, and we do not remove real people's information from anywhere. We also cannot give legal advice on how you use the profiles you generate."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Contact",
+    "url": "https://random-person-generator.com/contact/"
+  }
+}

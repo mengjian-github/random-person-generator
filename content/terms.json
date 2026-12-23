@@ -1,0 +1,66 @@
+{
+  "title": "Terms of Service — Random Person Generator",
+  "description": "The terms that govern your use of Random Person Generator: what the tool produces, what you may do with it, and how paid plans work.",
+  "h1": "Terms of Service",
+  "heroText": "These terms cover Random Person Generator, the free fictional profile tool at random-person-generator.com, and any paid plan you buy here. By using the site you agree to them.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "service",
+      "title": "What the service does",
+      "body": "Random Person Generator creates fictional adult profiles for writing, design and development work. Each profile card carries a name, an age band, an occupation, interests, a short bio and an original illustrated avatar drawn by the site's own code. The profiles are invented on the spot; they describe no real person and are not drawn from real data about anyone. Contact-style fields use example.com addresses so nothing you copy can reach a real inbox."
+    },
+    {
+      "id": "acceptable-use",
+      "title": "How you may use the profiles",
+      "body": "You may use generated profiles in your own fiction, mock-ups, tests and sample datasets, avatars included. You may not present a profile as a real person, use one to deceive anyone, or pass generated example.com details off as working contact information. The tool does not produce identity documents of any kind, and attempts to use it that way breach these terms."
+    },
+    {
+      "id": "exports",
+      "title": "Exports and your data",
+      "body": "Exports you make, including CSV and JSON export files and avatar images, are yours to use under the same rules. Nothing you generate is uploaded or stored on our servers: generation runs in your browser, so your drafts, seed values and lock fields choices stay on your device. See the [Privacy Policy](/privacy/) for what the site itself collects."
+    },
+    {
+      "id": "paid-plans",
+      "title": "Paid plans",
+      "body": "Starter Pack, Pro and Studio plans raise monthly and per-generate card limits beyond the free allowance. Current prices, quotas and billing periods are listed on the [pricing page](/pricing/), which forms part of these terms. Subscriptions renew until cancelled; packs are one-time purchases. Refunds and cancellations are described on the [refund page](/refund/)."
+    },
+    {
+      "id": "disclaimer",
+      "title": "No warranty",
+      "body": "The service is provided as is, without warranties of any kind. Generated content is random by design and may repeat traits, ages or occupations; check any output before you rely on it in published work. We do not guarantee uninterrupted availability of the site."
+    },
+    {
+      "id": "liability",
+      "title": "Liability",
+      "body": "To the fullest extent permitted by law, the site's owner is not liable for indirect or consequential losses arising from your use of the site or the content you generate with it. If a court holds any part of these terms unenforceable, the rest stays in force."
+    },
+    {
+      "id": "changes",
+      "title": "Changes to these terms",
+      "body": "We may update these terms as the service changes, for example when a new export format or plan is added. Questions about the terms go through the message form on the [contact page](/contact/)."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Random Person Generator",
+            "item": "https://random-person-generator.com/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Terms of Service",
+            "item": "https://random-person-generator.com/terms/"
+          }
+        ]
+      }
+    ]
+  }
+}

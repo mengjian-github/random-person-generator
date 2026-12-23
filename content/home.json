@@ -1,0 +1,157 @@
+{
+  "title": "Random Person Generator — Free Profile Cards With Original Avatars",
+  "description": "Generate a free random person: name, age, job, interests, a short bio and an original avatar, ready to copy or export. Runs in your browser, no sign-up.",
+  "h1": "Random Person Generator",
+  "heroText": "The card above is a complete fictional person: name, age band, occupation, interests, a short bio and an original illustrated avatar drawn just for them. It was made in your browser, for free, with no account — press Generate another person and the next one is ready in a second.",
+  "ctas": [
+    {
+      "label": "Generate another person",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "See plans for batches",
+      "href": "/pricing/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "tool",
+      "title": "What you get on every card",
+      "body": "Each card is one coherent fictional adult, not random strings. The name fits the age and occupation, the interests fit the person, and the bio ties them together, so you can drop the character into a story, a game session or a mockup without smoothing anything over."
+    },
+    {
+      "id": "how-it-works",
+      "title": "How it works",
+      "body": "Everything happens on this page, in your browser.",
+      "steps": [
+        {
+          "title": "Start from the sample",
+          "body": "A full sample card is on screen the moment you arrive, so you can see exactly what a result looks like before you touch anything."
+        },
+        {
+          "title": "Generate another person",
+          "body": "One press makes a new person: name, age band, occupation, interests, short bio and a matching original avatar."
+        },
+        {
+          "title": "Lock what you like",
+          "body": "Keep the name, reroll everything else. Each card also carries a seed, a short code that reproduces that exact person again later."
+        },
+        {
+          "title": "Copy or export",
+          "body": "Copy the card to your clipboard, or download it as CSV export, JSON and avatar PNG. Contact fields use example.com addresses and numbers, so no real person's details are ever produced."
+        }
+      ]
+    },
+    {
+      "id": "differences",
+      "title": "Not a face site, not an identity database",
+      "body": "Two other kinds of tools rank for searches like this one, and they do a different job. It is worth knowing which one you actually need.",
+      "items": [
+        {
+          "title": "Not a photo generator",
+          "body": "A face-photo generator such as [a face-photo site](https://thispersondoesnotexist.com/) shows one photorealistic face with no name, job or story behind it. Here the avatar is an original illustration and the person comes with a full character profile (read 23 Dec 2026)."
+        },
+        {
+          "title": "Not an identity data site",
+          "body": "Identity-data sites go further: Fake Name Generator's developer page sells API access in credit top-ups from $10 and produces addresses and phone numbers that look real (read 23 Dec 2026). This site deliberately stays fictional and uses example.com placeholder contact fields."
+        },
+        {
+          "title": "Independent",
+          "body": "This site is independent and not affiliated with any of the tools it names."
+        }
+      ]
+    },
+    {
+      "id": "use-cases",
+      "title": "What people use it for",
+      "body": "The same card serves several trades.",
+      "items": [
+        {
+          "title": "Fictional characters for writers",
+          "body": "Need a minor character by tomorrow's chapter? Generate until one clicks, lock the name, and you have a fictional character with an age, a job and a bio you can write from."
+        },
+        {
+          "title": "Non-player characters at the table",
+          "body": "Game masters keep a few spare profiles on hand for the innkeeper the players decide to interrogate. A seed on your notes brings the same person back next session."
+        },
+        {
+          "title": "Mock user data for designers",
+          "body": "Fill a mockup with believable sample people instead of lorem ipsum. Every profile has an occupation, interests and an avatar, so the design reads as real."
+        },
+        {
+          "title": "Test data for developers",
+          "body": "Generate mock user data with unique row IDs and safe CSV quoting, download the CSV export, and seed the test database. Need a whole batch at once? The [paid plans](/pricing/) generate up to 50 or 100 cards per run."
+        },
+        {
+          "title": "Ready when you are",
+          "body": "Scroll back to the card and press Generate another person — your next profile is one click away."
+        }
+      ]
+    },
+    {
+      "id": "faq",
+      "title": "Questions people ask",
+      "body": "Short answers to the things visitors ask before or after their first card."
+    },
+    {
+      "id": "closing",
+      "title": "Ready for your next character?",
+      "body": "The tool is at the top of this page.",
+      "items": [
+        {
+          "title": "Generate another person",
+          "body": "One press, one new fictional character with an original avatar."
+        }
+      ]
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Random Person Generator",
+        "url": "https://random-person-generator.com/",
+        "applicationCategory": "UtilityApplication",
+        "operatingSystem": "Web",
+        "description": "Generates free fictional adult profile cards with name, age band, occupation, interests, short bio and an original illustrated avatar, exportable as CSV, JSON and PNG.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Is this really free?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Generating a profile card, its avatar and the CSV, JSON and PNG downloads all run in your browser and cost nothing, with no sign-up."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Are these real people?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Every profile is a fictional adult, the avatar is an original illustration, and contact fields always use example.com."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is the seed on a card for?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A seed is a short code that reproduces that exact card on any device."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}
