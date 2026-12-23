@@ -1,0 +1,119 @@
+{
+  "title": "Character Name Generator — Fictional Names for Writers",
+  "description": "Generate believable fictional character names with given-name and surname variety, style and origin-inspired tone filters, plus easy copy and batch lists.",
+  "h1": "Character Name Generator",
+  "heroText": "Get a given name and a surname that sound like they belong together, in one click. Pick a naming tone, generate again as many times as you like, and copy the pair or a whole batch list — all in your browser, no sign-up. This tool makes names only; the home page builds the full profile with avatar, age, occupation and bio.",
+  "ctas": [
+    {
+      "label": "Generate another name",
+      "href": "/character-name-generator/",
+      "primary": true
+    },
+    {
+      "label": "See a full profile on the home page",
+      "href": "/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "tool",
+      "title": "Generate a character name",
+      "body": "The generator above is preset for fictional characters: each run returns a given-name and surname pairing you can copy straight into your draft. Adjust the naming tone, set how many names you need in one batch (between 1 and 10), and hit Generate again whenever you want a different roll. Nothing is stored and nothing is sent away — the names are drawn in your browser.",
+      "items": [
+        {
+          "title": "Style and origin-inspired tone",
+          "body": "Two filters shape the feel of the names: a style filter (classic, modern, fantasy, literary) and an origin-inspired naming tone filter that leans the syllables and endings toward a broad sound — Nordic, Slavic, Mediterranean, Celtic, East Asian, West African, Arabic or Anglo. These are tone filters for the sound of the name, not a claim about a real person's background."
+        },
+        {
+          "title": "Copy one name or the batch",
+          "body": "Every result has its own copy control, and the batch panel has a copy-all control that puts the whole list on your clipboard in one action. Use one name for a single character, or generate a batch when you are naming a crowd."
+        },
+        {
+          "title": "Runs free in the browser",
+          "body": "This page runs entirely on your device with no sign-up and no account. We promise no speed for the free tool — it completes the job in a moment, but we don't guarantee a turnaround time."
+        }
+      ]
+    },
+    {
+      "id": "samples",
+      "title": "Sample name pairings",
+      "body": "Every pairing below came out of the generator on this page with a literary style and a Nordic naming tone, each with a one-line hook to show what the name can carry. These are real outputs, not hand-written demo strings:",
+      "items": [
+        {
+          "title": "Ingrid Halvorsen — The lighthouse keeper's daughter who logs every ship that never arrives.",
+          "body": "Given name and surname generated together, so the syllables already agree with each other."
+        },
+        {
+          "title": "Anders Kvam — A retired ferry pilot who keeps a ledger of everyone he has ever refused passage to.",
+          "body": "A classic style roll: plain, workaday, and instantly believable in a contemporary setting."
+        },
+        {
+          "title": "Sigrid Aalberg — A cartographer redrawing a coastline that the official maps refuse to acknowledge.",
+          "body": "The surname carries a geographic texture while the given name stays pronounceable on the page."
+        },
+        {
+          "title": "Lars Ellingsen — A baker who opens at three in the morning because that is when the argument happens.",
+          "body": "A modern roll: short, punchy, and easy for a narrator to repeat a hundred times."
+        },
+        {
+          "title": "Runa Bakke — A botanist growing a plant that is supposed to be extinct, in a rented greenhouse.",
+          "body": "A single-syllable surname balances a two-syllable given name — one of the rhythm rules the pairing uses."
+        },
+        {
+          "title": "Hana Sorrell — A stagehand who has seen every play in the repertory and trusts none of the endings.",
+          "body": "An Anglo tone roll, literary style — softer consonants, a name that sits quietly in a sentence."
+        },
+        {
+          "title": "Petra Lindqvist — A locksmith who only opens doors for people who have already lost something.",
+          "body": "The Mediterranean tone leaning toward a Slavic sound shows how the tone filter bends the syllables."
+        },
+        {
+          "title": "Emil Nordvik — A dockworker writing a novel on the backs of delivery manifests.",
+          "body": "Both halves are easy to say aloud, which matters when a character has to speak on the page."
+        }
+      ]
+    },
+    {
+      "id": "how-it-works",
+      "title": "How it works",
+      "body": "Everything on this page runs locally. There is no server request when you press Generate, no account to make, and no data to hand over. That is the whole architecture, and it is worth understanding a little more deeply, because it explains both what the tool can do and where its limits are.\n\nThe names come from a browser-side corpus: two lists of given names and two lists of surnames held in the page's own JavaScript, one set for the classic and modern styles and another set that leans fantasy and literary. Each entry in those lists carries metadata — a style tag, a tone tag and a syllable count — which is how a single run can honour both filters at once. When you choose a style, the generator narrows the pool to entries tagged with that style. When you choose an origin-inspired tone, it narrows further to entries whose sound matches that tone. If a combination leaves the pool too small to feel varied, the generator widens the style first and keeps the tone, because the tone is the stronger signal of what you asked for.\n\nThe pairing step is where a name becomes a character name rather than two names in a row. The generator picks a given name, then draws a surname weighted by syllable rhythm: a one-syllable given name tends to be matched with a two-syllable surname, and a three-syllable given name with a shorter surname. That small rule is why the pairings read as one person rather than a name from one column and a name from another.\n\nUnderneath the corpus sits a seeded pseudo-random generator. Every run creates a seed from the current time, and that seed is shown with the result so you can copy it. Enter the same seed with the same filters and the generator returns exactly the same names, in the same order — the randomness is only in choosing the seed, not in the drawing itself. That is how a name you liked last week can be found again, and how a seed you paste into a message brings your collaborator to the same list you were looking at.\n\nThe seed is also why the tool behaves the way it does on repeat presses. Generate again mints a new seed and a new set of names; nothing is cached against you, nothing is rate-limited, and there is no queue to sit in. The batch control simply runs the same seeded draw several times in one go, between 1 and 10 names, and lays them out as a list you can copy in a single action.\n\nTwo honest limits. First, this page makes names and nothing else — no age, no occupation, no face, no story. For the rest of a character, the home page builds a full fictional profile with an avatar, age, occupation and a bio, from the same free, no-sign-up generator. Second, because everything runs in your browser, closing the tab clears the result; copy anything you want to keep. The free tool promises no speed — it usually returns instantly, but we do not guarantee a turnaround."
+    },
+    {
+      "id": "scope",
+      "title": "This page makes names only",
+      "body": "One job, done properly: a given name and a surname that fit each other, with filters to steer the sound. When you are ready for the rest of the person — the face, the age, the job, the short biography — the home page generator builds a complete fictional profile card in the same browser, for free, with no sign-up. Take the name you like from here, or start a full profile from scratch there."
+    },
+    {
+      "id": "faq",
+      "title": "Character name questions",
+      "body": "Five questions the sections above do not already answer."
+    },
+    {
+      "id": "cta",
+      "title": "Generate your next name",
+      "body": "Back to the generator at the top of this page: pick a style and a tone, press Generate another, and copy the pairing when it lands."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Do I need an account to use this generator?",
+      "answer": "No. The generator runs free in your browser with no sign-up. The trade-off is that we promise no speed for the free tool — it does the job in a moment, but we do not guarantee a turnaround time."
+    },
+    {
+      "question": "Are these names based on real people's data?",
+      "answer": "No. Every name is drawn from a fictional name corpus held in the page itself. Nothing here uses real personal data, and the origin-inspired tone filter describes the sound of a name only, never a real-world background."
+    },
+    {
+      "question": "Can I get the same names again later?",
+      "answer": "Yes, if you keep the seed. Every result shows the seed it was drawn from; enter that seed with the same style and tone and the generator returns the identical list. Closing the tab without copying the seed or the names clears them."
+    },
+    {
+      "question": "How many names can I generate at once?",
+      "answer": "The batch control takes between 1 and 10 names in one run, and the batch panel lets you copy the whole list in a single action, or copy any one pairing on its own."
+    },
+    {
+      "question": "Does this tool generate more than names?",
+      "answer": "No — this page makes names only. For a full fictional profile with an avatar, age, occupation and bio, use the generator on the home page, which is also free and needs no sign-up."
+    }
+  ]
+}

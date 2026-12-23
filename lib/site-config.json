@@ -210,12 +210,27 @@
       "copyContractRef": "copy:206fbb3b7d2a2c26a1562b2fd9ad319a486b9541c9a01b20a58b3e0386e99aa6",
       "verdict": "not_applicable",
       "lastModified": "2026-12-23"
+    },
+    {
+      "path": "/character-name-generator/",
+      "contentKey": "character-name-generator",
+      "role": "tool_variant",
+      "title": "Character Name Generator — Fictional Names for Writers",
+      "description": "Generate believable fictional character names with given-name and surname variety, style and origin-inspired tone filters, plus easy copy and batch lists.",
+      "index": true,
+      "navLabel": "Character Names",
+      "lastModified": "2026-12-23",
+      "canonical": "/character-name-generator/"
     }
   ],
   "nav": [
     {
       "label": "Generator",
       "href": "/"
+    },
+    {
+      "label": "Character Names",
+      "href": "/character-name-generator/"
     },
     {
       "label": "Pricing",

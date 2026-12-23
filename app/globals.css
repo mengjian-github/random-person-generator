@@ -206,6 +206,100 @@
   align-items: start;
 }
 
+/* ---------- character name generator (native page) ---------- */
+.cng-tool {
+  display: grid;
+  gap: 16px;
+}
+.cng-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: flex-end;
+}
+.cng-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 160px;
+  flex: 1 1 200px;
+}
+.cng-field-label {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+.cng-select {
+  min-height: 44px;
+  padding: 0 12px;
+  font: inherit;
+  color: var(--text);
+  background: var(--surface);
+  border: 1.5px solid var(--line);
+  border-radius: var(--radius);
+}
+.cng-given {
+  min-height: 44px;
+  padding: 0 12px;
+  font: inherit;
+  color: var(--text);
+  background: var(--surface);
+  border: 1.5px solid var(--line);
+  border-radius: var(--radius);
+  flex: 1 1 200px;
+}
+.cng-generate {
+  min-height: 44px;
+  padding: 0 22px;
+}
+.cng-result {
+  border-top: 1px solid var(--line);
+  padding-top: 16px;
+}
+.cng-empty {
+  color: var(--text-muted);
+  font-size: 15px;
+  margin: 0;
+}
+.cng-name-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+.cng-name-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px 14px;
+  padding: 10px 14px;
+  background: var(--surface-alt);
+  border-radius: var(--radius);
+}
+.cng-name-pair {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  font-size: 17px;
+  font-weight: 700;
+}
+.cng-name-meta {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+.cng-seed {
+  font-family: var(--font-mono, monospace);
+  font-size: 12px;
+  color: var(--text-muted);
+}
+.cng-result-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 14px;
+}
+
 /* ---------- profile card ---------- */
 /* ProfileTool's class names (aliases kept together with their rules). */
 .rp-tool-cards {
