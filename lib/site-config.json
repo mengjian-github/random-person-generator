@@ -6,690 +6,315 @@
   "language": "en",
   "locales": [],
   "routes": [
-  {
-    "path": "/",
-    "contentKey": "home",
-    "title": "Random Person Generator — Free Profile Cards With Original Avatars",
-    "description": "Generate a free random person: name, age, job, interests, a short bio and an original avatar, ready to copy or export. Runs in your browser, no sign-up.",
-    "index": true,
-    "canonical": "/",
-    "navLabel": "Random Person Generator",
-    "role": "home",
-    "routeArchetype": "home_tool",
-    "indexPolicy": "index",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/",
-    "coverageMode": "direct_screen",
-    "representativeScreenId": null,
-    "designIrHash": "67c30310714dccf411dd4f5075f191dffe64f3e475ffbe67331be9e12e026ba5",
-    "requiredStates": [
-      "empty",
-      "selected_or_uploaded",
-      "processing",
-      "success",
-      "validation_error",
-      "runtime_error",
-      "reset"
-    ],
-    "requiredActions": [
-      "select_or_upload",
-      "preview_source",
-      "start_or_confirm_processing",
-      "preview_result",
-      "download",
-      "replace_or_reset"
-    ],
-    "copyContractRef": "copy:236ce79525888c6624bbdd45ab7c2219a4559ea4449739dfe0d618f03f85332f",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-23"
-  },
-  {
-    "path": "/pricing/",
-    "contentKey": "pricing",
-    "title": "Pricing — Random Person Generator",
-    "description": "Free cards stay free. Plans for writers, game masters and teams who need batches: one-off packs from $4.99, Pro at $8/month, Studio at $20/month.",
-    "index": true,
-    "canonical": "/pricing/",
-    "navLabel": "Pricing",
-    "role": "pricing",
-    "routeArchetype": "pricing",
-    "indexPolicy": "index",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/pricing/",
-    "coverageMode": "direct_screen",
-    "representativeScreenId": null,
-    "designIrHash": "9494c64a6a07b0bd02eefbdb28535256ec407fea7dcd2e78151a2cbc76f7279d",
-    "requiredStates": [
-      "plans_ready",
-      "checkout_unavailable_or_removed"
-    ],
-    "requiredActions": [
-      "inspect_plan_limits",
-      "select_plan_or_contact"
-    ],
-    "copyContractRef": "copy:c27c7dc0fdff8f1ccb2b408e54af4b9d07d59705cf261bafbf8cbfaef2898d96",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-23"
-  },
-  {
-    "path": "/contact/",
-    "contentKey": "contact",
-    "title": "Contact — Random Person Generator",
-    "description": "Write to the team behind Random Person Generator through the message form: wrong-looking results, missing options, billing or privacy questions.",
-    "index": true,
-    "canonical": "/contact/",
-    "navLabel": "Contact",
-    "role": "contact",
-    "routeArchetype": "article_guide",
-    "indexPolicy": "index",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/contact/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "6b3d5461194c37a6ceed7a530dc2c7561933242ad32021a30f1347d5fd982ee2",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_context",
-      "follow_contextual_cta"
-    ],
-    "copyContractRef": "copy:04b6bc51a926b96cd65aaa13a2bd2603ddb3caa3e62ffbd0063babed7308529b",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-23"
-  },
-  {
-    "path": "/privacy/",
-    "contentKey": "privacy",
-    "title": "Privacy Policy — Random Person Generator",
-    "description": "What this site collects and what it does not: generation runs in your browser, accounts hold your email and saved cards, payments stay with Stripe.",
-    "index": true,
-    "canonical": "/privacy/",
-    "navLabel": "Privacy",
-    "role": "legal",
-    "routeArchetype": "legal",
-    "indexPolicy": "index",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/privacy/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "63c6927c38f8337aeeedc6cb4506d69f2147929ee5758da0869ec9660802b014",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:764fd8d51900c5a35e05b27b345833c23b19d282316418deab18cc7960207832",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-23"
-  },
-  {
-    "path": "/terms/",
-    "contentKey": "terms",
-    "title": "Terms of Service — Random Person Generator",
-    "description": "The terms that govern your use of Random Person Generator: what the tool produces, what you may do with it, and how paid plans work.",
-    "index": true,
-    "canonical": "/terms/",
-    "navLabel": "Terms",
-    "role": "legal",
-    "routeArchetype": "legal",
-    "indexPolicy": "index",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/terms/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "007b3cda7862e2a130c49d1af78c986764cd59e569d7a60131f8bfa165a1e1ef",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:4d67c6fc743c0aee894abc56d729bacd869c6c2e94b07f7a3edb8dc7de990075",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-23"
-  },
-  {
-    "path": "/cookies/",
-    "contentKey": "cookies",
-    "title": "Cookies Policy — Random Person Generator",
-    "description": "How Random Person Generator uses cookies and browser storage: what stays on your device, what payment needs, and what we never set.",
-    "index": false,
-    "canonical": "/cookies/",
-    "navLabel": "Cookies Policy — Random Person Generator",
-    "routeArchetype": "legal",
-    "indexPolicy": "noindex",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/cookies/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "928dcbc84db16fc1e42c39e91ffee677b7bef69d996bff983374e2d615ac1b41",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:e56d8b73e61951a7baeaba7b156bc27a545c8068ce8d5bf3864742026ea95564",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-23"
-  },
-  {
-    "path": "/refund/",
-    "contentKey": "refund",
-    "title": "Refunds & Cancellation — Random Person Generator",
-    "description": "How to cancel a Random Person Generator plan or request a refund for a pack or subscription, and what each covers.",
-    "index": false,
-    "canonical": "/refund/",
-    "navLabel": "Refunds & Cancellation — Random Person Generator",
-    "routeArchetype": "legal",
-    "indexPolicy": "noindex",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/refund/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "64f1df60547a832294a50a846a8c4341243b5b74da694844e420349360149fb1",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:206fbb3b7d2a2c26a1562b2fd9ad319a486b9541c9a01b20a58b3e0386e99aa6",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-23"
-  }
-],
+    {
+      "path": "/",
+      "contentKey": "home",
+      "title": "Random Person Generator — Free Profile Cards With Original Avatars",
+      "description": "Generate a free random person: name, age, job, interests, a short bio and an original avatar, ready to copy or export. Runs in your browser, no sign-up.",
+      "index": true,
+      "canonical": "/",
+      "navLabel": "Random Person Generator",
+      "role": "home",
+      "routeArchetype": "home_tool",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": "67c30310714dccf411dd4f5075f191dffe64f3e475ffbe67331be9e12e026ba5",
+      "requiredStates": [
+        "empty",
+        "selected_or_uploaded",
+        "processing",
+        "success",
+        "validation_error",
+        "runtime_error",
+        "reset"
+      ],
+      "requiredActions": [
+        "select_or_upload",
+        "preview_source",
+        "start_or_confirm_processing",
+        "preview_result",
+        "download",
+        "replace_or_reset"
+      ],
+      "copyContractRef": "copy:236ce79525888c6624bbdd45ab7c2219a4559ea4449739dfe0d618f03f85332f",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-23"
+    },
+    {
+      "path": "/pricing/",
+      "contentKey": "pricing",
+      "title": "Pricing — Random Person Generator",
+      "description": "Free cards stay free. Plans for writers, game masters and teams who need batches: one-off packs from $4.99, Pro at $8/month, Studio at $20/month.",
+      "index": true,
+      "canonical": "/pricing/",
+      "navLabel": "Pricing",
+      "role": "pricing",
+      "routeArchetype": "pricing",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/pricing/",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": "9494c64a6a07b0bd02eefbdb28535256ec407fea7dcd2e78151a2cbc76f7279d",
+      "requiredStates": [
+        "plans_ready",
+        "checkout_unavailable_or_removed"
+      ],
+      "requiredActions": [
+        "inspect_plan_limits",
+        "select_plan_or_contact"
+      ],
+      "copyContractRef": "copy:c27c7dc0fdff8f1ccb2b408e54af4b9d07d59705cf261bafbf8cbfaef2898d96",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-23"
+    },
+    {
+      "path": "/contact/",
+      "contentKey": "contact",
+      "title": "Contact — Random Person Generator",
+      "description": "Write to the team behind Random Person Generator through the message form: wrong-looking results, missing options, billing or privacy questions.",
+      "index": true,
+      "canonical": "/contact/",
+      "navLabel": "Contact",
+      "role": "contact",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/contact/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "6b3d5461194c37a6ceed7a530dc2c7561933242ad32021a30f1347d5fd982ee2",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:04b6bc51a926b96cd65aaa13a2bd2603ddb3caa3e62ffbd0063babed7308529b",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-23"
+    },
+    {
+      "path": "/privacy/",
+      "contentKey": "privacy",
+      "title": "Privacy Policy — Random Person Generator",
+      "description": "What this site collects and what it does not: generation runs in your browser, accounts hold your email and saved cards, payments stay with Stripe.",
+      "index": true,
+      "canonical": "/privacy/",
+      "navLabel": "Privacy",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/privacy/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "63c6927c38f8337aeeedc6cb4506d69f2147929ee5758da0869ec9660802b014",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:764fd8d51900c5a35e05b27b345833c23b19d282316418deab18cc7960207832",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-23"
+    },
+    {
+      "path": "/terms/",
+      "contentKey": "terms",
+      "title": "Terms of Service — Random Person Generator",
+      "description": "The terms that govern your use of Random Person Generator: what the tool produces, what you may do with it, and how paid plans work.",
+      "index": true,
+      "canonical": "/terms/",
+      "navLabel": "Terms",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/terms/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "007b3cda7862e2a130c49d1af78c986764cd59e569d7a60131f8bfa165a1e1ef",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:4d67c6fc743c0aee894abc56d729bacd869c6c2e94b07f7a3edb8dc7de990075",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-23"
+    },
+    {
+      "path": "/cookies/",
+      "contentKey": "cookies",
+      "title": "Cookies Policy — Random Person Generator",
+      "description": "How Random Person Generator uses cookies and browser storage: what stays on your device, what payment needs, and what we never set.",
+      "index": false,
+      "canonical": "/cookies/",
+      "navLabel": "Cookies Policy — Random Person Generator",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/cookies/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "928dcbc84db16fc1e42c39e91ffee677b7bef69d996bff983374e2d615ac1b41",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:e56d8b73e61951a7baeaba7b156bc27a545c8068ce8d5bf3864742026ea95564",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-23"
+    },
+    {
+      "path": "/refund/",
+      "contentKey": "refund",
+      "title": "Refunds & Cancellation — Random Person Generator",
+      "description": "How to cancel a Random Person Generator plan or request a refund for a pack or subscription, and what each covers.",
+      "index": false,
+      "canonical": "/refund/",
+      "navLabel": "Refunds & Cancellation — Random Person Generator",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/refund/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "64f1df60547a832294a50a846a8c4341243b5b74da694844e420349360149fb1",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:206fbb3b7d2a2c26a1562b2fd9ad319a486b9541c9a01b20a58b3e0386e99aa6",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-23"
+    }
+  ],
   "nav": [
-  {
-    "label": "Generator",
-    "href": "/"
-  },
-  {
-    "label": "Pricing",
-    "href": "/pricing/"
-  }
-],
+    {
+      "label": "Generator",
+      "href": "/"
+    },
+    {
+      "label": "Pricing",
+      "href": "/pricing/"
+    }
+  ],
   "navGroups": [],
   "navMore": [],
   "design": {
-  "background": "#f2ecdd",
-  "surface": "#ffffff",
-  "text": "#20242c",
-  "accent": "#2447e6",
-  "font": "system-ui, sans-serif"
-},
-  "visual": {
-  "layoutArchetype": "",
-  "navigationModel": "",
-  "heroComposition": "",
-  "radiusFamily": "",
-  "buttonGeometry": "",
-  "surfaceTreatment": "",
-  "backgroundTexture": "",
-  "dataDisplay": "",
-  "iconLanguage": "",
-  "sectionSequence": [
-    "tool",
-    "short-answer",
-    "how-it-works",
-    "what-it-is-not",
-    "use-cases",
-    "questions",
-    "closing-verb-back-to-the-tool"
-  ],
-  "density": "comfortable",
-  "motion": "subtle",
-  "motionMotifs": [
-    "",
-    "",
-    ""
-  ],
-  "typeScale": 1.4,
-  "headingWeight": 600,
-  "headingCase": "none",
-  "contentMeasure": 68,
-  "maxWidth": 1180,
-  "colors": {
     "background": "#f2ecdd",
     "surface": "#ffffff",
     "text": "#20242c",
     "accent": "#2447e6",
-    "secondary": "#1e2a52",
-    "gradient": {
-      "angle": 150,
-      "from": "#d9d8de",
-      "to": "#b4bbe0"
+    "font": "system-ui, sans-serif"
+  },
+  "visual": {
+    "layoutArchetype": "",
+    "navigationModel": "",
+    "heroComposition": "",
+    "radiusFamily": "",
+    "buttonGeometry": "",
+    "surfaceTreatment": "",
+    "backgroundTexture": "",
+    "dataDisplay": "",
+    "iconLanguage": "",
+    "sectionSequence": [
+      "tool",
+      "short-answer",
+      "how-it-works",
+      "what-it-is-not",
+      "use-cases",
+      "questions",
+      "closing-verb-back-to-the-tool"
+    ],
+    "density": "comfortable",
+    "motion": "subtle",
+    "motionMotifs": [
+      "",
+      "",
+      ""
+    ],
+    "typeScale": 1.4,
+    "headingWeight": 600,
+    "headingCase": "none",
+    "contentMeasure": 68,
+    "maxWidth": 1180,
+    "colors": {
+      "background": "#f2ecdd",
+      "surface": "#ffffff",
+      "text": "#20242c",
+      "accent": "#2447e6",
+      "secondary": "#1e2a52",
+      "gradient": {
+        "angle": 150,
+        "from": "#d9d8de",
+        "to": "#b4bbe0"
+      },
+      "font": "'Karla', 'Segoe UI', system-ui, sans-serif",
+      "headingFont": "'Spectral', Georgia, serif"
     },
-    "font": "'Karla', 'Segoe UI', system-ui, sans-serif",
-    "headingFont": "'Spectral', Georgia, serif"
-  },
-  "variantDefaults": {
-    "hero": "",
-    "tool": "",
-    "primary": "",
-    "secondary": "",
-    "cards": "",
-    "faq": "",
-    "actions": "",
-    "table": "",
-    "toast": "one live role=status line on the workbench bottom edge; erro",
-    "quiet": "underlined cobalt text link, hit area at least 44px",
-    "input": "",
-    "select": "same family as the text input, appearance:none with a drawn"
-  },
-  "aestheticDirection": "casting desk",
-  "customDialect": {
-    "space": {
-      "related": 1,
-      "group": 1.1,
-      "section": 1.15
+    "variantDefaults": {
+      "hero": "",
+      "tool": "",
+      "primary": "",
+      "secondary": "",
+      "cards": "",
+      "faq": "",
+      "actions": "",
+      "table": "",
+      "toast": "one live role=status line on the workbench bottom edge; erro",
+      "quiet": "underlined cobalt text link, hit area at least 44px",
+      "input": "",
+      "select": "same family as the text input, appearance:none with a drawn"
     },
-    "headingTracking": "-0.01em",
-    "displayFloorBoost": 1,
-    "textureOpacity": 0,
-    "motion": {
-      "duration": 0.8,
-      "distance": 1,
-      "ease": "cubic-bezier(0.3,0,0.2,1)"
-    }
-  },
-  "firstScreenBrief": "",
-  "brandVoice": {
-    "headline": "A whole person, not just a name.",
-    "lede": "Generate a complete fictional profile with an original avatar - free, in your browser, no sign-up."
-  },
-  "signatureObject": "",
-  "subjectInventory": []
-},
-  "composition": {
-  "root": {
-    "type": "shell",
-    "children": [
-      {
-        "type": "nav"
+    "aestheticDirection": "casting desk",
+    "customDialect": {
+      "space": {
+        "related": 1,
+        "group": 1.1,
+        "section": 1.15
       },
-      {
-        "type": "stack",
-        "variant": "warm parchment field running unbroken from the header down a",
-        "children": [
-          {
-            "type": "hero",
-            "variant": "one compact serif line 'Random Person Generator' at the left",
-            "emphasis": "lead"
-          },
-          {
-            "type": "tool",
-            "variant": "one bounded white workbench spanning the content width: the",
-            "capability": "profile-card-generator",
-            "motion": "on generate, the card's fields and avatar crossfade in place"
-          },
-          {
-            "type": "prose",
-            "variant": "the page's short answer: the frozen intro paragraph directly",
-            "source": "opening",
-            "emphasis": "lead"
-          }
-        ]
-      },
-      {
-        "type": "row",
-        "children": [
-          {
-            "type": "group",
-            "span": 7,
-            "children": [
-              {
-                "type": "steps",
-                "variant": "four steps in plain numerals at text size, heading above one",
-                "source": "how-it-works"
-              }
-            ]
-          },
-          {
-            "type": "group",
-            "span": 5,
-            "children": [
-              {
-                "type": "cards",
-                "variant": "unframed definition rows: heading above one sentence, named",
-                "source": "differences"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "type": "row",
-        "children": [
-          {
-            "type": "group",
-            "span": 7,
-            "children": [
-              {
-                "type": "cards",
-                "variant": "frameless definition rows, heading above one sentence",
-                "source": "use-cases"
-              }
-            ]
-          },
-          {
-            "type": "group",
-            "span": 5,
-            "children": [
-              {
-                "type": "media",
-                "variant": "the illustrated specimen figure at column width, caption bel",
-                "source": "use-cases"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "type": "faq",
-        "variant": "single column, question above answer as disclosure rows, no",
-        "source": "faq"
-      },
-      {
-        "type": "actions",
-        "variant": "one deep ink-navy closing band carrying the single underline",
-        "source": "closing"
-      },
-      {
-        "type": "footer"
+      "headingTracking": "-0.01em",
+      "displayFloorBoost": 1,
+      "textureOpacity": 0,
+      "motion": {
+        "duration": 0.8,
+        "distance": 1,
+        "ease": "cubic-bezier(0.3,0,0.2,1)"
       }
-    ]
-  }
-},
-  "routeCompositions": {
-  "/pricing/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "stack",
-          "children": [
-            {
-              "type": "hero",
-              "variant": "one compact serif line 'Random Person Generator pricing' at"
-            },
-            {
-              "type": "cards",
-              "variant": "plan cards side by side on white: Free quieter with an outli",
-              "source": "plans"
-            },
-            {
-              "type": "table",
-              "variant": "feature comparison under small row groups, header under one",
-              "source": "comparison"
-            },
-            {
-              "type": "faq",
-              "variant": "single column disclosure, billing and cancellation questions",
-              "source": "faq"
-            },
-            {
-              "type": "prose",
-              "variant": "one short verified-payment line under the questions",
-              "source": "trust"
-            }
-          ]
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
+    },
+    "firstScreenBrief": "",
+    "brandVoice": {
+      "headline": "A whole person, not just a name.",
+      "lede": "Generate a complete fictional profile with an original avatar - free, in your browser, no sign-up."
+    },
+    "signatureObject": "",
+    "subjectInventory": []
   },
-  "/contact/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "stack",
-          "children": [
-            {
-              "type": "hero",
-              "variant": "one compact serif line 'Contact' at the left content edge"
-            },
-            {
-              "type": "form",
-              "variant": "one bounded white form panel: name, email and message fields",
-              "capability": "contact-message",
-              "children": [
-                {
-                  "type": "input",
-                  "label": "Your name",
-                  "name": "name",
-                  "required": true
-                },
-                {
-                  "type": "input",
-                  "label": "Your email",
-                  "name": "email",
-                  "required": true,
-                  "inputType": "email"
-                },
-                {
-                  "type": "textarea",
-                  "label": "Your message",
-                  "name": "message",
-                  "required": true
-                }
-              ]
-            },
-            {
-              "type": "cards",
-              "variant": "unframed definition rows of common reasons to write",
-              "source": "what-to-write"
-            },
-            {
-              "type": "prose",
-              "variant": "one readable paragraph on what speeds up a reply",
-              "source": "what-to-include"
-            },
-            {
-              "type": "prose",
-              "variant": "one readable paragraph on the honest boundary",
-              "source": "what-we-cannot-help-with"
-            }
-          ]
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/privacy/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "stack",
-          "children": [
-            {
-              "type": "hero"
-            },
-            {
-              "type": "prose",
-              "variant": "readable legal prose at controlled measure",
-              "source": "what-the-tool-sends-nowhere"
-            },
-            {
-              "type": "prose",
-              "source": "what-we-store"
-            },
-            {
-              "type": "prose",
-              "source": "payments"
-            },
-            {
-              "type": "prose",
-              "source": "cookies"
-            },
-            {
-              "type": "prose",
-              "source": "your-rights"
-            },
-            {
-              "type": "prose",
-              "source": "who-runs-this"
-            }
-          ]
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/terms/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "stack",
-          "children": [
-            {
-              "type": "hero"
-            },
-            {
-              "type": "prose",
-              "source": "service"
-            },
-            {
-              "type": "prose",
-              "source": "acceptable-use"
-            },
-            {
-              "type": "prose",
-              "source": "exports"
-            },
-            {
-              "type": "prose",
-              "source": "paid-plans"
-            },
-            {
-              "type": "prose",
-              "source": "disclaimer"
-            },
-            {
-              "type": "prose",
-              "source": "liability"
-            },
-            {
-              "type": "prose",
-              "source": "changes"
-            }
-          ]
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/cookies/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "stack",
-          "children": [
-            {
-              "type": "hero"
-            },
-            {
-              "type": "prose",
-              "source": "local-storage"
-            },
-            {
-              "type": "prose",
-              "source": "essential"
-            },
-            {
-              "type": "prose",
-              "source": "payment-providers"
-            },
-            {
-              "type": "prose",
-              "source": "no-tracking"
-            }
-          ]
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/refund/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "stack",
-          "children": [
-            {
-              "type": "hero"
-            },
-            {
-              "type": "prose",
-              "source": "cancel"
-            },
-            {
-              "type": "prose",
-              "source": "packs"
-            },
-            {
-              "type": "prose",
-              "source": "how-to-request"
-            },
-            {
-              "type": "prose",
-              "source": "faults"
-            }
-          ]
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/": {
+  "composition": {
     "root": {
       "type": "shell",
       "children": [
@@ -788,371 +413,775 @@
         }
       ]
     }
-  }
-},
+  },
+  "routeCompositions": {
+    "/pricing/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "stack",
+            "children": [
+              {
+                "type": "hero",
+                "variant": "one compact serif line 'Random Person Generator pricing' at"
+              },
+              {
+                "type": "cards",
+                "variant": "plan cards side by side on white: Free quieter with an outli",
+                "source": "plans"
+              },
+              {
+                "type": "table",
+                "variant": "feature comparison under small row groups, header under one",
+                "source": "comparison"
+              },
+              {
+                "type": "faq",
+                "variant": "single column disclosure, billing and cancellation questions",
+                "source": "faq"
+              },
+              {
+                "type": "prose",
+                "variant": "one short verified-payment line under the questions",
+                "source": "trust"
+              }
+            ]
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/contact/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "stack",
+            "children": [
+              {
+                "type": "hero",
+                "variant": "one compact serif line 'Contact' at the left content edge"
+              },
+              {
+                "type": "form",
+                "variant": "one bounded white form panel: name, email and message fields",
+                "capability": "contact-message",
+                "children": [
+                  {
+                    "type": "input",
+                    "label": "Your name",
+                    "name": "name",
+                    "required": true
+                  },
+                  {
+                    "type": "input",
+                    "label": "Your email",
+                    "name": "email",
+                    "required": true,
+                    "inputType": "email"
+                  },
+                  {
+                    "type": "textarea",
+                    "label": "Your message",
+                    "name": "message",
+                    "required": true
+                  }
+                ]
+              },
+              {
+                "type": "cards",
+                "variant": "unframed definition rows of common reasons to write",
+                "source": "what-to-write"
+              },
+              {
+                "type": "prose",
+                "variant": "one readable paragraph on what speeds up a reply",
+                "source": "what-to-include"
+              },
+              {
+                "type": "prose",
+                "variant": "one readable paragraph on the honest boundary",
+                "source": "what-we-cannot-help-with"
+              }
+            ]
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/privacy/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "stack",
+            "children": [
+              {
+                "type": "hero"
+              },
+              {
+                "type": "prose",
+                "variant": "readable legal prose at controlled measure",
+                "source": "what-the-tool-sends-nowhere"
+              },
+              {
+                "type": "prose",
+                "source": "what-we-store"
+              },
+              {
+                "type": "prose",
+                "source": "payments"
+              },
+              {
+                "type": "prose",
+                "source": "cookies"
+              },
+              {
+                "type": "prose",
+                "source": "your-rights"
+              },
+              {
+                "type": "prose",
+                "source": "who-runs-this"
+              }
+            ]
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/terms/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "stack",
+            "children": [
+              {
+                "type": "hero"
+              },
+              {
+                "type": "prose",
+                "source": "service"
+              },
+              {
+                "type": "prose",
+                "source": "acceptable-use"
+              },
+              {
+                "type": "prose",
+                "source": "exports"
+              },
+              {
+                "type": "prose",
+                "source": "paid-plans"
+              },
+              {
+                "type": "prose",
+                "source": "disclaimer"
+              },
+              {
+                "type": "prose",
+                "source": "liability"
+              },
+              {
+                "type": "prose",
+                "source": "changes"
+              }
+            ]
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/cookies/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "stack",
+            "children": [
+              {
+                "type": "hero"
+              },
+              {
+                "type": "prose",
+                "source": "local-storage"
+              },
+              {
+                "type": "prose",
+                "source": "essential"
+              },
+              {
+                "type": "prose",
+                "source": "payment-providers"
+              },
+              {
+                "type": "prose",
+                "source": "no-tracking"
+              }
+            ]
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/refund/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "stack",
+            "children": [
+              {
+                "type": "hero"
+              },
+              {
+                "type": "prose",
+                "source": "cancel"
+              },
+              {
+                "type": "prose",
+                "source": "packs"
+              },
+              {
+                "type": "prose",
+                "source": "how-to-request"
+              },
+              {
+                "type": "prose",
+                "source": "faults"
+              }
+            ]
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "stack",
+            "variant": "warm parchment field running unbroken from the header down a",
+            "children": [
+              {
+                "type": "hero",
+                "variant": "one compact serif line 'Random Person Generator' at the left",
+                "emphasis": "lead"
+              },
+              {
+                "type": "tool",
+                "variant": "one bounded white workbench spanning the content width: the",
+                "capability": "profile-card-generator",
+                "motion": "on generate, the card's fields and avatar crossfade in place"
+              },
+              {
+                "type": "prose",
+                "variant": "the page's short answer: the frozen intro paragraph directly",
+                "source": "opening",
+                "emphasis": "lead"
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 7,
+                "children": [
+                  {
+                    "type": "steps",
+                    "variant": "four steps in plain numerals at text size, heading above one",
+                    "source": "how-it-works"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 5,
+                "children": [
+                  {
+                    "type": "cards",
+                    "variant": "unframed definition rows: heading above one sentence, named",
+                    "source": "differences"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 7,
+                "children": [
+                  {
+                    "type": "cards",
+                    "variant": "frameless definition rows, heading above one sentence",
+                    "source": "use-cases"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 5,
+                "children": [
+                  {
+                    "type": "media",
+                    "variant": "the illustrated specimen figure at column width, caption bel",
+                    "source": "use-cases"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "faq",
+            "variant": "single column, question above answer as disclosure rows, no",
+            "source": "faq"
+          },
+          {
+            "type": "actions",
+            "variant": "one deep ink-navy closing band carrying the single underline",
+            "source": "closing"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    }
+  },
   "capabilities": [
-  {
-    "id": "contact-message",
-    "title": "Send a message to the site owner",
-    "summary": "Delivers the contact form's message to the owner's monitored inbox and confirms it on the page",
-    "operation": "text-transform",
-    "params": {
-      "pipeline": [
-        "count"
+    {
+      "id": "contact-message",
+      "title": "Send a message to the site owner",
+      "summary": "Delivers the contact form's message to the owner's monitored inbox and confirms it on the page",
+      "operation": "text-transform",
+      "params": {
+        "pipeline": [
+          "count"
+        ],
+        "sourceInput": "message"
+      },
+      "execution": "client",
+      "privacy": "in-browser",
+      "privacyNote": "The message goes to the site owner's support inbox only; it is never published.",
+      "inputs": [
+        {
+          "id": "name",
+          "kind": "text",
+          "label": "Your name",
+          "required": true
+        },
+        {
+          "id": "email",
+          "kind": "text",
+          "label": "Your email",
+          "required": true
+        },
+        {
+          "id": "message",
+          "kind": "text",
+          "label": "Your message",
+          "required": true
+        }
       ],
-      "sourceInput": "message"
-    },
-    "execution": "client",
-    "privacy": "in-browser",
-    "privacyNote": "The message goes to the site owner's support inbox only; it is never published.",
-    "inputs": [
-      {
-        "id": "name",
-        "kind": "text",
-        "label": "Your name",
-        "required": true
+      "outputs": [
+        {
+          "kind": "text",
+          "label": "Confirmation"
+        }
+      ],
+      "states": {
+        "idle": "The form shows empty fields and a disabled-looking send button naming what is mi",
+        "working": "The status line says the message is being sent",
+        "success": "The status line confirms the message was sent and a reply comes by email",
+        "error": "The status line names what to fix (missing field, invalid email) and keeps everything typed",
+        "empty": "The form opens empty with labels above each field"
       },
-      {
-        "id": "email",
-        "kind": "text",
-        "label": "Your email",
-        "required": true
+      "validation": [
+        {
+          "id": "email-format",
+          "rule": "email must contain @",
+          "message": "Add the email you want the reply on."
+        },
+        {
+          "id": "message-nonempty",
+          "rule": "message must not be empty",
+          "message": "Write a message before sending."
+        }
+      ],
+      "limits": {
+        "maxInputBytes": 20000,
+        "notes": "One message per submit"
       },
-      {
-        "id": "message",
-        "kind": "text",
-        "label": "Your message",
-        "required": true
-      }
-    ],
-    "outputs": [
-      {
-        "kind": "text",
-        "label": "Confirmation"
-      }
-    ],
-    "states": {
-      "idle": "The form shows empty fields and a disabled-looking send button naming what is mi",
-      "working": "The status line says the message is being sent",
-      "success": "The status line confirms the message was sent and a reply comes by email",
-      "error": "The status line names what to fix (missing field, invalid email) and keeps everything typed",
-      "empty": "The form opens empty with labels above each field"
-    },
-    "validation": [
-      {
-        "id": "email-format",
-        "rule": "email must contain @",
-        "message": "Add the email you want the reply on."
-      },
-      {
-        "id": "message-nonempty",
-        "rule": "message must not be empty",
-        "message": "Write a message before sending."
-      }
-    ],
-    "limits": {
-      "maxInputBytes": 20000,
-      "notes": "One message per submit"
-    },
-    "telemetry": [
-      "contact-submit"
-    ]
-  }
-],
+      "telemetry": [
+        "contact-submit"
+      ]
+    }
+  ],
   "toolSpecs": [
-  {
-    "id": "profile-card-generator",
-    "title": "Random Person Generator",
-    "jtbd": "Generate 1–10 coherent fictional adult profiles in the browser, with name, age band, occupation, interests, bio and original illustrated SVG avatar, and export CSV, JSON and PNG files with example.com fields, unique row IDs, safe quoting.",
-    "inputs": [
-      {
-        "id": "count",
-        "kind": "number",
-        "label": "How many people"
+    {
+      "id": "profile-card-generator",
+      "title": "Random Person Generator",
+      "jtbd": "Generate 1–10 coherent fictional adult profiles in the browser, with name, age band, occupation, interests, bio and original illustrated SVG avatar, and export CSV, JSON and PNG files with example.com fields, unique row IDs, safe quoting.",
+      "inputs": [
+        {
+          "id": "count",
+          "kind": "number",
+          "label": "How many people"
+        },
+        {
+          "id": "seed",
+          "kind": "text",
+          "label": "Seed",
+          "placeholder": "Leave empty for a random person"
+        }
+      ],
+      "output": {
+        "label": "Profile card",
+        "description": "One rendered profile card per person in the workbench, the same data as JSON text beside it, and real CSV, JSON and avatar PNG downloads; the same seed always reproduces the same person"
       },
-      {
-        "id": "seed",
-        "kind": "text",
-        "label": "Seed",
-        "placeholder": "Leave empty for a random person"
-      }
+      "acceptance": [
+        {
+          "id": "arrival-sample",
+          "given": {
+            "count": "1"
+          },
+          "expect": [
+            {
+              "kind": "valid-json"
+            },
+            {
+              "kind": "json-has-fields",
+              "fields": [
+                "0.name",
+                "0.age_band",
+                "0.occupation",
+                "0.interests",
+                "0.bio",
+                "0.email"
+              ]
+            },
+            {
+              "kind": "contains",
+              "value": "@example.com"
+            }
+          ]
+        },
+        {
+          "id": "seed-reproducible",
+          "given": {
+            "seed": "harbor-77",
+            "count": "1"
+          },
+          "expect": [
+            {
+              "kind": "valid-json"
+            },
+            {
+              "kind": "json-has-fields",
+              "fields": [
+                "0.name",
+                "0.avatar_svg",
+                "0.id"
+              ]
+            },
+            {
+              "kind": "contains",
+              "value": "harbor-77"
+            }
+          ]
+        },
+        {
+          "id": "batch-of-five",
+          "given": {
+            "count": "5"
+          },
+          "expect": [
+            {
+              "kind": "json-has-fields",
+              "fields": [
+                "4.name",
+                "4.id"
+              ]
+            },
+            {
+              "kind": "not-contains",
+              "value": "gmail.com"
+            }
+          ]
+        },
+        {
+          "id": "full-batch-safe",
+          "given": {
+            "count": "10"
+          },
+          "expect": [
+            {
+              "kind": "json-has-fields",
+              "fields": [
+                "9.email",
+                "9.bio"
+              ]
+            },
+            {
+              "kind": "contains",
+              "value": "@example.com"
+            },
+            {
+              "kind": "not-contains",
+              "value": "gmail.com"
+            }
+          ]
+        }
+      ],
+      "execution": "client",
+      "privacy": "in-browser",
+      "privacyNote": "Generation, the avatar drawing and every export run entirely in the visitor's browser from local wordlists; nothing is uploaded, no account is needed."
+    }
+  ],
+  "runtimeRequirements": {
+    "requiresCapability": true,
+    "requiredCapabilityOperations": [],
+    "toolPromises": [
+      "Generate 1–10 coherent fictional adult profiles in the browser, with name, age band, occupation, interests, bio and original illustrated SVG avatar, and export CSV, JSON and PNG files with example.com fields, unique row IDs, safe quoting."
     ],
-    "output": {
-      "label": "Profile card",
-      "description": "One rendered profile card per person in the workbench, the same data as JSON text beside it, and real CSV, JSON and avatar PNG downloads; the same seed always reproduces the same person"
-    },
-    "acceptance": [
-      {
-        "id": "arrival-sample",
-        "given": {
-          "count": "1"
-        },
-        "expect": [
-          {
-            "kind": "valid-json"
-          },
-          {
-            "kind": "json-has-fields",
-            "fields": [
-              "0.name",
-              "0.age_band",
-              "0.occupation",
-              "0.interests",
-              "0.bio",
-              "0.email"
-            ]
-          },
-          {
-            "kind": "contains",
-            "value": "@example.com"
-          }
-        ]
-      },
-      {
-        "id": "seed-reproducible",
-        "given": {
-          "seed": "harbor-77",
-          "count": "1"
-        },
-        "expect": [
-          {
-            "kind": "valid-json"
-          },
-          {
-            "kind": "json-has-fields",
-            "fields": [
-              "0.name",
-              "0.avatar_svg",
-              "0.id"
-            ]
-          },
-          {
-            "kind": "contains",
-            "value": "harbor-77"
-          }
-        ]
-      },
-      {
-        "id": "batch-of-five",
-        "given": {
-          "count": "5"
-        },
-        "expect": [
-          {
-            "kind": "json-has-fields",
-            "fields": [
-              "4.name",
-              "4.id"
-            ]
-          },
-          {
-            "kind": "not-contains",
-            "value": "gmail.com"
-          }
-        ]
-      },
-      {
-        "id": "full-batch-safe",
-        "given": {
-          "count": "10"
-        },
-        "expect": [
-          {
-            "kind": "json-has-fields",
-            "fields": [
-              "9.email",
-              "9.bio"
-            ]
-          },
-          {
-            "kind": "contains",
-            "value": "@example.com"
-          },
-          {
-            "kind": "not-contains",
-            "value": "gmail.com"
-          }
-        ]
-      }
-    ],
-    "execution": "client",
-    "privacy": "in-browser",
-    "privacyNote": "Generation, the avatar drawing and every export run entirely in the visitor's browser from local wordlists; nothing is uploaded, no account is needed."
-  }
-],
-  "runtimeRequirements": {"requiresCapability":true,"requiredCapabilityOperations":[],"toolPromises":["Generate 1–10 coherent fictional adult profiles in the browser, with name, age band, occupation, interests, bio and original illustrated SVG avatar, and export CSV, JSON and PNG files with example.com fields, unique row IDs, safe quoting."],"requiresAuth":true,"requiresBilling":false},
+    "requiresAuth": true,
+    "requiresBilling": false
+  },
   "publicSalesAllowed": false,
-  "freeFirstLaunch": {"reason":"no_domain","deferred":["own_domain","google_sign_in"]},
-  "runtimePrivacy": {"analytics":"aggregate","requiresConsent":false},
+  "runtimePrivacy": {
+    "analytics": "aggregate",
+    "requiresConsent": false
+  },
   "demandSelectionHash": "b85831d6167adeb21f7fb8791fb02ae302d22a88aeb5f3295c8b2e4ef8eea334",
   "assetPlan": [
-  {
-    "path": "/images/entities/cards-per-run.svg",
-    "subject": "Cards per run",
-    "purpose": "",
-    "alt": "Cards per run",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "Cards per run",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/custom-field-templates.svg",
-    "subject": "Custom field templates",
-    "purpose": "",
-    "alt": "Custom field templates",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "Custom field templates",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/one-click-zip-export.svg",
-    "subject": "One-click ZIP export",
-    "purpose": "",
-    "alt": "One-click ZIP export",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "One-click ZIP export",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/batch-panel-with-preview-table.svg",
-    "subject": "Batch panel with preview table",
-    "purpose": "",
-    "alt": "Batch panel with preview table",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "Batch panel with preview table",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/cards-kept-on-your-account.svg",
-    "subject": "Cards kept on your account",
-    "purpose": "",
-    "alt": "Cards kept on your account",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "Cards kept on your account",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/when-they-run-out.svg",
-    "subject": "When they run out",
-    "purpose": "",
-    "alt": "When they run out",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "When they run out",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  }
-],
+    {
+      "path": "/images/entities/cards-per-run.svg",
+      "subject": "Cards per run",
+      "purpose": "",
+      "alt": "Cards per run",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Cards per run",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/custom-field-templates.svg",
+      "subject": "Custom field templates",
+      "purpose": "",
+      "alt": "Custom field templates",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Custom field templates",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/one-click-zip-export.svg",
+      "subject": "One-click ZIP export",
+      "purpose": "",
+      "alt": "One-click ZIP export",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "One-click ZIP export",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/batch-panel-with-preview-table.svg",
+      "subject": "Batch panel with preview table",
+      "purpose": "",
+      "alt": "Batch panel with preview table",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Batch panel with preview table",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/cards-kept-on-your-account.svg",
+      "subject": "Cards kept on your account",
+      "purpose": "",
+      "alt": "Cards kept on your account",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Cards kept on your account",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/when-they-run-out.svg",
+      "subject": "When they run out",
+      "purpose": "",
+      "alt": "When they run out",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "When they run out",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    }
+  ],
   "recipeCss": ":root{--background:#F2ECDD;--surface:#FFFFFF;--surface-alt:#EAE2CC;--text:#20242C;--accent:#2447E6;--accent-deep:#1B36B8;--on-accent:#FFFFFF;--navy:#1E2A52;--line:#D9D0B6;--control-line:#8B7F5E;--radius:14px;--radius-control:9px;}\nhtml{background:var(--background);color:var(--text);font-family:'Karla','Segoe UI',system-ui,sans-serif;font-size:17px;line-height:1.6;}\nh1,h2,h3{font-family:'Spectral',Georgia,serif;font-weight:600;letter-spacing:-0.01em;line-height:1.15;}\na{color:var(--accent);text-underline-offset:3px;}\nbutton.ss-primary,summary::marker{color:var(--accent);}\nbutton.ss-primary{background:var(--accent);color:var(--on-accent);border-radius:var(--radius-control);font-weight:700;}\nbutton.ss-primary:hover{background:var(--accent-deep);}\nbutton.ss-primary:active{transform:translateY(1px);}\nbutton.ss-primary[aria-disabled='true']{background:var(--accent);opacity:0.45;cursor:not-allowed;}\nbutton.ss-secondary{background:var(--surface);color:var(--text);border:2px solid var(--navy);border-radius:var(--radius-control);}\nbutton.ss-secondary:hover{background:var(--surface-alt);}\ninput,select,textarea{background:var(--surface);color:var(--text);border:2px solid var(--control-line);border-radius:var(--radius-control);min-height:48px;padding:10px 14px;}\ninput:hover,select:hover,textarea:hover{border-color:var(--navy);}\ntable{border-collapse:collapse;}\nth{border-bottom:2px solid var(--text);text-align:left;}\ntbody tr:nth-child(even){background:var(--surface-alt);}\ntd{padding:10px 12px;}\n:focus-visible{outline:3px solid var(--accent);outline-offset:2px;}\n@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important;}}",
   "qualityContractVersion": "site-factory-v2.1@2.1.0",
   "runtimeCapabilityTruth": {
-  "executableCapabilityIds": [
-    "contact-message",
-    "profile-card-generator"
+    "executableCapabilityIds": [
+      "contact-message",
+      "profile-card-generator"
+    ],
+    "authE2E": false,
+    "billingE2E": false,
+    "backendMode": "WORKER_REQUIRED"
+  },
+  "fontLinks": [
+    "https://fonts.googleapis.com/css2?family=Karla:wght@400;700&display=swap",
+    "https://fonts.googleapis.com/css2?family=Spectral:wght@400;700&display=swap"
   ],
-  "authE2E": false,
-  "billingE2E": false,
-  "backendMode": "WORKER_REQUIRED"
-},
-  "fontLinks": ["https://fonts.googleapis.com/css2?family=Karla:wght@400;700&display=swap","https://fonts.googleapis.com/css2?family=Spectral:wght@400;700&display=swap"],
   "ogImage": null,
   "brandLogo": "/brand/logo.svg",
   "footerGroups": [
-  {
-    "title": "Product",
-    "links": [
-      {
-        "label": "Generator",
-        "href": "/"
-      },
-      {
-        "label": "Pricing",
-        "href": "/pricing/"
-      }
+    {
+      "title": "Product",
+      "links": [
+        {
+          "label": "Generator",
+          "href": "/"
+        },
+        {
+          "label": "Pricing",
+          "href": "/pricing/"
+        }
+      ]
+    },
+    {
+      "title": "Support",
+      "links": [
+        {
+          "label": "Contact",
+          "href": "/contact/"
+        },
+        {
+          "label": "Refunds & Cancellation",
+          "href": "/refund/"
+        }
+      ]
+    },
+    {
+      "title": "Legal",
+      "links": [
+        {
+          "label": "Privacy Policy",
+          "href": "/privacy/"
+        },
+        {
+          "label": "Terms of Service",
+          "href": "/terms/"
+        },
+        {
+          "label": "Cookies Policy",
+          "href": "/cookies/"
+        }
+      ]
+    }
+  ],
+  "footerNote": "Profiles here are invented in your browser and are never real people; the site is independent of the generators it names.",
+  "freeFirstLaunch": {
+    "reason": "no_domain",
+    "deferred": [
+      "own_domain",
+      "google_sign_in"
     ]
   },
-  {
-    "title": "Support",
-    "links": [
-      {
-        "label": "Contact",
-        "href": "/contact/"
-      },
-      {
-        "label": "Refunds & Cancellation",
-        "href": "/refund/"
-      }
-    ]
-  },
-  {
-    "title": "Legal",
-    "links": [
-      {
-        "label": "Privacy Policy",
-        "href": "/privacy/"
-      },
-      {
-        "label": "Terms of Service",
-        "href": "/terms/"
-      },
-      {
-        "label": "Cookies Policy",
-        "href": "/cookies/"
-      }
-    ]
+  "analyticsTags": {
+    "ga4": "G-SBXQXEMF6V",
+    "clarity": "zxkh38ou3k",
+    "gtm": "GTM-PZ4PNMRB",
+    "plausible": {
+      "src": "https://plausible.shipsolo.io/js/script.js",
+      "domain": "random-person-generator.com"
+    }
   }
-],
-  "footerNote": "Profiles here are invented in your browser and are never real people; the site is independent of the generators it names."
 }
