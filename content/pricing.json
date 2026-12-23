@@ -63,7 +63,7 @@
         },
         {
           "title": "Studio yearly — $16.67 /mo",
-          "body": "Billed $200 yearly — the price of ten months, two months free, saving 17% against paying monthly."
+          "body": "Billed $200 yearly — the same yearly saving as Pro's yearly plan."
         },
         {
           "title": "Studio Pack — $9.99 once",
@@ -252,7 +252,7 @@
     },
     {
       "question": "What happens when I reach a limit?",
-      "answer": "Signed-in free accounts keep up to 50 cards a month; the count resets at the start of the next month and generation continues free. A pack's cards never expire, and Pro or Studio simply renew until you cancel."
+      "answer": "Generation continues free and the count resets at the start of the next month. A pack's cards never expire, and Pro or Studio simply renew until you cancel."
     },
     {
       "question": "How do I cancel a subscription?",
@@ -264,7 +264,7 @@
     },
     {
       "question": "Which payment methods do you take?",
-      "answer": "Checkout runs on Stripe and takes major cards, Apple Pay, Google Pay and Link. This site never sees your card details."
+      "answer": "The methods shown beside the plans above — all handled by Stripe, and this site never sees your card details."
     },
     {
       "question": "Can I get a refund?",

@@ -280,10 +280,14 @@ async function contactPost(request, env) {
     return json({ ok: false, error: "message_too_long", message: "That message is too long (5000 characters maximum)." }, 400);
   }
   try {
+    const msgId = "msg_" + Array.from(crypto.getRandomValues(new Uint8Array(8)), (b) => b.toString(16).padStart(2, "0")).join("");
+    const name = String(body?.name ?? "").trim();
+    const payload = JSON.stringify({ name, email, message });
+    const path = String(body?.page ?? "/contact/");
     await env.DB.prepare(
-      "INSERT INTO shipsite_contact_messages (email, message, created_at) VALUES (?, ?, ?)"
-    ).bind(email, message, Math.floor(Date.now() / 1000)).run();
-    return json({ ok: true, stored: true }, 200);
+      "INSERT INTO shipsite_contact_messages (msg_id, path, payload, email, message, created_at) VALUES (?, ?, ?, ?, ?, ?)"
+    ).bind(msgId, path, payload, email, message, Math.floor(Date.now() / 1000)).run();
+    return json({ ok: true, sent: true, message: "Your message was sent. We reply by email." }, 200);
   } catch (err) {
     console.error("contact_store_failed", String(err));
     return json({ ok: false, error: "store_failed", message: "Your message could not be stored right now. Please try again shortly." }, 500);

@@ -189,16 +189,19 @@ export function ProfileTool({ strings: t }: { strings: UiStrings }) {
             >
               {generateLabel}
             </button>
-            <div className="rp-exports">
+            <div className="rp-exports" aria-label="Export this card" role="group">
               <button type="button" id="pcg-copy" data-tool-action="copy-json" data-shipsite-export className="rp-export-btn" onClick={copyJson}>
                 {copied ? t.toolCopied : t.toolCopyJson}
               </button>
+              <span aria-hidden="true">·</span>
               <button type="button" id="pcg-csv" data-tool-action="download-csv" data-shipsite-export className="rp-export-btn" onClick={downloadCsv}>
                 {t.toolDownloadCsv}
               </button>
+              <span aria-hidden="true">·</span>
               <button type="button" id="pcg-json" data-tool-action="download-json" data-shipsite-export className="rp-export-btn" onClick={downloadJson}>
                 {t.toolDownloadJson}
               </button>
+              <span aria-hidden="true">·</span>
               <button
                 type="button"
                 id="pcg-png"

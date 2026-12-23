@@ -379,15 +379,37 @@
   font-size: 17px;
   margin-top: 2px;
 }
+/* The main path stays: inputs, then the one primary action (Generate). Every
+   export sits below it as one quiet row of underlined text links — no fill,
+   no border, a 24px tap target — so Copy JSON never reads as plain text
+   (post-launch 390px finding) and the first screen carries one filled action
+   beside the inputs, not four more buttons (post-launch 1440px finding). */
 .rp-exports {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
   border-top: 1px solid var(--line);
-  padding-top: 14px;
+  padding-top: 6px;
 }
 .rp-export-btn {
-  min-height: 44px;
+  min-height: 24px;
+  background: none;
+  border: 0;
+  padding: 0;
+  border-radius: 0;
+  color: var(--text, #141b2a);
+  font: inherit;
+  font-size: 15px;
+  line-height: 1.6;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.rp-export-btn:hover {
+  color: var(--accent-deep, #173a8f);
+}
+.rp-export-btn[aria-busy="true"] {
+  cursor: progress;
 }
 .rp-error {
   margin: 0;
