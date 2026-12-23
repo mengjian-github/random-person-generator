@@ -1,0 +1,135 @@
+import pricing from "@/content/pricing.json";
+import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
+
+type Section = (typeof pricing)["sections"][number];
+type PlanItem = { title: string; body: string };
+
+function Body({ text }: { text: string }) {
+  const parts = text.split(/(\[[^\]]+\]\([^)]+\))/g);
+  return (
+    <p>
+      {parts.map((part, i) => {
+        const match = part.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
+        if (match) return <a key={i} href={match[2]}>{match[1]}</a>;
+        return part;
+      })}
+    </p>
+  );
+}
+
+type ComparisonTable = { caption: string; columns: string[]; rows: { cells: string[] }[] };
+export default function PricingPage() {
+  const byId = Object.fromEntries(pricing.sections.map((s) => [s.id, s])) as Record<string, Section>;
+  const faq = (pricing as { faq?: { question: string; answer: string }[] }).faq ?? [];
+
+  return (
+    <>
+      <SiteHeader route="/pricing/" />
+      <main id="main">
+        <section className="rp-section-tight">
+          <div className="rp-shell rp-page-head">
+            <h1>{pricing.h1}</h1>
+            <p className="rp-lede">{pricing.heroText}</p>
+          </div>
+        </section>
+
+        {pricing.sections.map((section) => {
+          if (section.id === "plans") {
+            const items = (("items" in section ? section.items : []) as PlanItem[]) ?? [];
+            const cards = items.filter((item) => item.title !== "Payment");
+            const payment = items.find((item) => item.title === "Payment");
+            return (
+              <section key={section.id} id={section.id} className="rp-section">
+                <div className="rp-shell">
+                  <h2>{section.title}</h2>
+                  <Body text={section.body} />
+                  <ul className="rp-grid-cards rp-plan-grid">
+                    {cards.map((item) => (
+                      <li key={item.title} className="rp-tile rp-plan-card">
+                        <h3>{item.title}</h3>
+                        <Body text={item.body} />
+                      </li>
+                    ))}
+                  </ul>
+                  {payment ? (
+                    <div className="rp-prose-block rp-payment-note">
+                      <h3>{payment.title}</h3>
+                      <Body text={payment.body} />
+                    </div>
+                  ) : null}
+                </div>
+              </section>
+            );
+          }
+          if (section.id === "comparison") {
+            const table = (section as { table?: ComparisonTable }).table;
+            return (
+              <section key={section.id} id={section.id} className="rp-section rp-section-alt">
+                <div className="rp-shell">
+                  <h2>{section.title}</h2>
+                  <Body text={section.body} />
+                  {table ? (
+                    <>
+                      <div className="ss-scroll">
+                        <table className="rp-table">
+                          {table.caption ? <caption className="rp-table-caption">{table.caption}</caption> : null}
+                          <thead>
+                            <tr>{table.columns.map((h) => <th key={h} scope="col">{h}</th>)}</tr>
+                          </thead>
+                          <tbody>
+                            {table.rows.map((row, ri) => (
+                              <tr key={ri}>
+                                {row.cells.map((cell, i) => (i === 0 ? <th key={i} scope="row">{cell}</th> : <td key={i}>{cell}</td>))}
+                              </tr>
+                            ))}
+                          </tbody>
+                        </table>
+                      </div>
+                    </>
+                  ) : null}
+                </div>
+              </section>
+            );
+          }
+          if (section.id === "faq") {
+            return (
+              <section key={section.id} id={section.id} className="rp-section">
+                <div className="rp-shell rp-prose-block">
+                  <h2>{section.title}</h2>
+                  {faq.length > 0 ? (
+                    <dl className="rp-faq">
+                      {faq.map((item) => (
+                        <div key={item.question} className="rp-faq-item">
+                          <dt>{item.question}</dt>
+                          <dd><Body text={item.answer} /></dd>
+                        </div>
+                      ))}
+                    </dl>
+                  ) : (
+                    <Body text={section.body} />
+                  )}
+                </div>
+              </section>
+            );
+          }
+          return (
+            <section key={section.id} id={section.id} className="rp-section">
+              <div className="rp-shell rp-prose-block">
+                <h2>{section.title}</h2>
+                <Body text={section.body} />
+              </div>
+            </section>
+          );
+        })}
+
+        <section className="rp-closing">
+          <div className="rp-shell rp-closing-inner">
+            <h2>Free cards stay free.</h2>
+            <a className="ss-primary rp-cta" href="/">Back to the generator</a>
+          </div>
+        </section>
+      </main>
+      <SiteFooter />
+    </>
+  );
+}

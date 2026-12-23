@@ -11,6 +11,11 @@
       "body": "Generating a profile card happens entirely in your browser. The names, bios and avatars the tool makes, and the files you export, never leave your device unless you choose to save a card to your account."
     },
     {
+      "id": "your-files",
+      "title": "Your Files",
+      "body": "Processing that runs on your device uploads no file. The site records only an anonymous summary of each job (such as how many cards a batch contained) so the free allowance can be counted; it holds no name, address, email or card content from the generation itself, and nothing you export is stored unless you save it to your account."
+    },
+    {
       "id": "what-we-store",
       "title": "What we store",
       "body": "If you sign in with Google, we keep your account email and the cards you save, so you can find them again on another device. They are kept while your account is open and deleted when you ask us to close it."

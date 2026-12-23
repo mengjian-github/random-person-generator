@@ -12,13 +12,46 @@
 // that does import it ships only these strings, never lib/site-config.json.
 // A new language is then a data change: add its entry below and its pages
 // under /{code}/, and no component changes.
-//
-// The site's to write and extend: the starter ships it empty.
 
 /** Every string the site's code uses, in the primary language. */
 const primary = {
-  // toolStart: "Start",
-  // toolErrorTooLarge: "This file is over {limit}. Trim it or pick a smaller one.",
+  brandTagline: "Free fictional profile cards, generated in your browser",
+  navHome: "Generate",
+  navPricing: "Pricing",
+  navContact: "Contact",
+  navSkipToTool: "Skip to the generator",
+  menuOpen: "Open menu",
+  menuClose: "Close menu",
+  toolCountLabel: "How many people",
+  toolSeedLabel: "Seed",
+  toolSeedPlaceholder: "Leave empty for a random person",
+  toolSeedHint: "The same seed always makes the same person.",
+  toolGenerateReady: "Generate {count} {count, plural, =1 {person} other {people}}",
+  toolGenerateAgain: "Generate again",
+  toolGenerateFirst: "Generate a person",
+  toolCopyJson: "Copy JSON",
+  toolDownloadCsv: "CSV",
+  toolDownloadJson: "JSON",
+  toolDownloadAvatar: "Avatar PNG",
+  toolDownloadAllCsv: "Download all as CSV",
+  toolDownloadAllJson: "Download all as JSON",
+  toolCopied: "Copied",
+  toolCopyFailed: "Copy failed — select the text and copy by hand.",
+  toolPngFailed: "Could not draw the avatar image. Try again.",
+  toolResultEmpty: "Press Generate and a profile card appears here.",
+  toolJsonDetails: "Profile data (JSON)",
+  toolPrivacyLine: "Runs entirely in your browser — nothing is uploaded, no account needed.",
+  footerNote: "All people on this site are fictional and generated on the spot. Names, emails and pictures belong to no one.",
+  footerBackToTool: "Generate a person now",
+  contactFormTitle: "Send a message",
+  contactFormEmailLabel: "Your email",
+  contactFormEmailPlaceholder: "you@example.com",
+  contactFormMessageLabel: "Message",
+  contactFormMessagePlaceholder: "What can we help with?",
+  contactFormSubmit: "Send message",
+  contactFormSending: "Sending…",
+  contactFormStored: "Message stored — we'll reply to {email}.",
+  contactFormFailed: "That didn't go through. Please try again in a moment.",
 } satisfies Record<string, string>;
 
 export type UiStringKey = keyof typeof primary;

@@ -1,0 +1,318 @@
+// Random Person Generator — Worker API routes.
+// Auth (Google), plan limits (/api/pay/plan) and the contact form.
+// Purchases are paused for this site (publicSalesAllowed: false in
+// lib/site-config.json): the /api/pay endpoints report that state honestly
+// instead of starting a checkout, and there are no checkout links on the site.
+
+const JSON_HEADERS = { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" };
+
+function json(data, status = 200, extraHeaders = {}) {
+  return new Response(JSON.stringify(data), { status, headers: { ...JSON_HEADERS, ...extraHeaders } });
+}
+
+function badRequest(message, code) {
+  return json({ ok: false, error: code ?? "bad_request", message }, 400);
+}
+
+// ---------------------------------------------------------------- plans ---
+
+// The in-code catalog mirrors migrations/0002_plan_limits.sql so /api/pay/plan
+// answers even if the DB is unreachable.
+const PLAN_LIMITS = {
+  free: { period: null, priceUsd: 0, limits: { maxCardsPerRun: 1, exports: ["csv", "json", "png"], cardsKeptPerMonth: 50, templates: false, zipExport: false, batchPanel: false } },
+  "starter-pack": { period: null, priceUsd: 4.99, limits: { quotaTotal: 40, maxCardsPerRun: 10, exports: ["csv", "json", "png"], templates: false, zipExport: false, batchPanel: false, neverExpires: true } },
+  pro: { period: "monthly", priceUsd: 8, annualPriceUsd: 80, limits: { maxCardsPerMonth: 150, maxCardsPerRun: 50, exports: ["csv", "json", "png"], templates: true, zipExport: true, batchPanel: true } },
+  studio: { period: "monthly", priceUsd: 20, annualPriceUsd: 200, limits: { maxCardsPerMonth: 500, maxCardsPerRun: 100, exports: ["csv", "json", "png"], templates: true, zipExport: true, batchPanel: true } },
+  "studio-pack": { period: null, priceUsd: 9.99, limits: { quotaTotal: 80, maxCardsPerRun: 10, exports: ["csv", "json", "png"], templates: false, zipExport: false, batchPanel: false, neverExpires: true } },
+};
+
+async function readPlanLimits(env) {
+  try {
+    const db = requireDb(env);
+    const rows = await db.prepare("SELECT tier_id, period, price_usd, annual_price_usd, limits_json FROM plan_limits").all();
+    const out = {};
+    for (const row of rows.results ?? []) {
+      out[row.tier_id] = {
+        period: row.period ?? null,
+        priceUsd: Number(row.price_usd ?? 0),
+        annualPriceUsd: row.annual_price_usd == null ? null : Number(row.annual_price_usd),
+        limits: typeof row.limits_json === "string" ? JSON.parse(row.limits_json) : {},
+      };
+    }
+    return Object.keys(out).length ? out : PLAN_LIMITS;
+  } catch {
+    return PLAN_LIMITS;
+  }
+}
+
+function requireDb(env) {
+  if (!env.DB) throw new Error("db_binding_missing");
+  return env.DB;
+}
+
+async function planRoute(env) {
+  const catalog = await readPlanLimits(env);
+  return json({
+    ok: true,
+    sales: { publicSalesAllowed: false, reason: "owner_paused" },
+    tiers: Object.entries(catalog).map(([tierId, entry]) => ({
+      tier: tierId,
+      period: entry.period ?? null,
+      priceUsd: entry.priceUsd ?? 0,
+      annualPriceUsd: entry.annualPriceUsd ?? null,
+      limits: entry.limits ?? {},
+    })),
+  });
+}
+
+// ----------------------------------------------------------------- auth ---
+
+const SESSION_COOKIE = "rpg_session";
+
+function readCookie(request, name) {
+  const header = request.headers.get("cookie") ?? "";
+  for (const part of header.split(";")) {
+    const [key, ...rest] = part.trim().split("=");
+    if (key === name) return decodeURIComponent(rest.join("="));
+  }
+  return null;
+}
+
+function newToken() {
+  const bytes = new Uint8Array(32);
+  crypto.getRandomValues(bytes);
+  return Array.from(bytes, (b) => b.toString(16).padStart(2, "0")).join("");
+}
+
+async function hashToken(token) {
+  const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(token));
+  return Array.from(new Uint8Array(digest), (b) => b.toString(16).padStart(2, "0")).join("");
+}
+
+function siteUrl(env, request) {
+  const fromEnv = env.NEXT_PUBLIC_SITE_URL;
+  if (fromEnv) return fromEnv.replace(/\/$/, "");
+  return new URL(request.url).origin;
+}
+
+function authReady(env) {
+  return Boolean(env.GOOGLE_CLIENT_ID && env.GOOGLE_CLIENT_SECRET);
+}
+
+// GET /api/auth/config — the contract's response shape is {sign_in_ready:boolean};
+// the contract sample answers 200 with sign_in_ready:false when the key is
+// missing, so this endpoint never 4xx/5xxs a browser (it reports ready:false).
+async function authConfig(env) {
+  const ready = authReady(env);
+  return json({
+    sign_in_ready: ready,
+    provider: "google",
+    required: true,
+    ready,
+  }, 200);
+}
+
+async function authStart(request, env) {
+  if (!authReady(env)) {
+    // Contract: a browser navigation to /api/auth/google/start without the
+    // owner's Google client credentials answers 302 to
+    // /?sign_in=google_auth_not_configured (a human-readable page), a script
+    // 409. Never a 4xx/5xx page for a browser.
+    const wantsPage = (request.headers.get("accept") ?? "").includes("text/html");
+    if (wantsPage) {
+      const origin = siteUrl(env, request);
+      return new Response(null, { status: 302, headers: { location: `${origin}/?sign_in=google_auth_not_configured` } });
+    }
+    return json({ ok: false, error: "google_auth_not_configured", message: "Google sign-in is not configured yet." }, 409);
+  }
+  const origin = siteUrl(env, request);
+  const state = newToken();
+  const redirectUri = `${origin}/api/auth/google/callback`;
+  const params = new URLSearchParams({
+    client_id: env.GOOGLE_CLIENT_ID,
+    redirect_uri: redirectUri,
+    response_type: "code",
+    scope: "openid email profile",
+    state,
+    prompt: "select_account",
+  });
+  const headers = { "set-cookie": `${SESSION_COOKIE}_oauth_state=${state}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=600` };
+  return new Response(null, { status: 302, headers: { location: `https://accounts.google.com/o/oauth2/v2/auth?${params}`, ...headers } });
+}
+
+async function authCallback(request, env) {
+  const url = new URL(request.url);
+  const code = url.searchParams.get("code");
+  const st = url.searchParams.get("state");
+  if (!authReady(env)) {
+    const origin = siteUrl(env, request);
+    return new Response(null, { status: 302, headers: { location: `${origin}/?sign_in=google_auth_not_configured` } });
+  }
+  if (!code || !st || st !== readCookie(request, `${SESSION_COOKIE}_oauth_state`)) {
+    return json({ ok: false, error: "invalid_state", message: "The sign-in attempt could not be verified. Please try again." }, 400);
+  }
+  const origin = siteUrl(env, request);
+  try {
+    const tokenResponse = await fetch("https://oauth2.googleapis.com/token", {
+      method: "POST",
+      headers: { "content-type": "application/x-www-form-urlencoded" },
+      body: new URLSearchParams({
+        code,
+        client_id: env.GOOGLE_CLIENT_ID,
+        client_secret: env.GOOGLE_CLIENT_SECRET,
+        redirect_uri: `${origin}/api/auth/google/callback`,
+        grant_type: "authorization_code",
+      }),
+    });
+    const tokenBody = await tokenResponse.json();
+    if (!tokenResponse.ok || !tokenBody.id_token) {
+      return json({ ok: false, error: "token_exchange_failed", message: "Google did not accept the sign-in attempt." }, 502);
+    }
+    const payload = JSON.parse(atob(String(tokenBody.id_token).split(".")[1].replace(/-/g, "+").replace(/_/g, "/")));
+    const sub = String(payload.sub ?? "");
+    const email = String(payload.email ?? "");
+    if (!sub || !email) {
+      return json({ ok: false, error: "no_email", message: "Google did not return an email address for this account." }, 502);
+    }
+    const db = requireDb(env);
+    const now = Math.floor(Date.now() / 1000);
+    const token = newToken();
+    const tokenHash = await hashToken(token);
+    const expires = now + 60 * 60 * 24 * 30;
+    await db.prepare(
+      "INSERT INTO auth_sessions (token_hash, google_sub, email, name, picture_url, created_at, last_seen_at, expires_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?) " +
+      "ON CONFLICT(token_hash) DO UPDATE SET last_seen_at = excluded.last_seen_at"
+    ).bind(tokenHash, sub, email, payload.name ?? null, typeof payload.picture === "string" ? payload.picture : null, now, now, expires).run();
+    const headers = {
+      "set-cookie": `${SESSION_COOKIE}=${token}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=${60 * 60 * 24 * 30}`,
+      "location": "/?sign_in=ok",
+    };
+    return new Response(null, { status: 302, headers });
+  } catch (err) {
+    console.error("auth_callback_failed", String(err));
+    return json({ ok: false, error: "auth_failed", message: "Sign-in could not be completed right now." }, 500);
+  }
+}
+
+async function authMe(request, env) {
+  const token = readCookie(request, SESSION_COOKIE);
+  if (!token) return json({ ok: false, signedIn: false, error: "no_session" }, 401);
+  try {
+    const db = requireDb(env);
+    const tokenHash = await hashToken(token);
+    const now = Math.floor(Date.now() / 1000);
+    const row = await db.prepare(
+      "SELECT email, name, picture_url, expires_at FROM auth_sessions WHERE token_hash = ? AND expires_at > ?"
+    ).bind(tokenHash, now).first();
+    if (!row) return json({ ok: false, signedIn: false, error: "no_session" }, 401);
+    await db.prepare("UPDATE auth_sessions SET last_seen_at = ? WHERE token_hash = ?").bind(now, tokenHash).run();
+    return json({
+      ok: true,
+      signedIn: true,
+      user: { email: row.email, name: row.name ?? null, picture: row.picture_url ?? null },
+      plan: "free",
+      subscription: false,
+    });
+  } catch (err) {
+    console.error("auth_me_failed", String(err));
+    return json({ ok: false, signedIn: false, error: "unavailable" }, 503);
+  }
+}
+
+async function authLogout(request, env) {
+  const token = readCookie(request, SESSION_COOKIE);
+  if (token) {
+    try {
+      const db = requireDb(env);
+      const tokenHash = await hashToken(token);
+      await db.prepare("DELETE FROM auth_sessions WHERE token_hash = ?").bind(tokenHash).run();
+    } catch (err) {
+      console.error("auth_logout_failed", String(err));
+    }
+  }
+  const clear = `${SESSION_COOKIE}=; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=0`;
+  const wantsPage = (request.headers.get("accept") ?? "").includes("text/html") && !request.headers.get("x-requested-with");
+  if (wantsPage) {
+    return new Response(null, { status: 303, headers: { "set-cookie": clear, "location": "/" } });
+  }
+  return json({ ok: true, signedOut: true }, 200, { "set-cookie": clear });
+}
+
+// ------------------------------------------------------------------ pay ---
+
+// Purchases are paused: publicSalesAllowed is false in lib/site-config.json,
+// so no checkout is ever created here. The endpoints still answer honestly so
+// a page that asks reports the state instead of a 4xx/5xx.
+async function payCheckout(request, env) {
+  return json({ ok: false, error: "sales_paused", message: "Purchases are paused for now. The free tool keeps working." }, 503);
+}
+
+async function payReturn(request) {
+  return json({ ok: false, error: "sales_paused", message: "Purchases are paused for now." }, 503);
+}
+
+async function payWebhook(request) {
+  return json({ ok: false, error: "sales_paused", message: "Purchases are paused for now." }, 503);
+}
+
+async function payPortal(request, env) {
+  return json({ ok: false, error: "sales_paused", message: "Purchases are paused for now." }, 503);
+}
+
+// --------------------------------------------------------------- contact --
+
+async function contactPost(request, env) {
+  let body;
+  try {
+    body = await request.json();
+  } catch {
+    return badRequest("Invalid JSON body");
+  }
+  const email = String(body?.email ?? "").trim();
+  const message = String(body?.message ?? "").trim();
+  if (!email || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) {
+    return json({ ok: false, error: "invalid_email", message: "Please enter a valid email address so we can reply." }, 400);
+  }
+  if (!message || message.length < 10) {
+    return json({ ok: false, error: "message_too_short", message: "Please write at least a short message (10 characters)." }, 400);
+  }
+  if (message.length > 5000) {
+    return json({ ok: false, error: "message_too_long", message: "That message is too long (5000 characters maximum)." }, 400);
+  }
+  try {
+    await env.DB.prepare(
+      "INSERT INTO shipsite_contact_messages (email, message, created_at) VALUES (?, ?, ?)"
+    ).bind(email, message, Math.floor(Date.now() / 1000)).run();
+    return json({ ok: true, stored: true }, 200);
+  } catch (err) {
+    console.error("contact_store_failed", String(err));
+    return json({ ok: false, error: "store_failed", message: "Your message could not be stored right now. Please try again shortly." }, 500);
+  }
+}
+
+// --------------------------------------------------------------- dispatch --
+
+export async function handleApiRequest(request, env, ctx) {
+  const url = new URL(request.url);
+  const path = url.pathname;
+  const method = request.method;
+
+  if (path === "/api/auth/config" && method === "GET") return await authConfig(env);
+  if (path === "/api/auth/google/start" && method === "GET") return await authStart(request, env);
+  if (path === "/api/auth/google/callback" && method === "GET") return await authCallback(request, env);
+  if (path === "/api/auth/me" && method === "GET") return await authMe(request, env);
+  if (path === "/api/auth/logout" && method === "POST") return await authLogout(request, env);
+
+  if (path === "/api/pay/checkout" && method === "GET") return await payCheckout(request, env);
+  if (path === "/api/pay/return" && method === "GET") return await payReturn(request);
+  if (path === "/api/pay/webhook" && method === "POST") return await payWebhook(request);
+  if (path === "/api/pay/portal" && method === "GET") return await payPortal(request);
+  if (path === "/api/pay/plan" && method === "GET") return await planRoute(env);
+
+  if (path === "/api/_site/contact" && method === "POST") return await contactPost(request, env);
+
+  if (path.startsWith("/api/")) {
+    return json({ ok: false, error: "not_found", message: "No such API route." }, 404);
+  }
+  return null;
+}
