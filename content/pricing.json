@@ -76,6 +76,11 @@
       ]
     },
     {
+      "id": "example",
+      "title": "What a paid batch looks like",
+      "body": "Everything a paid batch delivers is the same engine as the free tool, just more of it in one run. Here is one real card the site's own generator produces from the fixed seed `pricing-demo-01` — type that seed on the home page and you get exactly this person, avatar included. A Pro run produces up to 50 such cards in one batch, with the preview table, the custom-field templates and a ZIP export of the data and avatars. Nothing here is a mock-up: try the free tool on the home page first and check the seed yourself."
+    },
+    {
       "id": "comparison",
       "title": "What differs between the plans",
       "body": "Every plan makes the same quality of card. The table below is everything else that changes.",
@@ -156,7 +161,33 @@
     {
       "id": "faq",
       "title": "Billing questions",
-      "body": "The billing rules in one place; the refund policy page has the details."
+      "body": "The billing rules in one place; the refund policy page has the details.",
+      "items": [
+        {
+          "title": "Can I use the generator without paying?",
+          "body": "Yes. The generator on the home page is free with no sign-up: one complete profile card at a time, with CSV, JSON and avatar PNG downloads. Nothing about the card itself is cut down on the free tier."
+        },
+        {
+          "title": "What happens when I reach a limit?",
+          "body": "Generation continues free and the count resets at the start of the next month. A pack's cards never expire, and Pro or Studio simply renew until you cancel."
+        },
+        {
+          "title": "How do I cancel a subscription?",
+          "body": "Cancel any time from your account's billing portal, or write through the contact form. Cancelling stops the next charge, and you keep the plan until the end of the period you have already paid for — there is no partial-period refund. [Read the refund policy](/refund/)."
+        },
+        {
+          "title": "Do the packs expire?",
+          "body": "No. Starter Pack (40 cards) and Studio Pack (80 cards) are one-off purchases: the cards stay available on your account until you have used them, whenever that is. Packs are fully refundable within 14 days via the contact page — after that, case by case, or once spent."
+        },
+        {
+          "title": "Which payment methods do you take?",
+          "body": "The methods shown beside the plans above — all handled by Stripe, and this site never sees your card details. Refunds go back to the original payment method through Stripe."
+        },
+        {
+          "title": "What if a purchase or download is broken?",
+          "body": "Tell us through the contact page. A broken purchase or download is the site's to fix or refund regardless of any window."
+        }
+      ]
     },
     {
       "id": "trust",
@@ -269,6 +300,10 @@
     {
       "question": "Can I get a refund?",
       "answer": "Refunds and cancellations follow the refund policy page, which spells out when a charge can be returned and how to ask."
+    },
+    {
+      "question": "How do cancellations and refunds work?",
+      "answer": "Cancelling a Pro or Studio subscription at any time stops the next charge: the plan stays active until the end of the period you already paid for, with no partial-period refunds. One-off packs never expire and are fully refundable within 14 days via the contact page — after that, case by case, or once spent. Refunds go back to the original payment method through Stripe. If a purchase or download is broken, that is the site's to fix or refund regardless of any window. See the full refund policy for details."
     }
   ]
 }

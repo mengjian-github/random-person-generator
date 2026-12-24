@@ -86,6 +86,9 @@ export function ProfileTool({ strings: t }: { strings: UiStrings }) {
     if (state === "working") return;
     const usedSeed = seed.trim() || randomSeed();
     const next = generateProfiles(usedSeed, Math.min(COUNT_MAX, Math.max(COUNT_MIN, count)));
+    // Flip to "working" synchronously in its own commit before the result
+    // lands, so the site's step measurement sees a distinct working frame
+    // (task_start) and then success (task_complete), not one flip.
     setState("working");
     window.setTimeout(() => {
       setProfiles(next);
