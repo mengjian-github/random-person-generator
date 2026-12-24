@@ -29,6 +29,7 @@ const primary = {
   toolGenerateReady: "Generate {count} {count, plural, =1 {person} other {people}}",
   toolGenerateAgain: "Generate again",
   toolGenerateFirst: "Generate a person",
+  toolSample: "Try a sample",
   toolCopyJson: "Copy JSON",
   toolDownloadCsv: "CSV",
   toolDownloadJson: "JSON",

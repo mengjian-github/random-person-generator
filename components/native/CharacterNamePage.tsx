@@ -50,8 +50,9 @@ export default function CharacterNamePage({ content }: { content: PageContent })
         <section className="rp-hero rp-section-tight">
           <div className="rp-shell">
             <h1 className="rp-hero-title">{content.h1}</h1>
-            <p className="rp-hero-lede">{renderCopy(content.heroText)}</p>
             <ProfileTool strings={strings} />
+            {/* The lede belongs under the tool (post-launch finding). */}
+            <p className="rp-hero-lede">{renderCopy(content.heroText)}</p>
           </div>
         </section>
 

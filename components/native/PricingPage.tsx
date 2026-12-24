@@ -18,13 +18,16 @@ function Body({ text }: { text: string }) {
   const leadText = lead.join("");
   const restText = rest.join("").replace(/^:\s*/, "");
   const sentences = restText.split(SENTENCE_SPLIT).filter(Boolean);
+  // In a plan card the copy is read as a wall: one sentence per line, with
+  // spacing between, so each line can be scanned on its own (post-launch
+  // finding). The plan copy's bold phrase leads already carry [label](href).
+  const lines = leadText ? [leadText, ...sentences] : sentences;
   return (
-    <p>
-      {leadText ? <span className="rp-plan-lead">{leadText}</span> : null}
-      {sentences.map((sentence, i) => (
-        <span key={i}>{i === 0 && leadText && !/^[\s:]/.test(sentence) ? " " : ""}{sentence}</span>
+    <ul className="rp-sentences">
+      {lines.map((line, i) => (
+        <li key={i}>{line}</li>
       ))}
-    </p>
+    </ul>
   );
 }
 

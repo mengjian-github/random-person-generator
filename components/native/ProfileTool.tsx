@@ -70,7 +70,10 @@ function ProfileCard({ profile }: { profile: Profile }) {
 export function ProfileTool({ strings: t }: { strings: UiStrings }) {
   const [count, setCount] = useState(COUNT_MIN);
   const [seed, setSeed] = useState("");
-  const [profiles, setProfiles] = useState<Profile[]>(() => generateProfiles(ARRIVAL_SEED, 1));
+  // Before any input the result area is empty and the exports readout is
+  // hidden (post-launch findings): a "Try a sample" action beside the
+  // inputs puts a real generated card on the first screen instead.
+  const [shown, setShown] = useState<Profile[]>([]);
   const [state, setState] = useState<ToolState>("idle");
   const [copied, setCopied] = useState(false);
   const [pngBusy, setPngBusy] = useState(false);
@@ -78,27 +81,35 @@ export function ProfileTool({ strings: t }: { strings: UiStrings }) {
   const copiedTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const generateLabel =
-    state === "idle"
-      ? t.toolGenerateFirst
-      : formatMessage(t.toolGenerateReady, { count });
+    state === "idle" ? t.toolGenerateFirst : formatMessage(t.toolGenerateReady, { count });
 
-  function generate() {
+  function run(next: Profile[], nextSeed: string) {
     if (state === "working") return;
-    const usedSeed = seed.trim() || randomSeed();
-    const next = generateProfiles(usedSeed, Math.min(COUNT_MAX, Math.max(COUNT_MIN, count)));
     // Flip to "working" synchronously in its own commit before the result
     // lands, so the site's step measurement sees a distinct working frame
     // (task_start) and then success (task_complete), not one flip.
     setState("working");
     window.setTimeout(() => {
-      setProfiles(next);
+      setShown(next);
       setState("success");
     }, 60);
   }
 
+  function generate() {
+    if (state === "working") return;
+    const usedSeed = seed.trim() || randomSeed();
+    run(generateProfiles(usedSeed, Math.min(COUNT_MAX, Math.max(COUNT_MIN, count))), usedSeed);
+  }
+
+  function trySample() {
+    if (state === "working") return;
+    setSeed(ARRIVAL_SEED);
+    run(generateProfiles(ARRIVAL_SEED, 1), ARRIVAL_SEED);
+  }
+
   async function copyJson() {
     try {
-      await navigator.clipboard.writeText(profilesToJson(profiles));
+      await navigator.clipboard.writeText(profilesToJson(shown));
       setCopied(true);
       if (copiedTimer.current) clearTimeout(copiedTimer.current);
       copiedTimer.current = setTimeout(() => setCopied(false), 2000);
@@ -108,19 +119,21 @@ export function ProfileTool({ strings: t }: { strings: UiStrings }) {
   }
 
   function downloadCsv() {
-    downloadBlob(new Blob([profilesToCsv(profiles)], { type: "text/csv;charset=utf-8" }), `people-${profiles[0].seed}.csv`);
+    if (!shown.length) return;
+    downloadBlob(new Blob([profilesToCsv(shown)], { type: "text/csv;charset=utf-8" }), `people-${shown[0].seed}.csv`);
   }
 
   function downloadJson() {
-    downloadBlob(new Blob([profilesToJson(profiles)], { type: "application/json;charset=utf-8" }), `people-${profiles[0].seed}.json`);
+    if (!shown.length) return;
+    downloadBlob(new Blob([profilesToJson(shown)], { type: "application/json;charset=utf-8" }), `people-${shown[0].seed}.json`);
   }
 
   async function downloadPng() {
-    if (pngBusy) return;
+    if (pngBusy || !shown.length) return;
     setPngBusy(true);
     try {
-      const blob = await avatarToPngBlob(profiles[0].avatar_svg);
-      downloadBlob(blob, `avatar-${profiles[0].id}.png`);
+      const blob = await avatarToPngBlob(shown[0].avatar_svg);
+      downloadBlob(blob, `avatar-${shown[0].id}.png`);
     } catch {
       setNotice(t.toolPngFailed);
     } finally {
@@ -141,9 +154,13 @@ export function ProfileTool({ strings: t }: { strings: UiStrings }) {
       <div className="rp-tool-panel">
         <div className="rp-tool-grid">
           <div className="rp-tool-cards" aria-live="polite">
-            {profiles.map((profile) => (
-              <ProfileCard key={profile.id} profile={profile} />
-            ))}
+            {shown.length === 0 ? (
+              <p className="rp-tool-empty">{t.toolResultEmpty}</p>
+            ) : (
+              shown.map((profile) => (
+                <ProfileCard key={profile.id} profile={profile} />
+              ))
+            )}
           </div>
           <div className="rp-tool-controls">
             <div className="rp-field">
@@ -192,7 +209,18 @@ export function ProfileTool({ strings: t }: { strings: UiStrings }) {
             >
               {generateLabel}
             </button>
-            <div className="rp-exports" aria-label="Export this card" role="group" data-export-state={state === "idle" ? "empty" : "ready"}>
+            <button
+              type="button"
+              id="pcg-sample"
+              data-tool-action="sample"
+              className="rp-sample-btn"
+              onClick={trySample}
+            >
+              {t.toolSample}
+            </button>
+            {shown.length > 0 ? (
+              <>
+                <div className="rp-exports" aria-label="Export this card" role="group" data-export-state="ready">
               <button type="button" id="pcg-copy" data-tool-action="copy-json" data-shipsite-export className="rp-export-btn" onClick={copyJson}>
                 {copied ? t.toolCopied : t.toolCopyJson}
               </button>
@@ -216,7 +244,9 @@ export function ProfileTool({ strings: t }: { strings: UiStrings }) {
               >
                 {t.toolDownloadAvatar}
               </button>
-            </div>
+                </div>
+              </>
+            ) : null}
             {notice ? (
               <p className="rp-error" role="alert">
                 {notice}
@@ -228,7 +258,7 @@ export function ProfileTool({ strings: t }: { strings: UiStrings }) {
         <details className="rp-json">
           <summary>{t.toolJsonDetails}</summary>
           <pre data-tool-output id="pcg-json-output" aria-live="polite">
-            {profilesToJson(profiles)}
+            {profilesToJson(shown)}
           </pre>
         </details>
       </div>

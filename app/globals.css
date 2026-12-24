@@ -213,6 +213,14 @@
   gap: 14px;
   align-content: start;
 }
+/* Before the first card exists the result column stays empty and obvious —
+   a hint line, not a result, and it never reads as output. */
+.rp-tool-empty {
+  margin: 0;
+  color: var(--rp-muted, #5b5f6b);
+  font-size: 15px;
+  text-wrap: pretty;
+}
 .rp-card {
   border: 1.5px solid var(--line);
   border-radius: var(--radius);
@@ -379,6 +387,28 @@
   font-size: 17px;
   margin-top: 2px;
 }
+/* One quiet secondary action under the primary: the sample loads the demo
+   card without pre-filling any input (P33). */
+.rp-sample-btn {
+  width: 100%;
+  min-height: 44px;
+  margin-top: 8px;
+  padding: 10px 16px;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text);
+  background: var(--surface-alt);
+  border: 1.5px solid var(--line);
+  border-radius: var(--radius-control);
+  cursor: pointer;
+}
+.rp-sample-btn:hover {
+  border-color: var(--navy);
+}
+.rp-sample-btn:active {
+  transform: translateY(1px);
+}
 /* The main path stays: inputs, then the one primary action (Generate). Every
    export sits below it as one quiet row of underlined text links — no fill,
    no border, a 24px tap target — so Copy JSON never reads as plain text
@@ -426,21 +456,25 @@
   font-size: 19px;
   margin: 0;
 }
-.rp-plan-card > p {
+/* The plan body is one sentence per line with room between the lines, so a
+   stack of 7 long items reads as a scannable list, not a wall. */
+.rp-plan-card .rp-sentences {
+  list-style: none;
+  margin: 0;
+  padding: 0;
   display: flex;
   flex-direction: column;
   gap: 0.55em;
-  margin: 0;
   font-size: 15px;
   line-height: 1.6;
   text-wrap: pretty;
 }
-.rp-plan-card > p > span {
+.rp-plan-card .rp-sentences > li {
   display: block;
 }
 /* The bold phrase that opens each item gets its own line above a hairline,
    so the eye can scan the lead of every item first. */
-.rp-plan-card > p > .rp-plan-lead {
+.rp-plan-card .rp-sentences > li:first-child {
   font-weight: 700;
   border-bottom: 1px solid var(--line);
   padding-bottom: 0.55em;
