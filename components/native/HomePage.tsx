@@ -64,7 +64,6 @@ export default function HomePage() {
           <div className="rp-shell">
             <h1 className="rp-hero-title">{home.h1}</h1>
             <ProfileTool strings={strings} />
-            <p className="rp-hero-lede">{home.heroText}</p>
             <div className="rp-hero-ctas">
               {home.ctas.map((cta) =>
                 cta.primary ? (
@@ -88,6 +87,9 @@ export default function HomePage() {
             <section key={section.id} id={section.id} className="rp-section">
               <div className="rp-shell">
                 <h2>{section.title}</h2>
+                {section.id === "tool" ? (
+                  <p className="rp-hero-lede">{home.heroText}</p>
+                ) : null}
                 {section.id === "how-it-works" && "steps" in section ? (
                   <div className="rp-cols rp-cols-75">
                     <div>

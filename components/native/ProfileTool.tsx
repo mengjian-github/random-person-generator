@@ -192,7 +192,7 @@ export function ProfileTool({ strings: t }: { strings: UiStrings }) {
             >
               {generateLabel}
             </button>
-            <div className="rp-exports" aria-label="Export this card" role="group">
+            <div className="rp-exports" aria-label="Export this card" role="group" data-export-state={state === "idle" ? "empty" : "ready"}>
               <button type="button" id="pcg-copy" data-tool-action="copy-json" data-shipsite-export className="rp-export-btn" onClick={copyJson}>
                 {copied ? t.toolCopied : t.toolCopyJson}
               </button>

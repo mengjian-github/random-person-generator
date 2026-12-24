@@ -391,6 +391,91 @@
   border-top: 1px solid var(--line);
   padding-top: 6px;
 }
+/* The export row shows what a card can be copied or downloaded as — an
+   empty readout before anything has been exported reads as a broken part
+   (post-launch finding), so the row waits for the tool's first value. */
+.rp-exports[data-export-state="empty"] {
+  display: none;
+}
+
+/* ---------- scannable structure for the plan-card wall ----------
+   The plan grid opens with 7 items that each run ~36 words from a bold
+   phrase; read as one paragraph block they form a wall (post-launch
+   1440px finding), so every card becomes a card of short lines: one line
+   per sentence, a rule between the lead and the rest, generous spacing.
+   Same rule for the home page's use-case tiles — one shared component
+   class, no page-local override. */
+.rp-grid-cards {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 20px;
+}
+.rp-tile {
+  border: 1.5px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  padding: 20px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.rp-tile h3 {
+  font-size: 19px;
+  margin: 0;
+}
+.rp-plan-card > p {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55em;
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+.rp-plan-card > p > span {
+  display: block;
+}
+/* The bold phrase that opens each item gets its own line above a hairline,
+   so the eye can scan the lead of every item first. */
+.rp-plan-card > p > .rp-plan-lead {
+  font-weight: 700;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 0.55em;
+}
+
+/* ---------- pricing comparison table ----------
+   The first column carries the row labels ("Custom field templates"): at
+   390px it shrank to 116px and stacked the words five lines deep
+   (post-launch finding), so the table keeps a label column wide enough
+   for its words and the .ss-scroll wrapper scrolls the rest. */
+.rp-table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  font-size: 15px;
+}
+.rp-table th,
+.rp-table td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+  overflow-wrap: break-word;
+}
+.rp-table thead th {
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--rp-muted, #5b5f6b);
+}
+.rp-table tbody th {
+  width: 40%;
+  min-width: 11rem;
+  font-weight: 700;
+}
 .rp-export-btn {
   min-height: 24px;
   background: none;

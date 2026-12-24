@@ -4,15 +4,26 @@ import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
 type Section = (typeof pricing)["sections"][number];
 type PlanItem = { title: string; body: string };
 
+const SENTENCE_SPLIT = /(?<=[.!?])\s+(?=[A-Z0-9“])/;
+
 function Body({ text }: { text: string }) {
   const parts = text.split(/(\[[^\]]+\]\([^)]+\))/g);
+  const lead: string[] = [];
+  const rest: string[] = [];
+  parts.forEach((part) => {
+    const match = part.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
+    const target = match ? lead : rest;
+    target.push(part);
+  });
+  const leadText = lead.join("");
+  const restText = rest.join("").replace(/^:\s*/, "");
+  const sentences = restText.split(SENTENCE_SPLIT).filter(Boolean);
   return (
     <p>
-      {parts.map((part, i) => {
-        const match = part.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
-        if (match) return <a key={i} href={match[2]}>{match[1]}</a>;
-        return part;
-      })}
+      {leadText ? <span className="rp-plan-lead">{leadText}</span> : null}
+      {sentences.map((sentence, i) => (
+        <span key={i}>{i === 0 && leadText && !/^[\s:]/.test(sentence) ? " " : ""}{sentence}</span>
+      ))}
     </p>
   );
 }
