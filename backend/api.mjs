@@ -361,6 +361,8 @@ async function authLogout(request, env) {
 // the OWNER_RELAY_SECRET signature itself and answers the platform's probe.
 // It runs alongside these callbacks and is routed from handleApiRequest.
 import { payRelay } from "./relay.mjs";
+import { ensureProjectSchema } from "./schema.mjs";
+import { fulfillStripeEvent } from "./pay-fulfillment.mjs";
 
 // Purchases are paused: publicSalesAllowed is false in lib/site-config.json,
 // so no checkout is ever created here. The endpoints still answer honestly so
@@ -395,111 +397,6 @@ async function verifyStripeSignature(request, secret, payload) {
   const mac = new Uint8Array(await crypto.subtle.sign("HMAC", key, encoder.encode(`${timestamp}.${payload}`)));
   const macHex = [...mac].map((b) => b.toString(16).padStart(2, "0")).join("");
   return signatures.includes(macHex);
-}
-
-// ---- Stripe fulfillment (shared by /api/pay/webhook and the relay) -------
-
-// Takes an ALREADY VERIFIED Stripe event: no Stripe-Signature or
-// OWNER_RELAY_SECRET check happens here (the webhook route verifies the
-// signature, the relay module verifies its own HMAC). Orders, buyers, plan,
-// price, currency, amount, livemode, refund, subscription and entitlement
-// rules are all honored below.
-//
-// Fulfillment is idempotent by provider order and Stripe event id across both
-// entry points: `orders.provider_order_id` dedupes the business effect, and
-// `shipsite_processed_events` dedupes by event id so retries of the same event
-// never double-write.
-async function ensureProcessedEventsTable(db) {
-  await db.prepare(
-    "CREATE TABLE IF NOT EXISTS shipsite_processed_events (event_id TEXT PRIMARY KEY, event_type TEXT, order_id TEXT, processed_at TEXT NOT NULL)"
-  ).run();
-}
-
-export async function fulfillStripeEvent(event, env) {
-  const db = requireDb(env);
-  await ensureProcessedEventsTable(db);
-  const eventId = String(event?.id ?? "");
-  const type = String(event?.type ?? "");
-  const data = event?.data ?? {};
-  const obj = data?.object ?? {};
-  const mode = event?.livemode ? "live" : "test";
-
-  // Replay / cross-entry dedupe by event id. If this exact event was already
-  // processed (by the webhook or the relay) we answer {received:true} again
-  // without any writes.
-  if (eventId) {
-    const seen = await db.prepare("SELECT 1 AS ok FROM shipsite_processed_events WHERE event_id = ?").bind(eventId).first();
-    if (seen) return { received: true, duplicate: true };
-  }
-
-  // ---- checkout.session.completed: grant the purchased plan ----
-  if (type === "checkout.session.completed") {
-    const projectId = String(obj.metadata?.shipsite_project_id ?? env.SHIPSITE_PROJECT_ID ?? "");
-    // Unrelated notification: acknowledge without side effects.
-    if (projectId && env.SHIPSITE_PROJECT_ID && projectId !== env.SHIPSITE_PROJECT_ID) {
-      return { received: true, ignored: "foreign_project" };
-    }
-    const orderId = String(obj.metadata?.order_id ?? obj.id ?? "");
-    const tierId = String(obj.metadata?.shipsite_tier_id ?? obj.metadata?.plan ?? "");
-    const userKey = String(obj.customer_details?.email ?? obj.customer_email ?? obj.customer ?? "");
-    const amountUsd = (obj.amount_total ?? 0) / 100;
-    const currency = String(obj.currency ?? "usd").toLowerCase();
-    const period = String(obj.metadata?.period ?? obj.metadata?.interval ?? "") || null;
-    const subscription = Boolean(obj.subscription ?? obj.mode === "subscription");
-
-    // Business dedupe by provider order id: a second delivery of the same
-    // session never double-grants. Record the event id so the second
-    // delivery is also a no-op.
-    const existing = orderId ? await db.prepare("SELECT id FROM orders WHERE provider_order_id = ?").bind(orderId).first() : null;
-    if (existing) {
-      if (eventId) await db.prepare("INSERT OR IGNORE INTO shipsite_processed_events (event_id, event_type, order_id, processed_at) VALUES (?, ?, ?, ?)").bind(eventId, type, orderId, new Date().toISOString()).run();
-      return { received: true, duplicate: true };
-    }
-
-    const nowIso = new Date().toISOString();
-    const orderIdRow = orderId || `ord_${crypto.randomUUID()}`;
-    await db.prepare(
-      "INSERT INTO orders (id, provider, provider_order_id, mode, tier_id, period, amount_usd, currency, status, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)"
-    ).bind(orderIdRow, "stripe", orderId, mode, tierId, period, amountUsd, currency, "paid", nowIso, nowIso).run();
-
-    if (userKey && tierId) {
-      // Idempotent grant keyed by (user_key, tier_id): the same plan is never
-      // granted twice; the row's quota/period is refreshed to the latest order.
-      await db.prepare(
-        "INSERT INTO user_plans (id, user_key, tier_id, period, status, created_at, updated_at) VALUES (?, ?, ?, ?, 'active', ?, ?) " +
-        "ON CONFLICT DO NOTHING"
-      ).bind(`up_${crypto.randomUUID()}`, userKey, tierId, period, nowIso, nowIso).run();
-      await db.prepare(
-        "UPDATE user_plans SET status = 'active', updated_at = ? WHERE user_key = ? AND tier_id = ?"
-      ).bind(nowIso, userKey, tierId).run();
-    }
-
-    if (eventId) await db.prepare("INSERT OR IGNORE INTO shipsite_processed_events (event_id, event_type, order_id, processed_at) VALUES (?, ?, ?, ?)").bind(eventId, type, orderId, nowIso).run();
-    return { received: true };
-  }
-
-  // ---- charge.refunded: revoke the entitlement for the refunded plan ----
-  if (type === "charge.refunded") {
-    const orderId = String(obj.metadata?.order_id ?? obj.payment_intent ?? obj.id ?? "");
-    const refundId = String(obj.refunds?.data?.[0]?.id ?? obj.id ?? "");
-    if (!orderId) return { received: true, ignored: "no_order" };
-    const seenRefund = await db.prepare("SELECT 1 AS ok FROM shipsite_processed_events WHERE event_id = ?").bind(refundId || eventId).first();
-    if (seenRefund) return { received: true, duplicate: true };
-
-    const order = await db.prepare("SELECT id, tier_id FROM orders WHERE provider_order_id = ?").bind(orderId).first();
-    if (order) {
-      await db.prepare("UPDATE orders SET status = 'refunded', updated_at = ? WHERE provider_order_id = ?").bind(new Date().toISOString(), orderId).run();
-      await db.prepare(
-        "UPDATE user_plans SET status = 'revoked', updated_at = ? WHERE order_id = ? AND tier_id = ?"
-      ).bind(new Date().toISOString(), orderId, order.tier_id).run();
-    }
-    if (eventId || refundId) await db.prepare("INSERT OR IGNORE INTO shipsite_processed_events (event_id, event_type, order_id, processed_at) VALUES (?, ?, ?, ?)").bind(refundId || eventId, type, orderId, new Date().toISOString()).run();
-    return { received: true };
-  }
-
-  // ---- Everything else: acknowledge with no side effects ----
-  if (eventId) await db.prepare("INSERT OR IGNORE INTO shipsite_processed_events (event_id, event_type, order_id, processed_at) VALUES (?, ?, ?, ?)").bind(eventId, type, null, new Date().toISOString()).run();
-  return { received: true };
 }
 
 // Direct Stripe webhook: verify STRIPE_WEBHOOK_SECRET, then fulfill. When the
