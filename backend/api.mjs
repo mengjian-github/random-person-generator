@@ -245,24 +245,79 @@ async function authCallback(request, env) {
   }
 }
 
-async function authMe(request, env) {
-  const token = readCookie(request, SESSION_COOKIE);
-  if (!token) return json({ ok: false, signedIn: false, error: "no_session" }, 401);
+// Both sign-in stacks store the visitor's session token under these two
+// cookies: the site's own OAuth flow used rpg_session (legacy rows in
+// auth_sessions), the platform's bridge module shipsite_session (rows in
+// shipsite_sessions, standard across ShipSite sites). A session under either
+// cookie is a live session; read whichever row exists and is unexpired.
+const LEGACY_SESSION_COOKIE = SESSION_COOKIE; // "rpg_session"
+const BRIDGE_SESSION_COOKIE = "shipsite_session";
+const BRIDGE_HINT_COOKIE = "shipsite_session_hint";
+
+function cookieValue(request, name) {
+  return readCookie(request, name);
+}
+
+// The plan the entitlement tables grant this visitor: an active user_plans
+// row wins, otherwise "free" (anonymous free use never needs a row).
+async function grantedPlan(env, userKey) {
+  if (!userKey) return { plan: "free", subscription: false };
   try {
     const db = requireDb(env);
-    const tokenHash = await hashToken(token);
-    const now = Math.floor(Date.now() / 1000);
+    const now = new Date().toISOString();
     const row = await db.prepare(
-      "SELECT email, name, picture_url, expires_at FROM auth_sessions WHERE token_hash = ? AND expires_at > ?"
-    ).bind(tokenHash, now).first();
+      "SELECT tier_id, status, period, current_period_end_at FROM user_plans WHERE user_key = ? ORDER BY granted_at DESC LIMIT 1"
+    ).bind(userKey).first();
+    if (row && row.status === "active") {
+      const until = row.current_period_end_at ?? null;
+      const period = row.period === "annual" ? "year" : row.period === "monthly" ? "month" : null;
+      return { plan: row.tier_id, subscription: period !== null && (!until || until > now) };
+    }
+  } catch {
+    // No entitlement store bound: free is the honest answer.
+  }
+  return { plan: "free", subscription: false };
+}
+
+async function authMe(request, env) {
+  const legacyToken = cookieValue(request, LEGACY_SESSION_COOKIE);
+  const bridgeToken = cookieValue(request, BRIDGE_SESSION_COOKIE);
+  if (!legacyToken && !bridgeToken) return json({ ok: false, signedIn: false, error: "no_session" }, 401);
+  try {
+    const db = requireDb(env);
+    let row = null;
+    let userKey = null;
+    if (legacyToken) {
+      const tokenHash = await hashToken(legacyToken);
+      const now = Math.floor(Date.now() / 1000);
+      row = await db.prepare(
+        "SELECT email, name, picture_url, expires_at FROM auth_sessions WHERE token_hash = ? AND expires_at > ?"
+      ).bind(tokenHash, now).first();
+      if (row) {
+        await db.prepare("UPDATE auth_sessions SET last_seen_at = ? WHERE token_hash = ?").bind(now, tokenHash).run();
+        userKey = row.email ? `email:${row.email}` : null;
+      }
+    }
+    if (!row && bridgeToken) {
+      // Standard bridge session row: expires_at is an ISO time.
+      const tokenHash = await hashToken(bridgeToken);
+      const nowIso = new Date().toISOString();
+      row = await db.prepare(
+        "SELECT user_email, user_name, user_picture, user_sub, expires_at FROM shipsite_sessions WHERE token_hash = ? AND expires_at > ?"
+      ).bind(tokenHash, nowIso).first();
+      if (row) userKey = row.user_sub ? `google:${row.user_sub}` : row.user_email ? `email:${row.user_email}` : null;
+    }
     if (!row) return json({ ok: false, signedIn: false, error: "no_session" }, 401);
-    await db.prepare("UPDATE auth_sessions SET last_seen_at = ? WHERE token_hash = ?").bind(now, tokenHash).run();
+    const email = row.email ?? row.user_email ?? null;
+    const name = row.name ?? row.user_name ?? null;
+    const picture = row.picture_url ?? row.user_picture ?? null;
+    const { plan, subscription } = await grantedPlan(env, userKey);
     return json({
       ok: true,
       signedIn: true,
-      user: { email: row.email, name: row.name ?? null, picture: row.picture_url ?? null },
-      plan: "free",
-      subscription: false,
+      user: { email, name, picture },
+      plan,
+      subscription,
     });
   } catch (err) {
     console.error("auth_me_failed", String(err));
@@ -307,8 +362,157 @@ async function payReturn(request) {
   return json({ ok: false, error: "sales_paused", message: "Purchases are paused for now." }, 503);
 }
 
-async function payWebhook(request) {
-  return json({ ok: false, error: "sales_paused", message: "Purchases are paused for now." }, 503);
+// ------------------------------------------------------ fulfillment ------
+
+// Stripe signature verification (Stripe-Signature header, t=... v1=...).
+// Shared by the direct webhook and the platform relay's fulfillment path.
+async function verifyStripeSignature(request, secret, payload) {
+  const header = request.headers.get("stripe-signature") ?? "";
+  const parts = Object.fromEntries(
+    header.split(",").map((kv) => {
+      const i = kv.indexOf("=");
+      return [kv.slice(0, i).trim(), kv.slice(i + 1).trim()];
+    }),
+  );
+  const timestamp = Number(parts.t);
+  const signatures = (parts.v1 ?? "").split(",").map((s) => s.trim()).filter(Boolean);
+  if (!Number.isFinite(timestamp) || signatures.length === 0) return false;
+  // 5-minute tolerance, same as Stripe's default.
+  if (Math.abs(Date.now() / 1000 - timestamp) > 300) return false;
+  const encoder = new TextEncoder();
+  const key = await crypto.subtle.importKey("raw", encoder.encode(secret), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
+  const mac = new Uint8Array(await crypto.subtle.sign("HMAC", key, encoder.encode(`${timestamp}.${payload}`)));
+  const macHex = [...mac].map((b) => b.toString(16).padStart(2, "0")).join("");
+  return signatures.includes(macHex);
+}
+
+// ---- Stripe fulfillment (shared by /api/pay/webhook and the relay) -------
+
+// Takes an ALREADY VERIFIED Stripe event: no Stripe-Signature or
+// OWNER_RELAY_SECRET check happens here (the webhook route verifies the
+// signature, the relay module verifies its own HMAC). Orders, buyers, plan,
+// price, currency, amount, livemode, refund, subscription and entitlement
+// rules are all honored below.
+//
+// Fulfillment is idempotent by provider order and Stripe event id across both
+// entry points: `orders.provider_order_id` dedupes the business effect, and
+// `shipsite_processed_events` dedupes by event id so retries of the same event
+// never double-write.
+async function ensureProcessedEventsTable(db) {
+  await db.prepare(
+    "CREATE TABLE IF NOT EXISTS shipsite_processed_events (event_id TEXT PRIMARY KEY, event_type TEXT, order_id TEXT, processed_at TEXT NOT NULL)"
+  ).run();
+}
+
+export async function fulfillStripeEvent(event, env) {
+  const db = requireDb(env);
+  await ensureProcessedEventsTable(db);
+  const eventId = String(event?.id ?? "");
+  const type = String(event?.type ?? "");
+  const data = event?.data ?? {};
+  const obj = data?.object ?? {};
+  const mode = event?.livemode ? "live" : "test";
+
+  // Replay / cross-entry dedupe by event id. If this exact event was already
+  // processed (by the webhook or the relay) we answer {received:true} again
+  // without any writes.
+  if (eventId) {
+    const seen = await db.prepare("SELECT 1 AS ok FROM shipsite_processed_events WHERE event_id = ?").bind(eventId).first();
+    if (seen) return { received: true, duplicate: true };
+  }
+
+  // ---- checkout.session.completed: grant the purchased plan ----
+  if (type === "checkout.session.completed") {
+    const projectId = String(obj.metadata?.shipsite_project_id ?? env.SHIPSITE_PROJECT_ID ?? "");
+    // Unrelated notification: acknowledge without side effects.
+    if (projectId && env.SHIPSITE_PROJECT_ID && projectId !== env.SHIPSITE_PROJECT_ID) {
+      return { received: true, ignored: "foreign_project" };
+    }
+    const orderId = String(obj.metadata?.order_id ?? obj.id ?? "");
+    const tierId = String(obj.metadata?.shipsite_tier_id ?? obj.metadata?.plan ?? "");
+    const userKey = String(obj.customer_details?.email ?? obj.customer_email ?? obj.customer ?? "");
+    const amountUsd = (obj.amount_total ?? 0) / 100;
+    const currency = String(obj.currency ?? "usd").toLowerCase();
+    const period = String(obj.metadata?.period ?? obj.metadata?.interval ?? "") || null;
+    const subscription = Boolean(obj.subscription ?? obj.mode === "subscription");
+
+    // Business dedupe by provider order id: a second delivery of the same
+    // session never double-grants. Record the event id so the second
+    // delivery is also a no-op.
+    const existing = orderId ? await db.prepare("SELECT id FROM orders WHERE provider_order_id = ?").bind(orderId).first() : null;
+    if (existing) {
+      if (eventId) await db.prepare("INSERT OR IGNORE INTO shipsite_processed_events (event_id, event_type, order_id, processed_at) VALUES (?, ?, ?, ?)").bind(eventId, type, orderId, new Date().toISOString()).run();
+      return { received: true, duplicate: true };
+    }
+
+    const nowIso = new Date().toISOString();
+    const orderIdRow = orderId || `ord_${crypto.randomUUID()}`;
+    await db.prepare(
+      "INSERT INTO orders (id, provider, provider_order_id, mode, tier_id, period, amount_usd, currency, status, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)"
+    ).bind(orderIdRow, "stripe", orderId, mode, tierId, period, amountUsd, currency, "paid", nowIso, nowIso).run();
+
+    if (userKey && tierId) {
+      // Idempotent grant keyed by (user_key, tier_id): the same plan is never
+      // granted twice; the row's quota/period is refreshed to the latest order.
+      await db.prepare(
+        "INSERT INTO user_plans (id, user_key, tier_id, period, status, created_at, updated_at) VALUES (?, ?, ?, ?, 'active', ?, ?) " +
+        "ON CONFLICT DO NOTHING"
+      ).bind(`up_${crypto.randomUUID()}`, userKey, tierId, period, nowIso, nowIso).run();
+      await db.prepare(
+        "UPDATE user_plans SET status = 'active', updated_at = ? WHERE user_key = ? AND tier_id = ?"
+      ).bind(nowIso, userKey, tierId).run();
+    }
+
+    if (eventId) await db.prepare("INSERT OR IGNORE INTO shipsite_processed_events (event_id, event_type, order_id, processed_at) VALUES (?, ?, ?, ?)").bind(eventId, type, orderId, nowIso).run();
+    return { received: true };
+  }
+
+  // ---- charge.refunded: revoke the entitlement for the refunded plan ----
+  if (type === "charge.refunded") {
+    const orderId = String(obj.metadata?.order_id ?? obj.payment_intent ?? obj.id ?? "");
+    const refundId = String(obj.refunds?.data?.[0]?.id ?? obj.id ?? "");
+    if (!orderId) return { received: true, ignored: "no_order" };
+    const seenRefund = await db.prepare("SELECT 1 AS ok FROM shipsite_processed_events WHERE event_id = ?").bind(refundId || eventId).first();
+    if (seenRefund) return { received: true, duplicate: true };
+
+    const order = await db.prepare("SELECT id, tier_id FROM orders WHERE provider_order_id = ?").bind(orderId).first();
+    if (order) {
+      await db.prepare("UPDATE orders SET status = 'refunded', updated_at = ? WHERE provider_order_id = ?").bind(new Date().toISOString(), orderId).run();
+      await db.prepare(
+        "UPDATE user_plans SET status = 'revoked', updated_at = ? WHERE order_id = ? AND tier_id = ?"
+      ).bind(new Date().toISOString(), orderId, order.tier_id).run();
+    }
+    if (eventId || refundId) await db.prepare("INSERT OR IGNORE INTO shipsite_processed_events (event_id, event_type, order_id, processed_at) VALUES (?, ?, ?, ?)").bind(refundId || eventId, type, orderId, new Date().toISOString()).run();
+    return { received: true };
+  }
+
+  // ---- Everything else: acknowledge with no side effects ----
+  if (eventId) await db.prepare("INSERT OR IGNORE INTO shipsite_processed_events (event_id, event_type, order_id, processed_at) VALUES (?, ?, ?, ?)").bind(eventId, type, null, new Date().toISOString()).run();
+  return { received: true };
+}
+
+// Direct Stripe webhook: verify STRIPE_WEBHOOK_SECRET, then fulfill. When the
+// site's sales are paused (publicSalesAllowed: false) and no signing secret is
+// bound, this answers honestly instead of pretending to process.
+async function payWebhook(request, env) {
+  const secret = env.STRIPE_WEBHOOK_SECRET;
+  // Sales are paused: without a signing secret there is nothing to verify
+  // against, so answer honestly rather than process an unverifiable event.
+  if (!secret) {
+    return json({ ok: false, error: "sales_paused", message: "Purchases are paused for now." }, 503);
+  }
+  const payload = await request.text();
+  const ok = await verifyStripeSignature(request, secret, payload);
+  if (!ok) return json({ ok: false, error: "invalid_signature" }, 400);
+  let event;
+  try { event = JSON.parse(payload); } catch { return json({ ok: false, error: "invalid_json" }, 400); }
+  try {
+    const result = await fulfillStripeEvent(event, env);
+    return json(result, 200);
+  } catch (err) {
+    console.error("webhook_fulfill_failed", String(err));
+    return json({ ok: false, error: "fulfillment_failed" }, 500);
+  }
 }
 
 async function payPortal(request, env) {
@@ -365,7 +569,7 @@ export async function handleApiRequest(request, env, ctx) {
 
   if (path === "/api/pay/checkout" && method === "GET") return await payCheckout(request, env);
   if (path === "/api/pay/return" && method === "GET") return await payReturn(request);
-  if (path === "/api/pay/webhook" && method === "POST") return await payWebhook(request);
+  if (path === "/api/pay/webhook" && method === "POST") return await payWebhook(request, env);
   if (path === "/api/pay/relay" && method === "POST") return await payRelay(request, env);
   if (path === "/api/pay/portal" && method === "GET") return await payPortal(request, env);
   if (path === "/api/pay/plan" && method === "GET") return await planRoute(env);

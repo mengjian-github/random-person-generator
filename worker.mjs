@@ -1,4 +1,6 @@
-import { handleApiRequest } from "./backend/api.mjs";
+import { handleApiRequest, fulfillStripeEvent } from "./backend/api.mjs";
+import { handleShipsiteAuth } from "./lib/shipsite-auth.mjs";
+import { handleShipsiteRelay } from "./lib/shipsite-relay.mjs";
 // CSP script-src (CSP_SCRIPT_SRC wrangler var):
 //   unset / anything else -> no script-src of either kind (the default). The
 //                            enforced header still carries base-uri,
@@ -203,6 +205,21 @@ export default {
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
     const canonical = publicHostRedirect(request, env);
     if (canonical) return Response.redirect(canonical, 308);
+
+    // Platform modules mounted before every site route: sign-in (OAuth bridge
+    // endpoints and its session cookies) and the relay (signed Stripe events
+    // from the owner's gateway). Both answer only their own paths and return
+    // null otherwise, so /api/auth/me, /api/auth/logout and /api/pay/webhook
+    // keep reaching the site's handlers below.
+    const authResponse = await handleShipsiteAuth(request, env, { projectId: env.SHIPSITE_PROJECT_ID });
+    if (authResponse) return authResponse;
+
+    const relayResponse = await handleShipsiteRelay(request, env, {
+      projectId: env.SHIPSITE_PROJECT_ID,
+      fulfill: (event, e) => fulfillStripeEvent(event, e),
+    });
+    if (relayResponse) return relayResponse;
+
     if (new URL(request.url).pathname.startsWith("/api/")) {
       return handleApiRequest(request, env, ctx);
     }

@@ -1,0 +1,7 @@
+todo
+[ ] 1 Mount handleShipsiteAuth + handleShipsiteRelay at top of fetch in worker.mjs
+[ ] 2 Session routes /api/auth/me + /api/auth/logout read shipsite_sessions (SHA-256 token_hash), 401/200/303 semantics
+[ ] 3 Extract fulfillStripeEvent(event, env) shared by /api/pay/webhook and /api/pay/relay with cross-route dedupe
+[ ] 4 wrangler.toml SHIPSITE_PROJECT_ID plain var in [env.production.vars] and [env.preview.vars]
+[ ] 5 Offline checkout harness (.cache) per offline-checkout.json with mock provider, exact mapping + rejects
+[ ] 6 Build check passes; record_fix / self_review
