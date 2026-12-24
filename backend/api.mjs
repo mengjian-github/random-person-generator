@@ -326,17 +326,28 @@ async function authMe(request, env) {
 }
 
 async function authLogout(request, env) {
-  const token = readCookie(request, SESSION_COOKIE);
-  if (token) {
+  // Revoke whichever session stack issued the visitor's cookie: the site's
+  // own OAuth flow (auth_sessions, rpg_session) and the platform bridge
+  // (shipsite_sessions, shipsite_session + its hint cookie) both count.
+  const clear = [
+    `${SESSION_COOKIE}=; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=0`,
+    `${BRIDGE_SESSION_COOKIE}=; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=0`,
+    `${BRIDGE_HINT_COOKIE}=; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=0`,
+  ].join(", ");
+  const tokens = [
+    ["auth_sessions", readCookie(request, SESSION_COOKIE)],
+    ["shipsite_sessions", readCookie(request, BRIDGE_SESSION_COOKIE)],
+  ];
+  for (const [table, token] of tokens) {
+    if (!token) continue;
     try {
       const db = requireDb(env);
       const tokenHash = await hashToken(token);
-      await db.prepare("DELETE FROM auth_sessions WHERE token_hash = ?").bind(tokenHash).run();
+      await db.prepare(`DELETE FROM ${table} WHERE token_hash = ?`).bind(tokenHash).run();
     } catch (err) {
-      console.error("auth_logout_failed", String(err));
+      console.error("auth_logout_failed", table, String(err));
     }
   }
-  const clear = `${SESSION_COOKIE}=; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=0`;
   const wantsPage = (request.headers.get("accept") ?? "").includes("text/html") && !request.headers.get("x-requested-with");
   if (wantsPage) {
     return new Response(null, { status: 303, headers: { "set-cookie": clear, "location": "/" } });
