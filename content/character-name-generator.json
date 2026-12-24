@@ -1,0 +1,100 @@
+{
+  "title": "Character Name Generator — Original Names for Writers and Game Masters",
+  "description": "Generate up to 10 character names at once in your browser: a clean list of names to copy or export as CSV and JSON. Lock the ones you like, retype a seed to reproduce the exact same list — no account needed.",
+  "h1": "Character Name Generator",
+  "heroText": "Generate up to 10 original character names at once — lock the ones you like, reuse the seed to bring a list back, and copy or export it.",
+  "ctas": [
+    {
+      "label": "Generate names",
+      "href": "#tool",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "writers-and-gamemasters",
+      "title": "Names for writers and game masters",
+      "body": "A name is the first thing a reader or a player meets. Writers naming characters use the generator when a walk-on needs something better than a placeholder: generate ten, lock the one that sounds right, and move on with the scene. Game masters naming NPCs get a whole table of townsfolk in one press — the innkeeper, the harbour clerk, the guild scribe — ready before the session starts. One name is a decision; ten names in front of you is a choice."
+    },
+    {
+      "id": "lock-and-favorite",
+      "title": "Lock the names you keep",
+      "body": "Every name in the list can be locked or marked as a favorite before you generate again, so the ones you like stay on screen while the rest roll over. Each run carries a seed — a short code printed above the list. Type the same seed back in and the generator produces exactly the same names again, on any device, months later, so a cast you built in one session is reproducible in the next."
+    },
+    {
+      "id": "exports",
+      "title": "Copy, CSV and JSON export",
+      "body": "Copy the whole list with one press, or download it as CSV for a story bible or a spreadsheet, as JSON for scripts and test data, and as a printable list for the table. Everything is generated on your device — nothing is uploaded, so exports work offline too."
+    },
+    {
+      "id": "closing",
+      "title": "Need more than a name?",
+      "body": "When a name is not enough, build the whole person: the [Random Character Generator](/random-character-generator/) adds an age, occupation, interests, a short bio and an illustrated avatar to the name you already have — and the [home page](/) generator fills a profile card one at a time, free and without sign-up."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Are these names real people's names?",
+      "answer": "No. Every name is generated on the spot from name parts in your browser — they belong to no one, and you are free to use any of them in your fiction."
+    },
+    {
+      "question": "How many names can I generate at once?",
+      "answer": "Up to 10 in one press. Lock or favorite the ones you want to keep, then generate again for a fresh list."
+    },
+    {
+      "question": "Can I get the same list twice?",
+      "answer": "Yes. Enter the seed printed above the list and the generator reproduces that exact list again, on any device."
+    },
+    {
+      "question": "Can I export the list?",
+      "answer": "Yes — copy it with one press, or download it as CSV, JSON or a printable list. Generation runs in your browser, so it works offline too."
+    },
+    {
+      "question": "Do I need an account?",
+      "answer": "No. The generator is free and needs no sign-up; nothing you generate leaves your device."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Character Name Generator",
+        "applicationCategory": "GameApplication",
+        "operatingSystem": "Any (browser)",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "description": "Generate up to 10 original character names at once — lock the ones you like and reuse the seed to reproduce any list exactly, in your browser."
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Are these names real people's names?",
+            "acceptedAnswer": { "@type": "Answer", "text": "No. Every name is generated on the spot from name parts in your browser — they belong to no one, and you are free to use any of them in your fiction." }
+          },
+          {
+            "@type": "Question",
+            "name": "How many names can I generate at once?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Up to 10 in one press. Lock or favorite the ones you want to keep, then generate again for a fresh list." }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I get the same list twice?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Yes. Enter the seed printed above the list and the generator reproduces that exact list again, on any device." }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I export the list?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Yes — copy it with one press, or download it as CSV, JSON or a printable list. Generation runs in your browser, so it works offline too." }
+          },
+          {
+            "@type": "Question",
+            "name": "Do I need an account?",
+            "acceptedAnswer": { "@type": "Answer", "text": "No. The generator is free and needs no sign-up; nothing you generate leaves your device." }
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -45,6 +45,21 @@
       "lastModified": "2026-12-23"
     },
     {
+      "path": "/character-name-generator/",
+      "contentKey": "character-name-generator",
+      "title": "Character Name Generator — Original Names for Writers and Game Masters",
+      "description": "Generate up to 10 character names at once in your browser: a clean list of names to copy or export as CSV and JSON. Lock the ones you like, retype a seed to reproduce the exact same list, no account needed.",
+      "index": true,
+      "canonical": "/character-name-generator/",
+      "navLabel": "",
+      "role": "tool_variant",
+      "routeArchetype": "tool",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "lastModified": "2026-12-24",
+      "coverageMode": "primary"
+    },
+    {
       "path": "/random-character-generator/",
       "contentKey": "random-character-generator",
       "title": "Random Character Generator — Complete Fictional Character Profiles",
@@ -1147,6 +1162,10 @@
         {
           "label": "Random character generator",
           "href": "/random-character-generator/"
+        },
+        {
+          "label": "Character name generator",
+          "href": "/character-name-generator/"
         },
         {
           "label": "Pricing",
