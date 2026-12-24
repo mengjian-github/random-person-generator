@@ -159,6 +159,9 @@ async function authStart(request, env) {
   }
   const origin = siteUrl(env, request);
   const state = newToken();
+  // Replay protection: a fresh nonce per attempt, bound to the state cookie so
+  // the callback can only accept the id_token issued for this exact attempt.
+  const nonce = newToken();
   const redirectUri = `${origin}/api/auth/google/callback`;
   const params = new URLSearchParams({
     client_id: env.GOOGLE_CLIENT_ID,
@@ -166,9 +169,10 @@ async function authStart(request, env) {
     response_type: "code",
     scope: "openid email profile",
     state,
+    nonce,
     prompt: "select_account",
   });
-  const headers = { "set-cookie": `${SESSION_COOKIE}_oauth_state=${state}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=600` };
+  const headers = { "set-cookie": `${SESSION_COOKIE}_oauth_state=${state}.${nonce}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=600` };
   return new Response(null, { status: 302, headers: { location: `https://accounts.google.com/o/oauth2/v2/auth?${params}`, ...headers } });
 }
 
@@ -182,6 +186,16 @@ async function authCallback(request, env) {
   }
   if (!code || !st || st !== readCookie(request, `${SESSION_COOKIE}_oauth_state`)) {
     return json({ ok: false, error: "invalid_state", message: "The sign-in attempt could not be verified. Please try again." }, 400);
+  }
+  // The cookie holds "<state>.<nonce>", minted together in authStart: the
+  // state proves the browser came back from our redirect, the nonce proves
+  // the id_token was issued for this exact attempt (replay protection).
+  const bound = String(readCookie(request, `${SESSION_COOKIE}_oauth_state`));
+  const sep = bound.lastIndexOf(".");
+  const expectedNonce = sep > 0 ? bound.slice(sep + 1) : "";
+  const clearState = `${SESSION_COOKIE}_oauth_state=; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=0`;
+  if (!expectedNonce) {
+    return json({ ok: false, error: "invalid_state", message: "The sign-in attempt could not be verified. Please try again." }, 400, { "set-cookie": clearState });
   }
   const origin = siteUrl(env, request);
   try {
@@ -198,9 +212,14 @@ async function authCallback(request, env) {
     });
     const tokenBody = await tokenResponse.json();
     if (!tokenResponse.ok || !tokenBody.id_token) {
-      return json({ ok: false, error: "token_exchange_failed", message: "Google did not accept the sign-in attempt." }, 502);
+      return json({ ok: false, error: "token_exchange_failed", message: "Google did not accept the sign-in attempt." }, 502, { "set-cookie": clearState });
     }
     const payload = JSON.parse(atob(String(tokenBody.id_token).split(".")[1].replace(/-/g, "+").replace(/_/g, "/")));
+    // The id_token must be the one this attempt asked for (nonce bound to the
+    // state cookie) and must come from Google for this client (issuer).
+    if (String(payload.nonce ?? "") !== expectedNonce || String(payload.iss ?? "") !== "https://accounts.google.com") {
+      return json({ ok: false, error: "invalid_token", message: "The sign-in attempt could not be verified. Please try again." }, 401, { "set-cookie": clearState });
+    }
     const sub = String(payload.sub ?? "");
     const email = String(payload.email ?? "");
     if (!sub || !email) {
