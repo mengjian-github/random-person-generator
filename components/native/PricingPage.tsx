@@ -1,3 +1,4 @@
+import { Fragment } from "react";
 import pricing from "@/content/pricing.json";
 import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
 
@@ -9,25 +10,44 @@ const SENTENCE_SPLIT = /(?<=[.!?])\s+(?=[A-Z0-9“])/;
 function Body({ text }: { text: string }) {
   const parts = text.split(/(\[[^\]]+\]\([^)]+\))/g);
   const lead: string[] = [];
-  const rest: string[] = [];
-  parts.forEach((part) => {
-    const match = part.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
-    const target = match ? lead : rest;
-    target.push(part);
-  });
-  const leadText = lead.join("");
-  const restText = rest.join("").replace(/^:\s*/, "");
+  let i = 0;
+  // Only a run of link-only parts at the very start is a lead; a link that
+  // shows up inside a sentence stays in place and renders as an anchor.
+  while (i < parts.length && /^\[[^\]]+\]\([^)]+\)$/.test(parts[i])) {
+    lead.push(parts[i]);
+    i += 1;
+  }
+  const restText = parts.slice(i).join("").replace(/^:\s*/, "");
   const sentences = restText.split(SENTENCE_SPLIT).filter(Boolean);
   // In a plan card the copy is read as a wall: one sentence per line, with
   // spacing between, so each line can be scanned on its own (post-launch
-  // finding). The plan copy's bold phrase leads already carry [label](href).
-  const lines = leadText ? [leadText, ...sentences] : sentences;
+  // finding). The plan copy's bold phrase leads already carry [label](href),
+  // rendered as anchors (post-launch finding), never as raw bracket syntax.
+  const lines = lead.length > 0 ? [lead.join(""), ...sentences] : sentences;
   return (
     <ul className="rp-sentences">
-      {lines.map((line, i) => (
-        <li key={i}>{line}</li>
+      {lines.map((line, li) => (
+        <li key={li}>
+          <Line text={line} />
+        </li>
       ))}
     </ul>
+  );
+}
+
+function Line({ text }: { text: string }) {
+  const parts = text.split(/(\[[^\]]+\]\([^)]+\))/g);
+  return (
+    <>
+      {parts.map((part, pi) => {
+        const match = part.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
+        return match ? (
+          <a key={pi} href={match[2]}>{match[1]}</a>
+        ) : (
+          <Fragment key={pi}>{part}</Fragment>
+        );
+      })}
+    </>
   );
 }
 
@@ -41,7 +61,7 @@ export default function PricingPage() {
       <SiteHeader route="/pricing/" />
       <main id="main">
         <section className="rp-section-tight">
-          <div className="rp-shell rp-page-head">
+          <div className="rp-shell page-head">
             <h1>{pricing.h1}</h1>
             <p className="rp-lede">{pricing.heroText}</p>
           </div>
