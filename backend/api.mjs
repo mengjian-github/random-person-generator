@@ -1,5 +1,6 @@
 // Random Person Generator — Worker API routes.
-// Auth (Google), plan limits (/api/pay/plan) and the contact form.
+// Auth (Google), plan limits (/api/pay/plan), the contact form and the
+// Shipsite relay (/api/pay/relay, implemented in ./relay.mjs).
 // Purchases are paused for this site (publicSalesAllowed: false in
 // lib/site-config.json): the /api/pay endpoints report that state honestly
 // instead of starting a checkout, and there are no checkout links on the site.
@@ -25,6 +26,37 @@ const PLAN_LIMITS = {
   studio: { period: "monthly", priceUsd: 20, annualPriceUsd: 200, limits: { maxCardsPerMonth: 500, maxCardsPerRun: 100, exports: ["csv", "json", "png"], templates: true, zipExport: true, batchPanel: true } },
   "studio-pack": { period: null, priceUsd: 9.99, limits: { quotaTotal: 80, maxCardsPerRun: 10, exports: ["csv", "json", "png"], templates: false, zipExport: false, batchPanel: false, neverExpires: true } },
 };
+
+// The checkout mapping: one entry per purchasable plan, keyed by planId,
+// mirroring the approved pricing contract (.shipsite/plan/offline-checkout.json
+// and migrations/0002_plan_limits.sql). Pure data — no provider, no network.
+const CHECKOUT_PLANS = {
+  "starter-pack": { interval: "none", amountUsd: 4.99, currency: "usd" },
+  "pro": { interval: "month", amountUsd: 8, currency: "usd" },
+  "pro-annual": { interval: "year", amountUsd: 80, currency: "usd" },
+  "studio": { interval: "month", amountUsd: 20, currency: "usd" },
+  "studio-annual": { interval: "year", amountUsd: 200, currency: "usd" },
+  "studio-pack": { interval: "none", amountUsd: 9.99, currency: "usd" },
+};
+
+// Pure mapping from a requested plan to the exact price to charge. Rejects
+// unknown plans, wrong billing periods and plans without a configured price.
+// Never starts a checkout itself: the provider (env.PROVIDER in tests, the
+// real one in the checkout route) is only asked to price what maps exactly.
+export async function resolvePlanCheckout({ planId, interval } = {}, env = {}) {
+  if (typeof planId !== "string" || !planId || !Object.prototype.hasOwnProperty.call(CHECKOUT_PLANS, planId)) {
+    return { ok: false, error: "unknown_plan" };
+  }
+  const plan = CHECKOUT_PLANS[planId];
+  if (interval !== plan.interval) return { ok: false, error: "wrong_interval" };
+  if (plan.amountUsd == null) return { ok: false, error: "missing_price" };
+  let price = null;
+  if (env && env.PROVIDER) {
+    price = await env.PROVIDER.createPrice({ planId, interval: plan.interval, amountUsd: plan.amountUsd, currency: plan.currency });
+  }
+  if (!price || !price.id) return { ok: false, error: "missing_price" };
+  return { ok: true, planId, interval: plan.interval, amountUsd: plan.amountUsd, currency: plan.currency, price };
+}
 
 async function readPlanLimits(env) {
   try {
@@ -240,6 +272,11 @@ async function authLogout(request, env) {
 
 // ------------------------------------------------------------------ pay ---
 
+// The Shipsite relay (POST /api/pay/relay) lives in ./relay.mjs: it verifies
+// the OWNER_RELAY_SECRET signature itself and answers the platform's probe.
+// It runs alongside these callbacks and is routed from handleApiRequest.
+import { payRelay } from "./relay.mjs";
+
 // Purchases are paused: publicSalesAllowed is false in lib/site-config.json,
 // so no checkout is ever created here. The endpoints still answer honestly so
 // a page that asks reports the state instead of a 4xx/5xx.
@@ -310,7 +347,8 @@ export async function handleApiRequest(request, env, ctx) {
   if (path === "/api/pay/checkout" && method === "GET") return await payCheckout(request, env);
   if (path === "/api/pay/return" && method === "GET") return await payReturn(request);
   if (path === "/api/pay/webhook" && method === "POST") return await payWebhook(request);
-  if (path === "/api/pay/portal" && method === "GET") return await payPortal(request);
+  if (path === "/api/pay/relay" && method === "POST") return await payRelay(request, env);
+  if (path === "/api/pay/portal" && method === "GET") return await payPortal(request, env);
   if (path === "/api/pay/plan" && method === "GET") return await planRoute(env);
 
   if (path === "/api/_site/contact" && method === "POST") return await contactPost(request, env);
