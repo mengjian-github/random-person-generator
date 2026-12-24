@@ -45,6 +45,20 @@
       "lastModified": "2026-12-23"
     },
     {
+      "path": "/random-character-generator/",
+      "contentKey": "random-character-generator",
+      "title": "Random Character Generator — Complete Fictional Character Profiles",
+      "description": "Generate a complete random character in your browser: name, age, occupation, interests, a short bio and an original avatar. Reuse a seed to reproduce the exact same character, then copy or export JSON, CSV and PNG.",
+      "index": true,
+      "canonical": "/random-character-generator/",
+      "navLabel": "",
+      "role": "tool_variant",
+      "routeArchetype": "tool",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "lastModified": "2026-12-24"
+    },
+    {
       "path": "/pricing/",
       "contentKey": "pricing",
       "title": "Pricing — Random Person Generator",
@@ -1129,6 +1143,10 @@
         {
           "label": "Generator",
           "href": "/"
+        },
+        {
+          "label": "Random character generator",
+          "href": "/random-character-generator/"
         },
         {
           "label": "Pricing",

@@ -1,0 +1,82 @@
+{
+  "title": "Random Character Generator — complete fictional profiles",
+  "description": "Generate a complete random character in your browser: name, age, occupation, interests, a short bio and an original avatar. Reuse a seed to reproduce the exact same character, then copy or export JSON, CSV and PNG.",
+  "h1": "Random Character Generator",
+  "heroText": "One press gives you a complete fictional character — appearance-style avatar, occupation, interests and a short bio — generated entirely in your browser.",
+  "ctas": [
+    {
+      "label": "Generate a character",
+      "href": "#tool",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "writers-and-gamemasters",
+      "title": "How writers and game masters use complete character profiles",
+      "body": "A finished character is more than a name. A complete profile gives you everything you need to introduce a person in a scene and keep them consistent afterwards: the occupation tells you how they speak and what they worry about, the interests give them something to care about on the page, the bio sketches their history in two sentences, and the illustrated avatar fixes their appearance so the tall, grey-templed harbour clerk in chapter two is the same person in chapter twelve. Writers use profiles for walk-on characters who would otherwise stay cardboard; game masters use them for the innkeeper the party interrogates five minutes into a session, and for a whole table of ready-made townsfolk prepared the night before."
+    },
+    {
+      "id": "seeds",
+      "title": "Reproduce the same character with a seed",
+      "body": "Every character carries a seed — a short code printed on the card. Type the same seed into the seed field and the generator produces exactly the same character again, on any device, months later. Keep the seeds of characters you like in your notes and your cast stays reproducible; leave the field empty and every press deals a brand-new person."
+    },
+    {
+      "id": "exports",
+      "title": "Export options",
+      "body": "Copy the card as JSON with one press, or download the batch as CSV for spreadsheets and story bibles, as JSON for scripts and test data, and the illustrated avatar as a PNG. Everything is generated on your device — nothing is uploaded, so exports work offline too."
+    },
+    {
+      "id": "closing",
+      "title": "Start from the full generator",
+      "body": "Need a name, an age, a job and a bio in one card? That is the [Random Person Generator on our home page](/): one complete profile at a time, free and without sign-up — and this character variant shares the same engine, seeds and exports."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Are these real people?",
+      "answer": "No. Every character is fictional and generated on the spot — names, occupations, interests, bios and avatars belong to no one."
+    },
+    {
+      "question": "Can I get the same character twice?",
+      "answer": "Yes. Enter the seed printed on the card and the generator reproduces that exact character again, on any device."
+    },
+    {
+      "question": "How many characters can I make?",
+      "answer": "As many as you like — generation runs in your browser and needs no account."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Random Character Generator",
+        "applicationCategory": "GameApplication",
+        "operatingSystem": "Any (browser)",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "description": "Generate complete fictional character profiles — avatar, occupation, interests and bio — in your browser, with seeds that reproduce any character exactly."
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Are these real people?",
+            "acceptedAnswer": { "@type": "Answer", "text": "No. Every character is fictional and generated on the spot — names, occupations, interests, bios and avatars belong to no one." }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I get the same character twice?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Yes. Enter the seed printed on the card and the generator reproduces that exact character again, on any device." }
+          },
+          {
+            "@type": "Question",
+            "name": "How many characters can I make?",
+            "acceptedAnswer": { "@type": "Answer", "text": "As many as you like — generation runs in your browser and needs no account." }
+          }
+        ]
+      }
+    ]
+  }
+}
