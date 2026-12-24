@@ -797,7 +797,7 @@ details.rp-json {
   padding-block: clamp(32px, 6vw, 56px) 8px;
 }
 .page-head h1 {
-  font-size: clamp(30px, 4.4vw, 44px);
+  font-size: var(--text-display, clamp(30px, 4.4vw, 44px));
   margin: 0 0 10px;
   text-wrap: balance;
 }

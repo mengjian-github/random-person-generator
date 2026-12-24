@@ -62,7 +62,7 @@ export default function PricingPage() {
       <main id="main">
         <section className="rp-section-tight">
           <div className="rp-shell page-head">
-            <h1>{pricing.h1}</h1>
+            <h1 className="text-display">{pricing.h1}</h1>
             <p className="rp-lede">{pricing.heroText}</p>
           </div>
         </section>
