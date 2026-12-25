@@ -19,23 +19,32 @@ function faqItems(): FaqQA[] {
 }
 
 function Body({ text, className }: { text: string; className?: string }) {
-  // Approved copy carries occasional markdown-style links; render the common
-  // [label](href) form as anchors, everything else as plain text.
-  const parts = text.split(/(\[[^\]]+\]\([^)]+\))/g);
+  // Approved copy separates paragraphs with a blank line; render each as its
+  // own <p> so paragraphs keep breathing room. It also carries occasional
+  // markdown-style links; render the common [label](href) form as anchors,
+  // everything else as plain text.
+  const paragraphs = text.split(/\n\n+/);
   return (
-    <p className={className}>
-      {parts.map((part, i) => {
-        const match = part.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
-        if (match) {
-          return (
-            <a key={i} href={match[2]}>
-              {match[1]}
-            </a>
-          );
-        }
-        return part;
+    <>
+      {paragraphs.map((paragraph, pi) => {
+        const parts = paragraph.split(/(\[[^\]]+\]\([^)]+\))/g);
+        return (
+          <p key={pi} className={className}>
+            {parts.map((part, i) => {
+              const match = part.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
+              if (match) {
+                return (
+                  <a key={i} href={match[2]}>
+                    {match[1]}
+                  </a>
+                );
+              }
+              return part;
+            })}
+          </p>
+        );
       })}
-    </p>
+    </>
   );
 }
 
@@ -132,12 +141,25 @@ export default function HomePage() {
                     </>
                   ) : section.id === "seed-repro" && "steps" in section ? (
                     <>
+                      {/* In-page target for links to /#how-it-works. */}
+                      <span id="how-it-works" className="rp-anchor" aria-hidden="true" />
                       <Body text={section.body} className="rp-prose" />
                       <Steps section={section as Extract<Section, { steps: unknown }>} />
                     </>
                   ) : section.id === "exports" && "table" in section ? (
-                    <>
-                      <Body text={section.body} className="rp-prose" />
+                    <>\r <Body text={section.body} className="rp-prose" />
+                      {"figure" in section && section.figure ? (
+                        <figure className="rp-figure rp-media-figure">
+                          <img
+                            src={section.figure.src}
+                            alt={section.figure.alt}
+                            width={960}
+                            height={450}
+                            loading="lazy"
+                          />
+                          <figcaption>{section.figure.caption}</figcaption>
+                        </figure>
+                      ) : null}
                       <div className="ss-scroll">
                         <table className="rp-table">
                           <thead>

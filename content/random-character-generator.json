@@ -1,6 +1,6 @@
 {
   "title": "Random Character Generator — complete fictional profiles",
-  "description": "Generate a complete random character in your browser: name, age, occupation, interests, a short bio and an original avatar. Reuse a seed to reproduce the exact same character, then copy or export JSON, CSV and PNG.",
+  "description": "Generate a random character in your browser: name, age, job, interests, bio and an original avatar. Reuse a seed to reproduce the same character, then export JSON, CSV and PNG.",
   "h1": "Random Character Generator",
   "heroText": "One press gives you a complete fictional character — appearance-style avatar, occupation, interests and a short bio — generated entirely in your browser.",
   "ctas": [

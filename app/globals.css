@@ -607,6 +607,36 @@ details.rp-json {
 .rp-prose {
   max-width: 62ch;
 }
+/* Titles break between phrases, reading text keeps its last line from
+   orphaning (post-launch reading-rhythm findings, shared rule). */
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+p,
+li {
+  text-wrap: pretty;
+}
+/* Empty in-page jump target for links such as /#how-it-works. */
+.rp-anchor {
+  display: block;
+  scroll-margin-top: 96px;
+}
+/* A page-media figure (the illustrated specimen cards) sits at the prose
+   measure, framed like the tool's own surfaces. */
+.rp-media-figure {
+  margin: 4px 0 22px;
+  max-width: 62ch;
+}
+.rp-media-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1.5px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+}
 .rp-prose p {
   margin: 0 0 12px;
 }
@@ -691,6 +721,13 @@ details.rp-json {
   font-size: 13px;
   color: var(--rp-muted, #5b5f6b);
   margin-top: 10px;
+}
+/* Label and header cells keep their words on one line even at 390px, where
+   "Typical use" otherwise wraps inside the table (post-launch finding); the
+   .ss-scroll wrapper provides the horizontal scroll. */
+.rp-table thead th,
+.rp-table tbody th {
+  min-width: 9em;
 }
 .rp-faq {
   display: grid;

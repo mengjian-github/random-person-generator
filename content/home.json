@@ -1,8 +1,8 @@
 {
   "title": "Random Person Generator — Free Profile Cards With Original Avatars",
-  "description": "A random person generator with picture: name, age, job, interests, bio and an original illustrated avatar, reproducible by seed and exportable as CSV, JSON and PNG. Runs free in your browser.",
+  "description": "A random person generator with picture: name, age, job, interests, bio and an original illustrated avatar, reproducible by seed, free in your browser.",
   "h1": "Random Person Generator",
-  "heroHint": "Press the button or type a seed — every card comes with an original illustrated picture, made on your device.",
+  "heroHint": "Press the button or type a seed — every card comes with an illustrated picture.",
   "heroText": "This random person generator with picture runs entirely in your browser: no upload, no account, no wait. The card above was drawn by the same code you are about to press, and the seed printed under the card brings this exact person back on any device.",
   "ctas": [
     {
@@ -34,7 +34,7 @@
       "body": "The card below is not a screenshot: it is the same generator, running live in this section. The seed is fixed at harbor-77 so the example is stable — with that seed the generator returns Priya Marchetti, mid 40s, a jeweller interested in grapefruit, weaving and night photography. Change the seed text and press Re-run and you get a different person from the same engine; type harbor-77 back and Priya returns, field for field. That is the whole verification: the same seed always yields the same card, and a different seed yields a different one, because the seed is the only thing the engine reads before it starts.\n\nThe check line under the card is measured, not written: the component on this page runs the generator twice on the seed it displays and compares the two results field by field. When they match it reports the actual name, age band, occupation and interests it saw; if a future browser ever failed the comparison, the line would say so instead of claiming a pass. You can point it at any seed you like — the verification runs the same way on your seed as on harbor-77.",
       "notes": {
         "verified": "Verified on this page: running the seed harbor-77 twice returns two identical cards — Priya Marchetti, mid 40s, jeweller, interests grapefruit / weaving / night photography.",
-        "limits": "Limits to keep in mind: bios are assembled from a fixed phrase set, so two cards can share a sentence pattern; interests come from one hobby list, so a jeweller with a telescope is possible but a precise historical or professional match is not; and every contact field is deliberately example.com — the generator never produces a reachable address or phone number.",
+        "limits": "Limits to keep in mind: bios are assembled from a fixed phrase set, so two cards can share a sentence pattern; interests come from one hobby list, so a jeweller with a telescope is possible but a precise historical or professional match is not.",
         "trouble": "Troubleshooting: if the card does not change when you press Re-run, the seed field still holds the old value — edit it first. An empty seed is filled with a fresh random one, so a blank field never produces an error, just a new person."
       }
     },
@@ -64,7 +64,12 @@
     {
       "id": "exports",
       "title": "What the avatar export and the profile export contain",
-      "body": "The tool's export row gives you four actions on the card you are looking at: copy JSON, download CSV, download JSON and download the avatar as PNG. They split cleanly into a profile export (the text data) and an avatar export (the picture), and knowing which holds what saves a round trip. The profile exports carry every text field plus the seed, so a CSV row or JSON object alone can rebuild the person later; the avatar PNG carries only the picture, at the card's illustration size, with no personal data inside it. There is no hidden field in either file — the JSON export is exactly the object the card displays.\n\nTwo practical details about the exports. First, nothing is uploaded to make them: the CSV and JSON are built as text strings in your browser and the PNG is rasterised on a canvas on your device, so a card you never export leaves no trace anywhere. Second, the files are small and plain — a profile export is under two kilobytes and opens in any editor or spreadsheet, and the PNG is a flat illustration with no watermark, no metadata about you and no licence text to keep track of, because the drawing is generated fresh from your seed every time.",
+      "body": "The tool's export row gives you four actions on the card you are looking at: copy JSON, download CSV, download JSON and download the avatar as PNG. They split cleanly into a profile export (the text data) and an avatar export (the picture), and knowing which holds what saves a round trip. The profile exports carry every text field plus the seed, so a CSV row or JSON object alone can rebuild the person later; the avatar PNG carries only the picture, at the card's illustration size, with no personal data inside it. There is no hidden field in either file — the JSON export is exactly the object the card displays.\n\nTwo practical details about the exports. First, nothing is uploaded to make them: the CSV and JSON are built as text strings in your browser and the PNG is rasterised on a canvas on your device, so a card you never export leaves no trace anywhere. Second, the files are small and plain — Random Person Generator keeps a profile export under two kilobytes and opens in any editor or spreadsheet, and the PNG is a flat illustration with no watermark, no metadata about you and no licence text to keep track of, because the drawing is generated fresh from your seed every time.",
+      "figure": {
+        "src": "/images/specimen-cards.png",
+        "alt": "Three specimen profile cards from Random Person Generator: an illustrated avatar, name, occupation, age band and seed on each",
+        "caption": "Three cards from three seeds, drawn by the same engine this page runs. Re-run any seed and its exact card, picture included, comes back."
+      },
       "table": {
         "head": ["Export", "Contains", "Typical use"],
         "rows": [
@@ -89,7 +94,7 @@
         },
         {
           "title": "Identity-data sites",
-          "body": "Identity-data sites go further and produce addresses and phone numbers that look real — Fake Name Generator's developer page, for example, sells API access in credit top-ups (read 23 Dec 2026). This site deliberately stops short: contact fields are always example.com placeholders, so nothing it makes can be mistaken for a real person's details. It is independent and not affiliated with any tool it names."
+          "body": "Identity-data sites go further and produce addresses and phone numbers that look real — [Fake Name Generator](https://www.fakenamegenerator.com/)'s developer page, for example, sells API access in credit top-ups (read 23 Dec 2026). This site deliberately stops short: contact fields are always example.com placeholders, so nothing it makes can be mistaken for a real person's details. It is independent and not affiliated with any tool it names."
         }
       ]
     },
@@ -128,7 +133,7 @@
     {
       "id": "closing",
       "title": "Ready for your next character?",
-      "body": "The tool is at the top of this page.",
+      "body": "The tool is at the top of this page. This page was last checked on 23 December 2026 — the seed steps, the worked example and the export notes above describe the generator exactly as it runs today.",
       "items": [
         {
           "title": "Generate another person",
