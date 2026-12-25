@@ -5,33 +5,13 @@
   "heroText": "The free generator on our home page stays free for everyone. These plans are for people who turn out characters every week and want bigger batches, reusable field templates and one-file ZIP exports.",
   "ctas": [
     {
-      "label": "Buy Starter Pack — $4.99",
-      "href": "/pricing/",
-      "primary": false
-    },
-    {
-      "label": "Get Pro — $8/mo",
-      "href": "/pricing/",
+      "label": "Use the free generator",
+      "href": "/",
       "primary": true
     },
     {
-      "label": "Get Pro yearly — $80/yr",
-      "href": "/pricing/",
-      "primary": false
-    },
-    {
-      "label": "Get Studio — $20/mo",
-      "href": "/pricing/",
-      "primary": false
-    },
-    {
-      "label": "Get Studio yearly — $200/yr",
-      "href": "/pricing/",
-      "primary": false
-    },
-    {
-      "label": "Buy Studio Pack — $9.99",
-      "href": "/pricing/",
+      "label": "Ask about the plans",
+      "href": "/contact/",
       "primary": false
     }
   ],
@@ -39,7 +19,7 @@
     {
       "id": "plans",
       "title": "Plans",
-      "body": "One free tier, two subscriptions and two one-off packs. Every paid tier unlocks a batch panel with a preview table, and you can cancel a subscription any time.",
+      "body": "One free tier, two subscriptions and two one-off packs. Every paid tier unlocks a batch panel with a preview table, and you can cancel a subscription any time. Purchases are not open yet — the paid plans are listed here for reference, and the free generator keeps working with no account.",
       "items": [
         {
           "title": "Free — $0",
@@ -71,7 +51,7 @@
         },
         {
           "title": "Payment",
-          "body": "Checkout runs on Stripe and takes card, Apple Pay, Google Pay and Link. Refunds and cancellations are set out on the [refund policy](/refund/)."
+          "body": "Purchases are not open yet: checkout is paused, so none of the plans above can be bought right now — the free generator keeps working, no account needed. When checkout opens it will run on Stripe and take card, Apple Pay, Google Pay and Link. Refunds and cancellations are set out on the [refund policy](/refund/)."
         }
       ]
     },
@@ -181,7 +161,7 @@
         },
         {
           "title": "Which payment methods do you take?",
-          "body": "The methods shown beside the plans above — all handled by Stripe, and this site never sees your card details. Refunds go back to the original payment method through Stripe."
+          "body": "The methods Stripe offers at checkout when purchases open — card, Apple Pay, Google Pay and Link — and this site never sees your card details. Refunds go back to the original payment method through Stripe."
         },
         {
           "title": "What if a purchase or download is broken?",
@@ -295,7 +275,7 @@
     },
     {
       "question": "Which payment methods do you take?",
-      "answer": "The methods shown beside the plans above — all handled by Stripe, and this site never sees your card details."
+      "answer": "When purchases open, the methods shown beside the plans — all handled by Stripe, and this site never sees your card details."
     },
     {
       "question": "Can I get a refund?",
