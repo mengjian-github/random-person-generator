@@ -440,7 +440,7 @@
   margin: 0;
   padding: 0;
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
   gap: 20px;
 }
 .rp-tile {
@@ -487,8 +487,9 @@
    for its words and the .ss-scroll wrapper scrolls the rest. */
 .rp-table {
   width: 100%;
-  table-layout: fixed;
+  min-width: 34rem;
   border-collapse: collapse;
+  table-layout: auto;
   font-size: 15px;
 }
 .rp-table th,
@@ -713,6 +714,35 @@ li {
 }
 .rp-list li::marker {
   color: var(--accent-deep);
+}
+/* ---------- rp-points (prose item lists) ----------
+   Items of a bold phrase plus 1–2 sentences packed at 0px read as one wall
+   (post-launch 1440px finding); every item gets its own room, the bold lead
+   its own line, and the whole list the prose measure. */
+.rp-points {
+  list-style: none;
+  margin: 0 0 14px;
+  padding: 0;
+  max-width: 62ch;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.55em;
+}
+.rp-points > li {
+  min-width: 0;
+  border: 1.5px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+  padding: 12px 16px;
+  overflow-wrap: break-word;
+  text-wrap: pretty;
+}
+.rp-points > li > strong {
+  display: block;
+  margin-bottom: 4px;
+}
+.rp-points > li > p {
+  margin: 0;
 }
 .rp-figure {
   margin: 0;
@@ -969,6 +999,8 @@ li {
   border-radius: 12px;
   padding: clamp(16px, 3vw, 24px);
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  min-width: 0;
   gap: 16px;
 }
 .rp-example-controls {
@@ -976,21 +1008,43 @@ li {
   flex-wrap: wrap;
   align-items: end;
   gap: 12px;
+  min-width: 0;
 }
 .rp-example-controls .rp-field-label {
-  width: 100%;
+  flex: 1 0 100%;
+  width: auto;
 }
 .rp-example-controls .rp-input {
   flex: 1 1 200px;
+  width: auto;
   min-width: 0;
 }
 .rp-example-controls .rp-sample-btn {
+  flex: 0 0 auto;
   width: auto;
   min-width: 120px;
   margin-top: 0;
 }
 .rp-example .rp-card {
+  width: 100%;
   max-width: 420px;
+  min-width: 0;
+}
+.rp-json-block {
+  margin: 0;
+  max-width: 100%;
+  overflow-x: auto;
+  white-space: pre;
+  background: var(--surface-alt, #f6f4ef);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 14px 16px;
+  font-size: 13px;
+  line-height: 1.55;
+}
+.rp-json pre {
+  max-width: 100%;
+  overflow-x: auto;
 }
 .rp-avatar-img {
   display: block;
@@ -1068,4 +1122,32 @@ li {
   letter-spacing: 0.06em;
   color: var(--rp-muted, #5b5f6b);
   margin: 0 0 10px;
+}
+
+/* ---------- reading rhythm and subsection hierarchy ---------- */
+.rp-example-notes p + p,
+.rp-section p + p,
+.rp-subsection p + p {
+  margin-top: 0.85em;
+}
+.rp-section p,
+.rp-section h2,
+.rp-subsection h3,
+.rp-subsection p {
+  max-width: 72ch;
+  text-wrap: pretty;
+}
+.rp-section h2,
+.rp-subsection h3 {
+  text-wrap: balance;
+}
+.rp-subsection {
+  margin-top: 2rem;
+}
+.rp-subsection h3 {
+  margin: 0 0 0.6rem;
+  font-size: 1.3rem;
+}
+.rp-closing-entry {
+  margin-top: 1.5rem;
 }

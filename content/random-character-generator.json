@@ -1,8 +1,9 @@
 {
   "title": "Random Character Generator — complete fictional profiles",
-  "description": "Generate a random character in your browser: name, age, job, interests, bio and an original avatar. Reuse a seed to reproduce the same character, then export JSON, CSV and PNG.",
+  "description": "Generate a random character in your browser: name, age, job, interests, bio and an original avatar. Reproduce with a seed; export CSV, JSON and PNG.",
   "h1": "Random Character Generator",
   "heroText": "One press gives you a complete fictional character — appearance-style avatar, occupation, interests and a short bio — generated entirely in your browser.",
+  "heroHint": "Pick 1–10 profiles and press Generate.",
   "ctas": [
     {
       "label": "Generate a character",
@@ -49,7 +50,40 @@
     {
       "id": "writers-and-gamemasters",
       "title": "How writers and game masters use complete character profiles",
-      "body": "A finished character is more than a name. A complete profile gives you everything you need to introduce a person in a scene and keep them consistent afterwards: the occupation tells you how they speak and what they worry about, the interests give them something to care about on the page, the bio sketches their history in two sentences, and the illustrated avatar fixes their appearance so the tall, grey-templed harbour clerk in chapter two is the same person in chapter twelve. Writers use profiles for walk-on characters who would otherwise stay cardboard; game masters use them for the innkeeper the party interrogates five minutes into a session, and for a whole table of ready-made townsfolk prepared the night before."
+      "body": "A finished character is more than a name. A complete profile gives you everything you need to introduce a person in a scene and keep them consistent afterwards.\n\nThe occupation tells you how they speak and what they worry about, the interests give them something to care about on the page, the bio sketches their history in two sentences, and the illustrated avatar fixes their appearance so the tall, grey-templed harbour clerk in chapter two is the same person in chapter twelve.\n\nWriters use profiles for walk-on characters who would otherwise stay cardboard; game masters use them for the innkeeper the party interrogates five minutes into a session, and for a whole table of ready-made townsfolk prepared the night before.",
+      "table": {
+        "caption": "Which part of the card answers which scene need",
+        "columns": [
+          "What you need in the scene",
+          "Which part of the card answers it"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "How the person talks and what they notice",
+              "Occupation"
+            ]
+          },
+          {
+            "cells": [
+              "Something for them to do while the plot happens",
+              "Three interests"
+            ]
+          },
+          {
+            "cells": [
+              "Two sentences of history",
+              "Short bio"
+            ]
+          },
+          {
+            "cells": [
+              "The same face in every chapter",
+              "Avatar"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "worked-example",
@@ -70,7 +104,7 @@
         },
         {
           "title": "3 · Press Generate",
-          "body": "The card that appears is Delia Quinn, quarry surveyor, late 20s, with mineral collections, woodblock printing and chess problems as interests — the same card shown in the example panel above."
+          "body": "Press Generate. The dealt card should match the example panel above field for field — the name first, then occupation, interests and avatar."
         },
         {
           "title": "4 · Compare the JSON",
@@ -123,7 +157,40 @@
     {
       "id": "seeds",
       "title": "Reproduce a character with its seed",
-      "body": "Every character carries a seed — a short code printed on the card. Type the same seed into the seed field and the generator produces exactly the same character again, on any device, months later. Keep the seeds of characters you like in your notes and your cast stays reproducible; leave the field empty and every press deals a brand-new person. The seed drives every field through the same deterministic path, which is what makes this a reproducible random character generator rather than a slot machine: nothing about a card is remembered on a server, because there is no server — the seed plus the code is the whole character, so your notes can live in a plain text file and outlive any account. Two habits make seeds work well in practice. Name seeds after their job — harbour-14, innkeeper-03, table-seven — so your notes read back as a cast list. And when a seed gives a person who is almost right, do not edit the card by hand; change one character of the seed and a coherent stranger arrives, whose occupation, interests and avatar still agree with each other.",
+      "body": "Every character carries a seed — a short code printed on the card. Type the same seed into the seed field and the generator produces exactly the same character again, on any device, months later. Keep the seeds of characters you like in your notes and your cast stays reproducible; leave the field empty and every press deals a brand-new person.\n\nThe seed drives every field through the same deterministic path, which is what makes this a reproducible random character generator rather than a slot machine: nothing about a card is remembered on a server, because there is no server — the seed plus the code is the whole character, so your notes can live in a plain text file and outlive any account.\n\nTwo habits make seeds work well in practice. Name seeds after their job — harbour-14, innkeeper-03, table-seven — so your notes read back as a cast list. And when a seed gives a person who is almost right, do not edit the card by hand; change one character of the seed and a coherent stranger arrives, whose occupation, interests and avatar still agree with each other.",
+      "table": {
+        "caption": "What the seed field decides",
+        "columns": [
+          "What you do",
+          "What you get"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Type a seed you used before",
+              "That exact character again, avatar included"
+            ]
+          },
+          {
+            "cells": [
+              "Leave the seed field empty",
+              "A brand-new person, whose own seed is printed on the card"
+            ]
+          },
+          {
+            "cells": [
+              "Change one character of a seed",
+              "A different but coherent stranger"
+            ]
+          },
+          {
+            "cells": [
+              "Typo the seed (a space, a capital)",
+              "A different, still-reproducible person — re-read the field first"
+            ]
+          }
+        ]
+      },
       "items": [
         {
           "title": "Choosing a seed you can remember",

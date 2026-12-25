@@ -39,7 +39,15 @@ function Body({ text, className }: { text: string; className?: string }) {
                   </a>
                 );
               }
-              return part;
+              return part.split(/(\d{1,2} [A-Za-z]+ \d{4})/g).map((piece, j) => {
+                if (/^\d{1,2} [A-Za-z]+ \d{4}$/.test(piece)) {
+                  const ms = Date.parse(piece);
+                  if (!Number.isNaN(ms)) {
+                    return <time key={j} dateTime={new Date(ms).toISOString().slice(0, 10)}>{piece}</time>;
+                  }
+                }
+                return piece;
+              });
             })}
           </p>
         );
