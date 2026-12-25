@@ -2,6 +2,7 @@ import type { PageContent } from "@/lib/content";
 import { uiStringsFor } from "@/lib/ui-strings";
 import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
 import ProfileTool from "./ProfileTool";
+import ProfileExample from "./ProfileExample";
 
 type Section = PageContent["sections"][number];
 type FaqQA = { question: string; answer: string };
@@ -20,22 +21,7 @@ function faqItems(content: PageContent): FaqQA[] {
 function Body({ text }: { text: string }) {
   // Approved copy carries occasional markdown-style links; render the common
   // [label](href) form as anchors, everything else as plain text.
-  const parts = text.split(/(\[[^\]]+\]\([^)]+\))/g);
-  return (
-    <p>
-      {parts.map((part, i) => {
-        const match = part.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
-        if (match) {
-          return (
-            <a key={i} href={match[2]}>
-              {match[1]}
-            </a>
-          );
-        }
-        return part;
-      })}
-    </p>
-  );
+  return <p>{renderCopy(text)}</p>;
 }
 
 export default function RandomCharacterPage({ content }: { content: PageContent }) {
@@ -60,20 +46,22 @@ export default function RandomCharacterPage({ content }: { content: PageContent 
           <section key={section.id} id={section.id} className="rp-section">
             <div className="rp-shell">
               <h2>{section.title}</h2>
-              {"items" in section ? (
+              {section.body ? (
+                <div className="rp-cols rp-cols-75">
+                  <Body text={section.body} />
+                </div>
+              ) : null}
+              {section.id === "worked-example" ? <ProfileExample /> : null}
+              {section.items && section.items.length > 0 ? (
                 <ul className="rp-points">
-                  {(section.items ?? []).map((item) => (
+                  {section.items.map((item) => (
                     <li key={item.title}>
                       <strong>{item.title}</strong>
                       <Body text={item.body} />
                     </li>
                   ))}
                 </ul>
-              ) : (
-                <div className="rp-cols rp-cols-75">
-                  <Body text={section.body} />
-                </div>
-              )}
+              ) : null}
             </div>
           </section>
         ))}
