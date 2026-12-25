@@ -2,6 +2,7 @@ import home from "@/content/home.json";
 import { uiStringsFor } from "@/lib/ui-strings";
 import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
 import ProfileTool from "./ProfileTool";
+import ProfileExample from "./ProfileExample";
 
 type Section = (typeof home)["sections"][number];
 type FaqQA = { question: string; answer: string };
@@ -17,12 +18,12 @@ function faqItems(): FaqQA[] {
   }));
 }
 
-function Body({ text }: { text: string }) {
+function Body({ text, className }: { text: string; className?: string }) {
   // Approved copy carries occasional markdown-style links; render the common
   // [label](href) form as anchors, everything else as plain text.
   const parts = text.split(/(\[[^\]]+\]\([^)]+\))/g);
   return (
-    <p>
+    <p className={className}>
       {parts.map((part, i) => {
         const match = part.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
         if (match) {
@@ -35,6 +36,19 @@ function Body({ text }: { text: string }) {
         return part;
       })}
     </p>
+  );
+}
+
+function Tiles({ items }: { items: { title: string; body: string }[] }) {
+  return (
+    <ul className="rp-grid-cards">
+      {items.map((item) => (
+        <li key={item.title} className="rp-tile">
+          <h3>{item.title}</h3>
+          <Body text={item.body} />
+        </li>
+      ))}
+    </ul>
   );
 }
 
@@ -60,102 +74,154 @@ export default function HomePage() {
     <>
       <SiteHeader route="/" />
       <main id="main">
-        <section className="rp-hero rp-section-tight">
-          <div className="rp-shell">
-            <h1 className="rp-hero-title">{home.h1}</h1>
+        <section className="rp-hero">
+          <div className="site-edge">
+            <h1>{home.h1}</h1>
+            {/* One short hint after the H1 (owner rule): what to press and
+                what comes back, before any other copy. */}
+            <p className="rp-hero-hint">{home.heroHint}</p>
             <ProfileTool strings={strings} />
-            <div className="rp-hero-ctas">
-              {home.ctas.map((cta) =>
-                cta.primary ? (
-                  <a key={cta.label} className="ss-primary rp-cta" href={cta.href}>
-                    {cta.label}
-                  </a>
-                ) : (
-                  <a key={cta.label} className="rp-cta-link" href={cta.href}>
-                    {cta.label}
-                  </a>
-                ),
-              )}
+            <div className="rp-hero-links">
+              {home.ctas.map((cta) => (
+                <a
+                  key={cta.label}
+                  className={cta.primary ? "rp-btn rp-btn-primary" : "rp-btn rp-btn-secondary"}
+                  href={cta.href}
+                >
+                  {cta.label}
+                </a>
+              ))}
             </div>
             {/* The lede sits under the tool: the first screen carries the
                 tool and the start action, the explanation follows it. */}
-            <p className="rp-hero-lede">{home.heroText}</p>
+            <p className="rp-lede rp-hero-lede">{home.heroText}</p>
           </div>
         </section>
 
-        {(["tool", "how-it-works", "differences", "use-cases", "faq"] as const).map((id) => {
-          const section = byId[id];
-          if (!section || !("title" in section)) return null;
-          return (
-            <section key={section.id} id={section.id} className="rp-section">
-              <div className="rp-shell">
-                <h2>{section.title}</h2>
-                {section.id === "how-it-works" && "steps" in section ? (
-                  <div className="rp-cols rp-cols-75">
-                    <div>
-                      <Body text={section.body} />
-                      <Steps section={section as Extract<Section, { steps: unknown }> } />
-                    </div>
-                    <aside className="rp-aside">
-                      <h3>{(byId.differences as { title?: string }).title ?? ""}</h3>
-                      <ul className="rp-points">
-                        {(
-                          (byId.differences as { items?: { title: string; body: string }[] }).items ?? []
-                        ).map((item) => (
-                          <li key={item.title}>
-                            <strong>{item.title}</strong>
-                            <Body text={item.body} />
-                          </li>
+        {(["answer", "example", "seed-repro", "exports", "differences", "use-cases", "faq"] as const).map(
+          (id, index) => {
+            const section = byId[id];
+            if (!section || !("title" in section)) return null;
+            return (
+              <section
+                key={section.id}
+                id={section.id}
+                className={index % 2 === 1 ? "rp-section rp-section-alt" : "rp-section"}
+              >
+                <div className="site-edge">
+                  <h2>{section.title}</h2>
+                  {section.id === "example" && "notes" in section ? (
+                    <>
+                      <Body text={section.body} className="rp-prose" />
+                      <ProfileExample />
+                      {(() => {
+                        const notes = (
+                          section as Extract<Section, { notes: { verified: string; limits: string; trouble: string } }>
+                        ).notes;
+                        return (
+                          <>
+                            <p className="rp-prose rp-fine">
+                              <strong>Limits.</strong> {notes.limits}
+                            </p>
+                            <p className="rp-prose rp-fine">
+                              <strong>Troubleshooting.</strong> {notes.trouble}
+                            </p>
+                          </>
+                        );
+                      })()}
+                    </>
+                  ) : section.id === "seed-repro" && "steps" in section ? (
+                    <>
+                      <Body text={section.body} className="rp-prose" />
+                      <Steps section={section as Extract<Section, { steps: unknown }>} />
+                    </>
+                  ) : section.id === "exports" && "table" in section ? (
+                    <>
+                      <Body text={section.body} className="rp-prose" />
+                      <div className="ss-scroll">
+                        <table className="rp-table">
+                          <thead>
+                            <tr>
+                              {(section as Extract<Section, { table: { head: string[]; rows: string[][] } }>).table.head.map(
+                                (cell) => (
+                                  <th key={cell} scope="col">
+                                    {cell}
+                                  </th>
+                                ),
+                              )}
+                            </tr>
+                          </thead>
+                          <tbody>
+                            {(section as Extract<Section, { table: { head: string[]; rows: string[][] } }>).table.rows.map(
+                              (row, ri) => (
+                                <tr key={ri}>
+                                  {row.map((cell, ci) =>
+                                    ci === 0 ? <th key={ci} scope="row">{cell}</th> : <td key={ci}>{cell}</td>,
+                                  )}
+                                </tr>
+                              ),
+                            )}
+                          </tbody>
+                        </table>
+                      </div>
+                    </>
+                  ) : section.id === "differences" && "items" in section ? (
+                    <>
+                      <Body text={section.body} className="rp-prose" />
+                      <Tiles
+                        items={
+                          (section.items ?? []) as { title: string; body: string }[]
+                        }
+                      />
+                    </>
+                  ) : section.id === "use-cases" && "items" in section ? (
+                    <>
+                      <Body text={section.body} className="rp-prose" />
+                      <Tiles
+                        items={
+                          (section.items ?? []) as { title: string; body: string }[]
+                        }
+                      />
+                    </>
+                  ) : section.id === "faq" ? (
+                    <>
+                      <Body text={section.body} className="rp-prose" />
+                      <div className="rp-faq">
+                        {faq.map((item) => (
+                          <details key={item.question} className="rp-faq-item">
+                            <summary>{item.question}</summary>
+                            <Body text={item.answer} />
+                          </details>
                         ))}
-                      </ul>
-                    </aside>
-                  </div>
-                ) : section.id === "use-cases" ? (
-                  <>
-                    <Body text={section.body} />
-                    <ul className="rp-grid-cards">
-                      {(
-                        ("items" in section ? section.items : []) as
-                          | { title: string; body: string }[]
-                          | undefined
-                      )
-                        ?.map((item) => (
-                        <li key={item.title} className="rp-tile">
-                          <h3>{item.title}</h3>
-                          <Body text={item.body} />
-                        </li>
-                      ))}
-                    </ul>
-                  </>
-                ) : section.id === "faq" ? (
-                  <>
-                    <Body text={section.body} />
-                    <dl className="rp-faq">
-                      {faq.map((item) => (
-                        <div key={item.question} className="rp-faq-item">
-                          <dt>{item.question}</dt>
-                          <dd><Body text={item.answer} /></dd>
-                        </div>
-                      ))}
-                    </dl>
-                  </>
-                ) : (
-                  <Body text={section.body} />
-                )}
-              </div>
-            </section>
-          );
-        })}
+                      </div>
+                    </>
+                  ) : (
+                    <>
+                      <Body text={section.body} className="rp-prose" />
+                      {"items" in section ? (
+                        <Tiles
+                          items={
+                            ((section.items ?? []) as { title: string; body: string }[])
+                          }
+                        />
+                      ) : null}
+                    </>
+                  )}
+                </div>
+              </section>
+            );
+          },
+        )}
 
         {(() => {
           const closing = byId.closing;
           if (!closing || !("title" in closing)) return null;
           return (
-            <section className="rp-closing">
-              <div className="rp-shell rp-closing-inner">
+            <section id="closing" className="rp-closing">
+              <div className="site-edge rp-closing-inner">
                 <h2>{closing.title}</h2>
                 <Body text={closing.body} />
-                <a className="ss-primary rp-cta" href="#tool">
+                <a className="rp-btn rp-btn-primary" href="#tool">
                   {closing.items?.[0]?.title ?? strings.footerBackToTool}
                 </a>
               </div>
