@@ -567,6 +567,119 @@ async function contactPost(request, env) {
 
 // --------------------------------------------------------------- dispatch --
 
+const EVENT_NAME_RE = /^[a-z][a-z0-9_]{1,39}$/;
+const PROP_KEY_RE = /^[a-z][a-z0-9_]{0,39}$/;
+const VERSION_ID_RE = /^ver_[a-zA-Z0-9_.-]{1,124}$/;
+const SERVER_ONLY_EVENTS = new Set([
+  "purchase",
+  "refund",
+  "paid_task",
+  "checkout_started",
+  "checkout_completed",
+  "checkout_error",
+]);
+const eventRateBuckets = new Map();
+
+function siteEventAllowed(request) {
+  const qaVisit = (request.headers.get("x-shipsite-qa-visit") || "").slice(0, 120);
+  const ip =
+    request.headers.get("cf-connecting-ip") ||
+    (request.headers.get("x-forwarded-for") || "").split(",")[0].trim() ||
+    "local";
+  const key = qaVisit ? `qa:${qaVisit}` : `ip:${ip}`;
+  const now = Date.now();
+  if (eventRateBuckets.size > 2000) {
+    for (const [k, v] of eventRateBuckets) if (v.resetAt <= now) eventRateBuckets.delete(k);
+  }
+  const bucket = eventRateBuckets.get(key);
+  if (!bucket || bucket.resetAt <= now) {
+    eventRateBuckets.set(key, { count: 1, resetAt: now + 60000 });
+    return true;
+  }
+  bucket.count += 1;
+  return bucket.count <= 120;
+}
+
+function newEventId() {
+  const bytes = new Uint8Array(8);
+  crypto.getRandomValues(bytes);
+  let hex = "";
+  for (const b of bytes) hex += b.toString(16).padStart(2, "0");
+  return `evt_${hex}`;
+}
+
+async function siteEventPost(request, env) {
+  if (!env.DB) return json({ ok: false, error: "database_unavailable" }, 503);
+  if (!siteEventAllowed(request)) {
+    return json({ ok: false, error: "rate_limited" }, 429);
+  }
+  let body;
+  try {
+    body = await request.json();
+  } catch {
+    return badRequest("invalid_json");
+  }
+  if (!body || typeof body !== "object" || Array.isArray(body)) {
+    return badRequest("invalid_event");
+  }
+  const name = typeof body.name === "string" ? body.name : "";
+  // Server-written payment events are never accepted from the browser.
+  if (!EVENT_NAME_RE.test(name) || SERVER_ONLY_EVENTS.has(name)) {
+    return badRequest("invalid_event_name");
+  }
+
+  let eventPath = typeof body.path === "string" ? body.path : "/";
+  if (eventPath.startsWith("http://") || eventPath.startsWith("https://")) {
+    try { eventPath = new URL(eventPath).pathname; } catch { eventPath = "/"; }
+  }
+  eventPath = eventPath.split("#")[0].split("?")[0];
+  if (!eventPath.startsWith("/")) eventPath = `/${eventPath}`;
+  eventPath = eventPath.slice(0, 200) || "/";
+
+  const rawProps = body.props && typeof body.props === "object" && !Array.isArray(body.props)
+    ? body.props
+    : {};
+  const clean = {};
+  for (const [key, value] of Object.entries(rawProps)) {
+    if (key === "__proto__" || key === "constructor" || key === "prototype") continue;
+    if (key === "sid" || key === "attempt_id") continue;
+    if (key === "site_version_id") {
+      // Keep the kit's validated build/version id on the stored props.
+      if (typeof value === "string" && VERSION_ID_RE.test(value)) clean.site_version_id = value;
+      continue;
+    }
+    if (!PROP_KEY_RE.test(key)) continue;
+    if (typeof value === "boolean") clean[key] = value;
+    else if (typeof value === "number" && Number.isFinite(value)) clean[key] = value;
+    else if (typeof value === "string" && value.length <= 200) clean[key] = value;
+  }
+  // Automated probe headers mark the stored row so the reader excludes it.
+  if (
+    request.headers.get("x-shipsite-probe") === "1" ||
+    request.headers.get("x-shipsite-qa-visit") ||
+    clean.probe === true
+  ) {
+    clean.probe = 1;
+  } else if (clean.probe !== 1) {
+    delete clean.probe;
+  }
+  // runtimePrivacy.analytics in lib/site-config.json is "aggregate":
+  // consent-based session measurement is off, DNT/GPC are enforced by the
+  // sender (no request is made), and stored sid is always empty.
+  const sid = "";
+  const id = newEventId();
+  const occurredAt = new Date().toISOString();
+  try {
+    await env.DB.prepare(
+      "INSERT INTO shipsite_events (id, name, path, props, occurred_at, sid) VALUES (?, ?, ?, ?, ?, ?)"
+    ).bind(id, name, eventPath, JSON.stringify(clean), occurredAt, sid).run();
+  } catch (err) {
+    console.error("site events insert failed", err);
+    return json({ ok: false, error: "event_store_failed" }, 500);
+  }
+  return json({ ok: true }, 200);
+}
+
 export async function handleApiRequest(request, env, ctx) {
   const url = new URL(request.url);
   const path = url.pathname;
@@ -588,22 +701,7 @@ export async function handleApiRequest(request, env, ctx) {
   if (path === "/api/_site/contact" && method === "POST") return await contactPost(request, env);
 
   if (path === "/api/_site/events" && method === "POST") {
-    try {
-      const body = await request.json();
-      if (body && typeof body.name === "string" && body.name.length <= 100) {
-        // Aggregate mode: sid and attempt_id are dropped, never stored.
-        const { name, path: eventPath, props } = body;
-        const clean = props && typeof props === "object" ? { ...props } : {};
-        delete clean.sid;
-        delete clean.attempt_id;
-        await env.DB.prepare(
-          "INSERT INTO shipsite_events (name, path, props_json) VALUES (?, ?, ?)"
-        ).bind(name, String(eventPath || ""), JSON.stringify(clean)).run();
-      }
-      return json({ ok: true });
-    } catch {
-      return json({ ok: true });
-    }
+    return await siteEventPost(request, env);
   }
 
   if (path.startsWith("/api/")) {
