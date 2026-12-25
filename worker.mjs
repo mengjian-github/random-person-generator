@@ -211,11 +211,11 @@ export default {
     // from the owner's gateway). Both answer only their own paths and return
     // null otherwise, so /api/auth/me, /api/auth/logout and /api/pay/webhook
     // keep reaching the site's handlers below.
-    const authResponse = await handleShipsiteAuth(request, env, { projectId: env.SHIPSITE_PROJECT_ID });
+    const authResponse = await handleShipsiteAuth(request, env, { projectId: "prj_f4043cdd-af4" });
     if (authResponse) return authResponse;
 
     const relayResponse = await handleShipsiteRelay(request, env, {
-      projectId: env.SHIPSITE_PROJECT_ID,
+      projectId: "prj_f4043cdd-af4",
       fulfill: (event, e) => fulfillStripeEvent(event, e),
     });
     if (relayResponse) return relayResponse;
