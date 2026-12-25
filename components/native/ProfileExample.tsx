@@ -6,7 +6,7 @@
 // measured from the real engine, never asserted as copy.
 
 import { useMemo, useState } from "react";
-import { generateProfiles, randomSeed, type Profile } from "@/lib/profile-card";
+import { generateProfiles, profilesToJson, randomSeed, type Profile } from "@/lib/profile-card";
 
 function svgDataUri(svg: string): string {
   return `data:image/svg+xml;utf8,${encodeURIComponent(svg)}`;
@@ -46,8 +46,8 @@ function ExampleCard({ profile }: { profile: Profile }) {
 }
 
 export default function ProfileExample() {
-  const [seed, setSeed] = useState("harbor-77");
-  const [runSeed, setRunSeed] = useState("harbor-77");
+  const [seed, setSeed] = useState("harbour-14");
+  const [runSeed, setRunSeed] = useState("harbour-14");
 
   // One render, two runs: the second proves the first.
   const { profile, verified } = useMemo(() => {
@@ -91,6 +91,8 @@ export default function ProfileExample() {
           ? `Checked: running the seed "${runSeed.trim() || "(random)"}" twice returned two identical cards — ${profile.name}, ${profile.age_band}, ${profile.occupation}, interests ${profile.interests.join(" / ")}.`
           : "The two runs did not match — press Re-run to verify again."}
       </p>
+      <p className="rp-note">The checked JSON output for this card (identical to what Copy JSON gives in the tool):</p>
+      <pre className="rp-json" data-example-json="">{profilesToJson([profile])}</pre>
       <p className="rp-note">
         This is the same generator as the{" "}
         <a href="#tool">tool at the top of this page</a>: type any seed there
