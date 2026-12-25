@@ -914,6 +914,70 @@ details.rp-json {
     gap: 2px;
   }
 }
+/* ---------- after-H1 hint ---------- */
+.rp-hero-hint {
+  font-size: 15px;
+  color: var(--rp-muted, #5b5f6b);
+  max-width: 62ch;
+  margin: 10px auto 0;
+  text-align: center;
+  text-wrap: pretty;
+}
+
+/* ---------- worked example (same engine as the tool) ---------- */
+.rp-example {
+  margin-top: 24px;
+  background: var(--surface);
+  border: 1.5px solid var(--line);
+  border-radius: 12px;
+  padding: clamp(16px, 3vw, 24px);
+  display: grid;
+  gap: 16px;
+}
+.rp-example-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 12px;
+}
+.rp-example-controls .rp-field-label {
+  width: 100%;
+}
+.rp-example-controls .rp-input {
+  flex: 1 1 200px;
+  min-width: 0;
+}
+.rp-example-controls .rp-sample-btn {
+  width: auto;
+  min-width: 120px;
+  margin-top: 0;
+}
+.rp-example .rp-card {
+  max-width: 420px;
+}
+.rp-avatar-img {
+  display: block;
+  width: 128px;
+  height: 128px;
+  border-radius: 12px;
+}
+.rp-verified {
+  margin: 0;
+  font-size: 14px;
+  color: var(--accent-deep);
+  background: var(--surface-alt);
+  border-radius: 8px;
+  padding: 10px 12px;
+}
+.rp-note {
+  margin: 0;
+  font-size: 14px;
+  color: var(--rp-muted, #5b5f6b);
+}
+.rp-note a {
+  color: var(--accent-deep);
+}
+
 @media (prefers-reduced-motion: reduce) {
   .rp-btn-primary:active,
   .rp-btn-secondary:active {
