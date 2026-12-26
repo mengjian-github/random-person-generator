@@ -8,6 +8,7 @@ One line per entry: `- date · what — why: reason (from where)`.
 An owner decision that relays your words reads `- date · intent — owner's words: "…" — examples, not rules: … — why: …`: your words kept verbatim, the intent in one sentence, and what you named only as an example.
 
 ## Owner decisions
+- 2026-12-26 · Keep the site's brand, language, page paths, pricing entry and all existing features (seed, examples, paid quantity limits, CSV/JSON/PNG export) while applying this fix. — owner's words: "仅按当前项目正式源代码做下述小范围修复。保留原品牌、语言、页面路径、内链、SEO、无障碍、登录、定价、支付、权益、数据、统计、API、安全头及既有功能。" — why: The operator explicitly scoped the change to a small fix on current source while preserving everything already built. (from owner)
 - 2026-12-25 · In the Random Person Generator site's worker.mjs, mount the platform's unified Google sign-in bridge and verified Stripe relay modules alongside the site's fulfillment logic, without creating pages or changing pricing, a — owner's words: "Mount the platform unified Google sign-in bridge and verified Stripe relay modules in worker.mjs on the current code (exact provided files), sharing the site fulfillment logic; never create pages or change pricing, and set the verified isolated preview and production D1 bindings and worker-first API handling in wrangler.toml." — examples, not rules: never create pages; change pricing — why: The operator wants the platform's shared auth, payments, and deployment modules wired into this site's existing code. (from owner)
 
 ## Never do

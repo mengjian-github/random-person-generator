@@ -871,6 +871,12 @@ li {
   margin-inline: 0;
   margin-top: 0;
 }
+
+.rp-updated {
+  margin: 8px 0 0;
+  font-size: 14px;
+  color: var(--rp-muted, #5b5f6b);
+}
 .prose-block {
   max-width: 72ch;
 }
