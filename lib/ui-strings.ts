@@ -72,9 +72,18 @@ export function uiStringsFor(language: string): UiStrings {
   return { ...primary, ...own } as UiStrings;
 }
 
-/** Fill "{name}" slots: formatMessage(t.toolErrorTooLarge, { limit: "50 MB" }). */
+/** Fill "{name}" slots: formatMessage(t.toolErrorTooLarge, { limit: "50 MB" }).
+ * Also understands one ICU plural block per slot —
+ * "{count, plural, =1 {person} other {people}}" — picking the "=1" branch
+ * when the value is exactly 1 and the "other" branch otherwise, so a label
+ * never prints the raw template. */
 export function formatMessage(template: string, values: Record<string, string | number>): string {
-  return template.replace(/\{(\w+)\}/g, (slot, name: string) => (name in values ? String(values[name]) : slot));
+  const plural = template.replace(
+    /\{(\w+),\s*plural,\s*=1\s*\{([^{}]*)\}\s*other\s*\{([^{}]*)\}\}/g,
+    (_slot, name: string, one: string, other: string) =>
+      name in values && Number(values[name]) === 1 ? one : other,
+  );
+  return plural.replace(/\{(\w+)\}/g, (slot, name: string) => (name in values ? String(values[name]) : slot));
 }
 
 /** A number as this language writes it (1,234.5 or 1.234,5). */
