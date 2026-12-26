@@ -10,6 +10,7 @@ import CharacterNamePage from "./CharacterNamePage";
 import ContactPage from "./ContactPage";
 import CookiesPage from "./CookiesPage";
 import PricingPage from "./PricingPage";
+import UsernamePage from "./UsernamePage";
 import PrivacyPage from "./PrivacyPage";
 import RefundPage from "./RefundPage";
 import TermsPage from "./TermsPage";
@@ -28,6 +29,7 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/": HomePage,
   "/random-character-generator/": RandomCharacterPage,
   "/character-name-generator/": CharacterNamePage,
+  "/random-username-generator/": UsernamePage,
   "/contact/": ContactPage,
   "/cookies/": CookiesPage,
   "/pricing/": PricingPage,

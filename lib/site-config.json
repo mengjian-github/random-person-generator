@@ -239,12 +239,27 @@
       "copyContractRef": "copy:206fbb3b7d2a2c26a1562b2fd9ad319a486b9541c9a01b20a58b3e0386e99aa6",
       "verdict": "not_applicable",
       "lastModified": "2026-12-23"
+    },
+    {
+      "path": "/random-username-generator/",
+      "contentKey": "random-username-generator",
+      "role": "tool_variant",
+      "title": "Random Username Generator — Turn Names Into Handles",
+      "description": "Need a random username? Generate names and seeds with our tool, then turn them into handles — with examples, a seed method and honest FAQ answers.",
+      "index": true,
+      "navLabel": "Username Generator",
+      "lastModified": "2026-12-26",
+      "canonical": "/random-username-generator/"
     }
   ],
   "nav": [
     {
       "label": "Generator",
       "href": "/"
+    },
+    {
+      "label": "Username Generator",
+      "href": "/random-username-generator/"
     },
     {
       "label": "Pricing",
@@ -1166,6 +1181,10 @@
         {
           "label": "Character name generator",
           "href": "/character-name-generator/"
+        },
+        {
+          "label": "Username Generator",
+          "href": "/random-username-generator/"
         },
         {
           "label": "Pricing",
