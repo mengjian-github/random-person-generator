@@ -52,9 +52,17 @@ function Line({ text }: { text: string }) {
 }
 
 type ComparisonTable = { caption: string; columns: string[]; rows: { cells: string[] }[] };
+function formatDate(iso: string) {
+  const [y, m, d] = iso.split("-").map(Number);
+  const months = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+  return `${d} ${months[(m ?? 1) - 1]} ${y}`;
+}
+
 export default function PricingPage() {
   const byId = Object.fromEntries(pricing.sections.map((s) => [s.id, s])) as Record<string, Section>;
   const faq = (pricing as { faq?: { question: string; answer: string }[] }).faq ?? [];
+  const comparison = byId["comparison"] as { table?: ComparisonTable & { lastCheckedAt?: string } } | undefined;
+  const updatedAt = comparison?.table?.lastCheckedAt ?? "2026-12-24";
 
   return (
     <>
@@ -64,6 +72,7 @@ export default function PricingPage() {
           <div className="rp-shell page-head">
             <h1 className="text-display">{pricing.h1}</h1>
             <p className="rp-lede">{pricing.heroText}</p>
+            <p className="rp-updated">Prices last updated on {formatDate(updatedAt)}.</p>
           </div>
         </section>
 
