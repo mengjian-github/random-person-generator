@@ -6,11 +6,6 @@
   "heroText": "This random person generator with picture runs entirely in your browser: no upload, no account, no wait. The card above was drawn by the same code you are about to press, and the seed printed under the card brings this exact person back on any device.",
   "ctas": [
     {
-      "label": "Generate another person",
-      "href": "/",
-      "primary": true
-    },
-    {
       "label": "See plans for batches",
       "href": "/pricing/",
       "primary": false

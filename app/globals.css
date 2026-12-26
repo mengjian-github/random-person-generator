@@ -213,13 +213,11 @@
   gap: 14px;
   align-content: start;
 }
-/* Before the first card exists the result column stays empty and obvious —
-   a hint line, not a result, and it never reads as output. */
-.rp-tool-empty {
-  margin: 0;
-  color: var(--rp-muted, #5b5f6b);
-  font-size: 15px;
-  text-wrap: pretty;
+/* Before the first card exists the tool is one centred, comfortably wide
+   panel: the count, the seed and the two actions, nothing beside them. */
+.rp-tool-grid--idle {
+  grid-template-columns: minmax(0, 560px);
+  justify-content: center;
 }
 .rp-card {
   border: 1.5px solid var(--line);
@@ -986,7 +984,7 @@ li {
   font-size: 15px;
   color: var(--rp-muted, #5b5f6b);
   max-width: 62ch;
-  margin: 10px auto 0;
+  margin: 10px auto 24px;
   text-align: center;
   text-wrap: pretty;
 }
@@ -1093,9 +1091,9 @@ li {
 }
 .site-brand-name {
   min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  /* Never truncate the brand on small screens: let it wrap instead. */
+  overflow-wrap: anywhere;
+  white-space: normal;
 }
 .site-nav {
   flex: none;

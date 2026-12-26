@@ -80,8 +80,11 @@ export function ProfileTool({ strings: t }: { strings: UiStrings }) {
   const [notice, setNotice] = useState<string | null>(null);
   const copiedTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
+  // The button's label (and with it its accessible name) always follows the
+  // chosen count: one person reads naturally ("Generate a person"), any
+  // other count prints the plural with the number ("Generate 3 people").
   const generateLabel =
-    state === "idle" ? t.toolGenerateFirst : formatMessage(t.toolGenerateReady, { count });
+    count === 1 ? t.toolGenerateFirst : formatMessage(t.toolGenerateReady, { count });
 
   function run(next: Profile[], nextSeed: string) {
     if (state === "working") return;
@@ -152,16 +155,14 @@ export function ProfileTool({ strings: t }: { strings: UiStrings }) {
       data-state={state === "success" ? "success" : state}
     >
       <div className="rp-tool-panel">
-        <div className="rp-tool-grid">
-          <div className="rp-tool-cards" aria-live="polite">
-            {shown.length === 0 ? (
-              <p className="rp-tool-empty">{t.toolResultEmpty}</p>
-            ) : (
-              shown.map((profile) => (
+        <div className={`rp-tool-grid${shown.length === 0 ? " rp-tool-grid--idle" : ""}`}>
+          {shown.length > 0 && (
+            <div className="rp-tool-cards" aria-live="polite">
+              {shown.map((profile) => (
                 <ProfileCard key={profile.id} profile={profile} />
-              ))
-            )}
-          </div>
+              ))}
+            </div>
+          )}
           <div className="rp-tool-controls">
             <div className="rp-field">
               <label className="rp-field-label" htmlFor="pcg-count">
