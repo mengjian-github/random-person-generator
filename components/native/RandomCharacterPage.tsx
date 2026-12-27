@@ -132,9 +132,16 @@ export default function RandomCharacterPage({ content }: { content: PageContent 
                   </div>
                 ))}
                 {id === "closing" ? (
-                  <p className="rp-closing-action">
-                    <a className="rp-cta" href="#tool">Generate a character</a>
-                  </p>
+                  <>
+                    <p className="rp-closing-action">
+                      <a className="rp-cta" href="#tool">Generate a character</a>
+                    </p>
+                    <p className="rp-closing-entry">
+                      Only need a handle — for a login, a mock-up or a pen name? The{" "}
+                      <a href="/random-username-generator/">Random Username Generator</a> composes a
+                      readable username from the same seeded engine, reproducible from its seed.
+                    </p>
+                  </>
                 ) : null}
               </div>
             </section>

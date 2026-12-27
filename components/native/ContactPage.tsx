@@ -25,7 +25,7 @@ export default function ContactPage() {
       <SiteHeader route="/contact/" />
       <main id="main">
         <section className="rp-section-tight">
-          <div className="rp-shell rp-page-head">
+          <div className="rp-shell page-head">
             <h1>{contact.h1}</h1>
             <p className="rp-lede">{contact.heroText}</p>
           </div>
@@ -38,7 +38,7 @@ export default function ContactPage() {
               <h2>Write to us</h2>
               <ContactForm />
             </div>
-            <aside className="rp-aside">
+            <aside id="what-to-write" className="rp-aside rp-anchor">
               <h3>{byId["what-to-write"]?.title}</h3>
               <Body text={byId["what-to-write"]?.body} />
               <ul className="rp-points">

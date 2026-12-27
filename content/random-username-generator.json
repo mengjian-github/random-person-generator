@@ -1,0 +1,119 @@
+{
+  "title": "Random Username Generator — Readable Handles by Seed",
+  "description": "Generate readable usernames with style themes and one-click copy. Every handle is seed-reproducible, with real examples showing how each one is composed.",
+  "h1": "Random Username Generator",
+  "heroText": "Compose a readable handle from a seed and a style theme, copy it in one click, and type the same seed again later to get the exact same result — right here in your browser, free and without an account.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "worked-example",
+      "title": "A worked example: seed 77 in the harbor style",
+      "body": "The tool above is the whole workflow: type a seed number, pick a style theme, press Generate usernames, and copy the handle that appears. Nothing else is required, and there is no account standing between you and the result. To see the moving parts clearly, run this one check yourself. Enter 77 as the seed, choose the harbor-flavored theme, and generate. The pattern you get is harbor-77: a plain lowercase word, a hyphen, and a short number. Copy it with the copy button, then press generate again under a different seed — the output changes, as it should. Now type 77 back in with the same theme selected and generate once more: harbor-77 returns, character for character. That round trip is the entire promise of a seeded handle generator, and you can test it in under a minute rather than taking this page's word for it.",
+      "items": [
+        {
+          "title": "Input to type",
+          "body": "Seed: 77. Style theme: the harbor/nautical-flavored theme. Leave the controls in that state for the whole check so you change one thing at a time and can see which input caused which change."
+        },
+        {
+          "title": "Checked output pattern",
+          "body": "harbor-77 — one corpus word in lowercase, one hyphen separator, one numeric tail. The word supplies the readable meaning; the number distinguishes the handle and makes it easy to dictate or type."
+        },
+        {
+          "title": "How to verify it yourself",
+          "body": "Run seed 77 with that theme twice and compare the strings literally, including the hyphen and the digits. Then change only the seed, and then change only the theme with seed 77 restored. The first comparison should match exactly; each of the next two should produce a different handle."
+        },
+        {
+          "title": "Limitations and troubleshooting",
+          "body": "If retyping 77 does not bring back the earlier handle, check three things in order: the seed digits match exactly with no stray letters or spaces, the style theme is the same one you used before, and you did not press generate on a new seed in between. This tool composes one handle at a time from its corpus — it is not a profile generator, it does not attach avatars or biographies, and it does not tell you whether a handle is already registered on any platform. If a handle is almost right but not quite, keep the theme and nudge the seed rather than editing the string by hand; the next seed gives you a fresh composition you can still reproduce."
+        }
+      ]
+    },
+    {
+      "id": "how-it-works",
+      "title": "How a seed becomes a handle",
+      "body": "Every handle on this page comes out of the same seeded engine that powers the rest of Random Person Generator, pointed at a narrower job: composing handles, not whole people. The process has three plain stages, and none of them involves a server, a randomness service or an AI model improvising a string. First, your seed number is read as the starting state for a deterministic generator — a mathematical sequence in which the next value is fully decided by the previous state. Feed it 77 and it walks one fixed path of values; feed it 77 again and it walks the identical path, in the same order, with no memory of what it produced last time. Second, those values act as positions into a built-in word corpus: themed lists of nouns and modifiers grouped by style, such as the harbor flavor you just tried. Because the corpus is stored in the page's own code, position 4 of a list means the same word on your phone today and on a library computer next year. Third, pattern assembly puts the chosen parts together — a leading word from the active theme, a separator such as the hyphen, and a numeric tail drawn from the same seeded sequence — and formats the result as a single lowercase string sized to be typed by a human, not pasted by a machine. The reason the identical seed returns the identical username on any device is that nothing in the chain depends on your device. Your clock, your locale, your cookies and your network are never consulted. Given the same seed and the same theme, the starting state, the corpus positions and the assembly pattern are all fixed in advance. That is also why the theme control matters: switching themes swaps which word list the seeded positions index into, while the underlying arithmetic stays the same. Everything runs locally in your browser, which is why generating and copying works without sign-up and without anything you type being uploaded.",
+      "items": [
+        {
+          "title": "1. Seed number",
+          "body": "The seed is the entire state of the run. It is short enough to write on a sticky note or paste into a chat message, and it replaces any need for the site to store your favorites on a server."
+        },
+        {
+          "title": "2. Corpus picks",
+          "body": "Seeded values select positions inside curated word lists for the theme you chose. The corpus is fixed in the page code, so a given position never silently points to a different word between sessions."
+        },
+        {
+          "title": "3. Pattern assembly",
+          "body": "Picked parts are joined into one readable pattern — word, separator, number — so the result reads like a handle a person would choose, rather than an unpronounceable string of random characters."
+        },
+        {
+          "title": "Why any device agrees",
+          "body": "Same seed plus same theme plus the same built-in corpus equals the same sequence of picks. There is no server round trip and no per-device randomness to disagree with."
+        }
+      ]
+    },
+    {
+      "id": "examples",
+      "title": "Fixed-seed examples and how they are composed",
+      "body": "Real examples matter here because a handle generator can sound convincing in prose and still produce mush. The anchor example on this page is the one you verified above: seed 77 in the harbor style returning harbor-77. Break that string into its actual corpus parts and there is no mystery left. The first part, harbor, is a whole English noun drawn from the harbor-flavored word list — not a random syllable soup, and not a name glued to extra letters until it looked pronounceable. The middle part is a single hyphen, the separator in the pattern, which visually splits the word from the number so the eye reads two tidy pieces instead of one crowded token. The last part, 77, is the numeric tail, which in this case happens to echo the seed itself; do not take that as a rule that the tail always equals the seed — the tail is drawn through the seeded sequence, and other seeds and themes will pair different words with different numbers. You can probe that yourself without trusting any table of ours: keep seed 77 and switch themes to watch the word part change while the assembly logic stays familiar, or keep the harbor theme and step the seed through 78, 79 and 80 to see fresh word-and-number combinations in the same pattern. If you want to show a collaborator exactly what you mean, send them the seed and the theme together — sending the handle alone tells them what you picked, but sending the seed and theme lets them regenerate it.",
+      "items": [
+        {
+          "title": "harbor-77 — the word part",
+          "body": "harbor comes straight from the themed noun list. Because it is a real, concrete word, the handle carries an image with it and is easier to recall later than an arbitrary consonant cluster."
+        },
+        {
+          "title": "harbor-77 — the separator",
+          "body": "The single hyphen does one job: it separates meaning from number. When you read the handle aloud you naturally pause at it, which is what makes dictation over a call painless."
+        },
+        {
+          "title": "harbor-77 — the numeric tail",
+          "body": "The digits give the handle a compact distinguishing suffix. One printed handle is only a starting point; run neighboring seeds yourself to see how the tail varies while the two-part shape holds."
+        },
+        {
+          "title": "Why this page prints only checked strings",
+          "body": "A sample that was typed by hand to look plausible would teach you the wrong expectation. Where this page names a fixed output, it is the harbor-77 pattern you can reproduce above; for any other seed and theme combination, the tool on this page is the source of truth, and it will give you the exact string in one press."
+        }
+      ]
+    },
+    {
+      "id": "choosing-a-handle",
+      "title": "Choosing a handle you can live with",
+      "body": "A generator gives you candidates; choosing is still your job. A few honest principles hold across creative, writing and development work, and none of them depend on made-up platform rules. Prefer readable over clever: a handle you can read at a glance in a list of contributors or a cast of NPCs beats one that needs a second look. Prefer pronounceable: if you cannot say it to a player across a table or a teammate on a call, you will end up renaming it later anyway. Prefer easy to type: short, familiar words separated by a single clean hyphen survive being typed on a phone keyboard far better than strings stuffed with underscores, doubled letters and lookalike digits. Prefer memorable over meaningful-in-your-head: a word-plus-number pair like harbor-77 gives your memory two hooks — an image and a small number — instead of asking you to remember an arbitrary spelling. And prefer consistent: once you find a handle that fits a pen name, a studio persona or a test persona you reuse, write down its seed and theme next to it. The seed pair is what lets you return to the same handle for a fresh project without trusting your notes to spelling. One caution: consistency across accounts is a choice, not a safety shield, so think before reusing a personal handle in places where you would rather keep contexts separate. The generator also does not check availability on any service, so treat the last step — confirming the name is free where you want to use it — as yours."
+    },
+    {
+      "id": "when-a-handle-is-not-enough",
+      "title": "When a handle is not enough",
+      "body": "Sometimes all a scene, a mock-up or a login needs is a handle, and stopping here is the right call. But a username is only the label on the box. If you are sketching someone who has to live inside a story or a screen, a handle will not tell you what they do for a living or what they care about, and it will not give you a face for a layout. For that, the [home page](/) runs the full person generator: complete profile cards paired with original illustrated avatars, reproducible by seed, so the whole person comes back when you type the seed back in — and your handle seed notes can sit alongside that profile seed in your story bible. If you want something closer to a written role than a profile card, the [Random Character Generator](/random-character-generator/) builds complete fictional character profiles for fiction and tabletop work. Neither of those pages is a requirement for using this one; they are simply where the job continues when the job grows."
+    },
+    {
+      "id": "closing",
+      "title": "Get your next handle",
+      "body": "Pick a seed or let the tool set one, choose the theme that fits the tone you are after, and keep pressing until a word-and-number pair sticks. Once it does, note the seed and the theme together so you can always come back to it. [Generate usernames](#tool)"
+    }
+  ],
+  "faq": [
+    {
+      "question": "What happens if I forget the seed for a handle I liked?",
+      "answer": "Nothing on the site stores your seeds or handles for you — generation runs locally in your browser, and a seed you did not write down is not recoverable from an account, because there is no account. Copy the handle itself when you like it, and paste the seed and theme into the same note so you have both the result and the recipe."
+    },
+    {
+      "question": "Does it check whether my handle is available on a platform?",
+      "answer": "No. The tool composes strings from its corpus and never contacts external services to look up registrations. Before using a handle for a real account, check availability on that service yourself and read its naming rules there."
+    },
+    {
+      "question": "Who is this handle tool actually for?",
+      "answer": "Writers naming online personas or background characters with an internet presence, game masters handing players quick aliases, creators testing how a pen-name handle looks in a layout, and developers who want readable, human-looking usernames for test fixtures instead of user_9f2k-style placeholders."
+    },
+    {
+      "question": "How is this different from the person and character generators?",
+      "answer": "This page returns a single handle — a themed word, a separator and a number — and nothing else. The person generator on the home page returns a full profile card with an original illustrated avatar and reproducible seed, and the character generator builds complete fictional character profiles. Use the small tool for a label and the bigger ones when you need the person or character behind it."
+    },
+    {
+      "question": "Does changing the style theme change the seed itself?",
+      "answer": "No. The seed number stays exactly what you typed. Changing the theme changes which word list the seeded sequence draws from and how the handle is flavored, so a different theme under the same seed can produce a different handle — and that new pair is still reproducible as long as you keep both the seed and the theme."
+    },
+    {
+      "question": "Are my seeds and generated handles uploaded anywhere?",
+      "answer": "No. Seeded generation and one-click copy both happen on your device inside the browser. Nothing you type into the seed field is sent to a server to be processed."
+    }
+  ]
+}
