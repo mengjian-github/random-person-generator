@@ -239,6 +239,17 @@
       "copyContractRef": "copy:206fbb3b7d2a2c26a1562b2fd9ad319a486b9541c9a01b20a58b3e0386e99aa6",
       "verdict": "not_applicable",
       "lastModified": "2026-12-23"
+    },
+    {
+      "path": "/random-username-generator/",
+      "contentKey": "random-username-generator",
+      "role": "tool_adjacent",
+      "title": "Random Username Generator — Readable Handles by Seed",
+      "description": "Generate readable usernames with style themes and one-click copy. Every handle is seed-reproducible, with real examples showing how each one is composed.",
+      "index": true,
+      "navLabel": "Username Generator",
+      "lastModified": "2026-12-27",
+      "canonical": "/random-username-generator/"
     }
   ],
   "nav": [
@@ -249,6 +260,10 @@
     {
       "label": "Pricing",
       "href": "/pricing/"
+    },
+    {
+      "label": "Username Generator",
+      "href": "/random-username-generator/"
     }
   ],
   "navGroups": [],
