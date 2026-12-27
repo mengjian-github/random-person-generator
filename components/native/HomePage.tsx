@@ -133,15 +133,12 @@ export default function HomePage() {
                       <ProfileExample />
                       {(() => {
                         const notes = (
-                          section as Extract<Section, { notes: { verified: string; limits: string; trouble: string } }>
+                          section as Extract<Section, { notes: { limits: string } }>
                         ).notes;
                         return (
                           <>
                             <p className="rp-prose rp-fine">
                               <strong>Limits.</strong> {notes.limits}
-                            </p>
-                            <p className="rp-prose rp-fine">
-                              <strong>Troubleshooting.</strong> {notes.trouble}
                             </p>
                           </>
                         );
@@ -155,19 +152,8 @@ export default function HomePage() {
                       <Steps section={section as Extract<Section, { steps: unknown }>} />
                     </>
                   ) : section.id === "exports" && "table" in section ? (
-                    <>\r <Body text={section.body} className="rp-prose" />
-                      {"figure" in section && section.figure ? (
-                        <figure className="rp-figure rp-media-figure">
-                          <img
-                            src={section.figure.src}
-                            alt={section.figure.alt}
-                            width={960}
-                            height={450}
-                            loading="lazy"
-                          />
-                          <figcaption>{section.figure.caption}</figcaption>
-                        </figure>
-                      ) : null}
+                    <>
+                      <Body text={section.body} className="rp-prose" />
                       <div className="ss-scroll">
                         <table className="rp-table">
                           <thead>
