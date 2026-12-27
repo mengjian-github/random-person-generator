@@ -447,20 +447,43 @@ export async function fulfillStripeEvent(event, env) {
     const period = String(obj.metadata?.period ?? obj.metadata?.interval ?? "") || null;
     const subscription = Boolean(obj.subscription ?? obj.mode === "subscription");
 
+    // Only a paid, locally verified checkout grants. Orders are written when a
+    // checkout session is created server-side; an event with no such local
+    // order is left ungranted (pending) and merely acknowledged.
+    const paid = String(obj.payment_status ?? "") === "paid";
+    const local = orderId ? await db.prepare("SELECT id, tier_id, amount_usd, currency, user_key FROM orders WHERE provider_order_id = ?").bind(orderId).first() : null;
+    const verified = Boolean(
+      paid &&
+      local &&
+      (!tierId || local.tier_id === tierId) &&
+      local.currency === currency &&
+      Math.abs((local.amount_usd ?? 0) - amountUsd) < 0.01 &&
+      (!userKey || !local.user_key || local.user_key === userKey)
+    );
+    const nowIso = new Date().toISOString();
+
+    if (!verified) {
+      // Record or mark the order ungranted; never grant access for it.
+      const pendingId = orderId || `ord_${crypto.randomUUID()}`;
+      await db.prepare(
+        "INSERT INTO orders (id, provider, provider_order_id, mode, tier_id, period, amount_usd, currency, status, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, 'pending', ?, ?) " +
+        "ON CONFLICT(id) DO UPDATE SET status = 'pending', updated_at = excluded.updated_at"
+      ).bind(pendingId, "stripe", orderId || null, mode, tierId, period, amountUsd, currency, nowIso, nowIso).run();
+      if (eventId) await db.prepare("INSERT OR IGNORE INTO shipsite_processed_events (event_id, event_type, order_id, processed_at) VALUES (?, ?, ?, ?)").bind(eventId, type, pendingId, nowIso).run();
+      return { received: true, ignored: verified ? undefined : (paid ? "no_verified_local_order" : "not_paid") };
+    }
+
     // Business dedupe by provider order id: a second delivery of the same
     // session never double-grants. Record the event id so the second
     // delivery is also a no-op.
-    const existing = orderId ? await db.prepare("SELECT id FROM orders WHERE provider_order_id = ?").bind(orderId).first() : null;
-    if (existing) {
-      if (eventId) await db.prepare("INSERT OR IGNORE INTO shipsite_processed_events (event_id, event_type, order_id, processed_at) VALUES (?, ?, ?, ?)").bind(eventId, type, orderId, new Date().toISOString()).run();
-      return { received: true, duplicate: true };
+    if (eventId) {
+      const seen = await db.prepare("SELECT 1 AS ok FROM shipsite_processed_events WHERE event_id = ?").bind(eventId).first();
+      if (seen) return { received: true, duplicate: true };
     }
 
-    const nowIso = new Date().toISOString();
-    const orderIdRow = orderId || `ord_${crypto.randomUUID()}`;
     await db.prepare(
-      "INSERT INTO orders (id, provider, provider_order_id, mode, tier_id, period, amount_usd, currency, status, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)"
-    ).bind(orderIdRow, "stripe", orderId, mode, tierId, period, amountUsd, currency, "paid", nowIso, nowIso).run();
+      "UPDATE orders SET status = 'paid', updated_at = ? WHERE id = ?"
+    ).bind(nowIso, local.id).run();
 
     if (userKey && tierId) {
       // Idempotent grant keyed by (user_key, tier_id): the same plan is never

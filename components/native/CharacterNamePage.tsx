@@ -1,7 +1,7 @@
 import type { PageContent } from "@/lib/content";
-import { uiStringsFor } from "@/lib/ui-strings";
 import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
-import ProfileTool from "./ProfileTool";
+import CharacterNameTool from "./CharacterNameTool";
+import CharacterNameExample from "./CharacterNameExample";
 
 type Section = PageContent["sections"][number];
 type FaqQA = { question: string; answer: string };
@@ -18,28 +18,21 @@ function faqItems(content: PageContent): FaqQA[] {
 }
 
 function Body({ text }: { text: string }) {
-  // Approved copy carries occasional markdown-style links; render the common
-  // [label](href) form as anchors, everything else as plain text.
-  const parts = text.split(/(\[[^\]]+\]\([^)]+\))/g);
+  // Approved copy carries markdown-style links and paragraph breaks; render
+  // [label](href) as anchors and split on blank lines into paragraphs.
+  const paragraphs = String(text ?? "")
+    .split(/\n\n+/)
+    .filter((part) => part.trim().length > 0);
   return (
-    <p>
-      {parts.map((part, i) => {
-        const match = part.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
-        if (match) {
-          return (
-            <a key={i} href={match[2]}>
-              {match[1]}
-            </a>
-          );
-        }
-        return part;
-      })}
-    </p>
+    <>
+      {paragraphs.map((paragraph, index) => (
+        <p key={index}>{renderCopy(paragraph)}</p>
+      ))}
+    </>
   );
 }
 
 export default function CharacterNamePage({ content }: { content: PageContent }) {
-  const strings = uiStringsFor("en");
   const sections = content.sections.filter((s): s is Extract<Section, { title: string }> => "title" in s);
   const faq = faqItems(content);
 
@@ -50,9 +43,12 @@ export default function CharacterNamePage({ content }: { content: PageContent })
         <section className="rp-hero rp-section-tight">
           <div className="rp-shell">
             <h1 className="rp-hero-title">{content.h1}</h1>
-            <ProfileTool strings={strings} />
-            {/* The lede belongs under the tool (post-launch finding). */}
-            <p className="rp-hero-lede">{renderCopy(content.heroText)}</p>
+            {/* One short hint after the H1, then the tool (rework decision). */}
+            <p className="rp-hero-hint">{renderCopy(content.heroText)}</p>
+            <div id="tool">
+              <CharacterNameTool />
+              <CharacterNameExample />
+            </div>
           </div>
         </section>
 
@@ -95,6 +91,15 @@ export default function CharacterNamePage({ content }: { content: PageContent })
             </div>
           </section>
         ) : null}
+
+        {/* One short closing section whose action links back to the tool. */}
+        <section className="rp-section rp-section-tight">
+          <div className="rp-shell">
+            <p className="rp-closing">
+              Ready to build your cast? <a href="#tool">Generate character names</a> — a batch of up to ten is one press away.
+            </p>
+          </div>
+        </section>
       </main>
       <SiteFooter />
     </>

@@ -1,8 +1,8 @@
 {
   "title": "Character Name Generator — Original Names for Writers and Game Masters",
-  "description": "Generate up to 10 character names in your browser. Lock the ones you like, retype a seed to reproduce the same list — free, no account.",
+  "description": "Generate 1–10 original character names at a time in your browser. Lock favourites, re-roll the rest, bring a whole list back with its seed, and copy or export as CSV/JSON — free, no account.",
   "h1": "Character Name Generator",
-  "heroText": "Generate up to 10 original character names at once — lock the ones you like, reuse the seed to bring a list back, and copy or export it.",
+  "heroText": "Generate 1–10 original character names at a time. Lock the keepers, re-roll the rest, and bring a whole list back with its seed.",
   "ctas": [
     {
       "label": "Generate names",
@@ -12,24 +12,83 @@
   ],
   "sections": [
     {
-      "id": "writers-and-gamemasters",
-      "title": "Names for writers and game masters",
-      "body": "A name is the first thing a reader or a player meets. Writers naming characters use the generator when a walk-on needs something better than a placeholder: generate ten, lock the one that sounds right, and move on with the scene. Game masters naming NPCs get a whole table of townsfolk in one press — the innkeeper, the harbour clerk, the guild scribe — ready before the session starts. One name is a decision; ten names in front of you is a choice."
+      "id": "cast-list-batches",
+      "title": "Build a cast list in batches without losing the keepers",
+      "body": "One name is a decision; ten names in front of you is a choice. The generator works in batches of 1 to 10 **original character names** at a time, so a writer naming a whole supporting cast or a game master filling out a town can compare candidates side by side instead of committing to the first name that appears.\n\nBatching also protects the work you have already done. Suppose you are three names into an **npc name list** — the harbourmaster, the ferry widow, the customs clerk — and the fourth slot still sounds wrong. Set the count to 1, press generate again, and only the empty slot rolls: the three keepers never leave the list, because anything you have locked or starred is pinned in place before the next press. That is the difference between a list you curate and a slot machine you keep re-spinning.",
+      "items": [
+        {
+          "title": "Pick the batch size first",
+          "body": "The count control takes any number from 1 to 10. Ten suits a first sweep of a whole village or crew; one or two suits filling a single gap in a scene you are writing right now."
+        },
+        {
+          "title": "Star the keepers as you read",
+          "body": "Each name carries a lock control. Locking a name pins it: the next batch fills only the unlocked slots around it, so a good name is never replaced by accident."
+        },
+        {
+          "title": "Re-roll one slot, not the list",
+          "body": "Every name also has its own re-roll control, so a batch of ten can lose the three names that clash and keep the seven that work — without regenerating anything else."
+        },
+        {
+          "title": "Name the roles as you go",
+          "body": "Add a note next to a name while it is fresh — “innkeeper”, “rival duelist”, “mayor, secretly broke”. When the list is exported, the notes travel with the names, so the cast list stays readable weeks later."
+        }
+      ]
     },
     {
-      "id": "lock-and-favorite",
-      "title": "Lock the names you keep",
-      "body": "Every name in the list can be locked or marked as a favorite before you generate again, so the ones you like stay on screen while the rest roll over. Each run carries a seed — a short code printed above the list. Type the same seed back in and the generator produces exactly the same names again, on any device, months later, so a cast you built in one session is reproducible in the next."
+      "id": "lock-and-track",
+      "title": "Lock favourites, re-roll the rest, and keep track of who is who",
+      "body": "A cast list is a tracking problem as much as a naming problem. The tool treats each slot as its own small record: the name, its lock state, its note and the seed that produced it all stay attached to the slot, so “the harbourmaster” never silently becomes a different person after a re-roll.\n\nLocking is deliberate and visible. A locked name is marked in the list, and the counter above the tool shows how many slots are pinned, so you can see at a glance that 4 of 6 names are settled and only 2 are still open. Unlock all resets the batch to a blank slate when you want to start a fresh cast; it is one control at the end of the list, not a per-name decision you have to repeat ten times.\n\nRe-rolling is just as scoped. The per-name re-roll produces a different name for that slot only, drawn from the same engine — so if the style of the batch is right and one name is wrong, one press fixes one name. The whole-batch generate, by contrast, fills every unlocked slot at once. Between those two controls, curating a list of ten is a handful of presses, not a restart. Locking is what turns a pile of suggestions into a cast list: the loop is set the count, generate, lock the keepers, re-roll the rest, and repeat until every slot holds a name you would put in print. Notes survive re-rolls and travel with every copy and export, so the CSV you hand to your notes still says which name belongs to which role, and an npc name list built this way stays consistent across sessions because the locked names and their notes are the same data the seed can rebuild."
     },
     {
-      "id": "exports",
-      "title": "Copy, CSV and JSON export",
-      "body": "Copy the whole list with one press, or download it as CSV for a story bible or a spreadsheet, as JSON for scripts and test data, and as a printable list for the table. Everything is generated on your device — nothing is uploaded, so exports work offline too."
+      "id": "reproducible-seed",
+      "title": "Bring a whole name list back with its seed",
+      "body": "Every batch is produced by a **reproducible name seed** — a short code shown with the results. The engine is deterministic: the same seed with the same count always produces the same names, in the same order, on any device, with no account and no server round-trip. Type the seed back in (or paste it from your notes) and the exact list reappears.\n\nThat turns a name list into something you can store as text instead of a screenshot. Keep “quay-27 · 6 names” at the top of your story bible; six months later, paste the seed, set the count to 6, and the same six townsfolk are back. It also makes the list shareable: give a co-writer or a fellow game master the seed and the count, and they reproduce your cast exactly — useful when two people are writing the same campaign or the same novel's shared chapters.\n\nTwo things to know about how seeds behave. First, a seed reproduces a *fresh* list: if slots are still locked from an earlier session, the pinned names stay pinned, so use Unlock all before reproducing a full batch from a stored seed. Second, the count matters as much as the seed — seed plus count is the full recipe, which is why both are shown together above the results. That is what makes a reproducible name seed worth keeping: write it beside the batch it produced, and any lost list can be rebuilt exactly, on any device, without an account.",
+      "items": [
+        {
+          "title": "Store the recipe, not the screenshot",
+          "body": "A seed plus a count is a few characters of text that rebuild the whole list. Paste both into your notes and the cast is never lost."
+        },
+        {
+          "title": "Reproduce on any device",
+          "body": "Generation runs entirely in your browser. The same seed gives the same names on a phone, a tablet and a desktop — nothing is stored server-side."
+        },
+        {
+          "title": "Share a cast with a collaborator",
+          "body": "Send the seed and count to a co-writer and they see the identical list, so notes like “the ferry widow” mean the same person to both of you."
+        }
+      ]
     },
     {
-      "id": "closing",
-      "title": "Need more than a name?",
-      "body": "When a name is not enough, build the whole person: the [Random Character Generator](/random-character-generator/) adds an age, occupation, interests, a short bio and an illustrated avatar to the name you already have — and the [home page](/) generator fills a profile card one at a time, free and without sign-up."
+      "id": "choosing-names",
+      "title": "Choosing names readers can tell apart (and mistakes to avoid)",
+      "body": "A generator can give you ten good names; only you can make them a cast. The single most common failure is a list where every name is individually fine and collectively indistinct — two names starting with the same letter, two with the same rhythm, a protagonist and a minor clerk who could be swapped without a reader noticing. Use the batch to test for that before you commit: read the list aloud and check each name against the others, not just against your taste. Watch the common traps too. A name that is fun to say but hard to spell will be mangled by readers; a name that duplicates a famous character invites comparison you do not want; and names that all come from one register can flatten a setting meant to be mixed. The fix is the same in every case: lock the ones that pass, re-roll the rest, and read the final list aloud once before you commit. For original character names you plan to publish, search each shortlisted name once — the generator draws from original word lists, but it cannot know every published title.",
+      "items": [
+        {
+          "title": "Vary the first letters",
+          "body": "Readers track characters by initials. A cast with Maria, Marcus and Marta forces re-reading; swap one for a name that starts differently and the chapter reads more smoothly."
+        },
+        {
+          "title": "Match length to importance",
+          "body": "Give long, distinctive names to characters who matter and short, plain names to walk-ons. A mayor named “Beauregard Fenwick-Hale” and a barista named “Sam” tells the reader who the scene is about before a word of dialogue."
+        },
+        {
+          "title": "Say each name out loud",
+          "body": "Dialogue is read at speaking speed. If a name is hard to say — a tongue-twister, an ambiguous stress — it will slow every line it appears in. Re-roll it; the engine produces alternatives in one press."
+        },
+        {
+          "title": "Check the pairings, not just the names",
+          "body": "Two names can each be good and still collide: similar endings (−iel, −ara), similar rhythms, or one that rhymes with another. Scan the list for pairs before you lock anything."
+        },
+        {
+          "title": "Search before you publish",
+          "body": "Generated names are original combinations, but coincidences with famous characters are possible. Run a quick search on any name you lock for a published work; it takes seconds and avoids an awkward revision."
+        }
+      ]
+    },
+    {
+      "id": "next-steps",
+      "title": "Need usernames or full profiles instead?",
+      "body": "A cast list is often the first half of a bigger job. When the name is for a player handle rather than a person, the [username generator](/username-generator/) builds screen-ready handles with the same lock, re-roll and seed controls, so the workflow you learned here carries over. When the name needs a person attached to it, the [random character generator](/random-character-generator/) expands any name into a full profile — age, occupation, interests, a short bio and an illustrated avatar — and exports the whole card as CSV, JSON or a PNG. Both tools run in the browser on the same free, no-account terms as this one, so you can move from a name to a handle or a complete character without starting over."
     }
   ],
   "faq": [
@@ -39,15 +98,15 @@
     },
     {
       "question": "How many names can I generate at once?",
-      "answer": "Up to 10 in one press. Lock or favorite the ones you want to keep, then generate again for a fresh list."
+      "answer": "Between 1 and 10 in a single press. Lock or star the ones you want to keep and the next batch fills only the open slots around them."
     },
     {
       "question": "Can I get the same list twice?",
-      "answer": "Yes. Enter the seed printed above the list and the generator reproduces that exact list again, on any device."
+      "answer": "Yes. Enter the seed shown above the results, set the same count, and the generator reproduces that exact list — on any device, with no account."
     },
     {
-      "question": "Can I export the list?",
-      "answer": "Yes — copy it with one press, or download it as CSV, JSON or a printable list. Generation runs in your browser, so it works offline too."
+      "question": "Do locked names survive a new batch?",
+      "answer": "They do. A locked or starred name is pinned to its slot; generating again rolls only the unlocked slots, and Unlock all is the one control that clears every pin."
     },
     {
       "question": "Do I need an account?",
@@ -62,8 +121,12 @@
         "name": "Character Name Generator",
         "applicationCategory": "GameApplication",
         "operatingSystem": "Any (browser)",
-        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
-        "description": "Generate up to 10 original character names at once — lock the ones you like and reuse the seed to reproduce any list exactly, in your browser."
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "description": "Generate 1–10 original character names at a time in your browser. Lock favourites, re-roll the rest, reproduce any list from its seed, and copy or export as CSV/JSON."
       },
       {
         "@type": "FAQPage",
@@ -71,27 +134,42 @@
           {
             "@type": "Question",
             "name": "Are these names real people's names?",
-            "acceptedAnswer": { "@type": "Answer", "text": "No. Every name is generated on the spot from name parts in your browser — they belong to no one, and you are free to use any of them in your fiction." }
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Every name is generated on the spot from name parts in your browser — they belong to no one, and you are free to use any of them in your fiction."
+            }
           },
           {
             "@type": "Question",
             "name": "How many names can I generate at once?",
-            "acceptedAnswer": { "@type": "Answer", "text": "Up to 10 in one press. Lock or favorite the ones you want to keep, then generate again for a fresh list." }
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Between 1 and 10 in a single press. Lock or star the ones you want to keep and the next batch fills only the open slots around them."
+            }
           },
           {
             "@type": "Question",
             "name": "Can I get the same list twice?",
-            "acceptedAnswer": { "@type": "Answer", "text": "Yes. Enter the seed printed above the list and the generator reproduces that exact list again, on any device." }
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Enter the seed shown above the results, set the same count, and the generator reproduces that exact list — on any device, with no account."
+            }
           },
           {
             "@type": "Question",
-            "name": "Can I export the list?",
-            "acceptedAnswer": { "@type": "Answer", "text": "Yes — copy it with one press, or download it as CSV, JSON or a printable list. Generation runs in your browser, so it works offline too." }
+            "name": "Do locked names survive a new batch?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "They do. A locked or starred name is pinned to its slot; generating again rolls only the unlocked slots, and Unlock all is the one control that clears every pin."
+            }
           },
           {
             "@type": "Question",
             "name": "Do I need an account?",
-            "acceptedAnswer": { "@type": "Answer", "text": "No. The generator is free and needs no sign-up; nothing you generate leaves your device." }
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. The generator is free and needs no sign-up; nothing you generate leaves your device."
+            }
           }
         ]
       }
