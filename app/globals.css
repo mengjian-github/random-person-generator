@@ -477,6 +477,13 @@
   border-bottom: 1px solid var(--line);
   padding-bottom: 0.55em;
 }
+/* The card's own checkout link sits after the body, aligned with its tile. */
+.rp-plan-cta {
+  margin: 12px 0 0;
+}
+.rp-plan-cta .rp-cta {
+  justify-self: start;
+}
 
 /* ---------- pricing comparison table ----------
    The first column carries the row labels ("Custom field templates"): at
@@ -630,6 +637,14 @@ details.rp-json-fold > .rp-json-block {
 }
 .rp-prose {
   max-width: 62ch;
+}
+/* In-flow links are distinguishable without colour (shared rule). */
+.rp-prose p a,
+.rp-prose li a,
+.rp-faq dd a,
+.rp-faq dt a {
+  text-decoration: underline;
+  text-underline-offset: 2px;
 }
 /* Titles break between phrases, reading text keeps its last line from
    orphaning (post-launch reading-rhythm findings, shared rule). */
@@ -945,7 +960,7 @@ li {
     grid-template-columns: 1fr;
   }
   .site-nav,
-  .site-header-end .site-header-account {
+  .site-header-end {
     display: none;
   }
   .site-mobile-nav {
@@ -1136,9 +1151,15 @@ li {
 }
 .site-brand-name {
   min-width: 0;
-  /* Never truncate the brand on small screens: let it wrap instead. */
-  overflow-wrap: anywhere;
+  /* Never truncate or split the brand on small screens: wrap between words. */
+  overflow-wrap: normal;
   white-space: normal;
+}
+.site-nav-link,
+.site-header-account a,
+.site-header-account button,
+.site-menu-button {
+  white-space: nowrap;
 }
 .site-nav {
   flex: none;

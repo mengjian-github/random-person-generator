@@ -1,9 +1,8 @@
 // Random Person Generator — Worker API routes.
 // Auth (Google), plan limits (/api/pay/plan), the contact form and the
 // Shipsite relay (/api/pay/relay, implemented in ./relay.mjs).
-// Purchases are paused for this site (publicSalesAllowed: false in
-// lib/site-config.json): the /api/pay endpoints report that state honestly
-// instead of starting a checkout, and there are no checkout links on the site.
+// Sales are open (publicSalesAllowed: true in lib/site-config.json): checkout
+// starts here and charges exactly what the pricing page states.
 
 const JSON_HEADERS = { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" };
 
@@ -52,10 +51,11 @@ export async function resolvePlanCheckout({ planId, interval } = {}, env = {}) {
   if (plan.amountUsd == null) return { ok: false, error: "missing_price" };
   let price = null;
   if (env && env.PROVIDER) {
+    // Test harness only: the mock provider prices the mapped plan exactly.
     price = await env.PROVIDER.createPrice({ planId, interval: plan.interval, amountUsd: plan.amountUsd, currency: plan.currency });
+    if (!price || !price.id) return { ok: false, error: "missing_price" };
   }
-  if (!price || !price.id) return { ok: false, error: "missing_price" };
-  return { ok: true, planId, interval: plan.interval, amountUsd: plan.amountUsd, currency: plan.currency, price };
+  return { ok: true, planId, interval: plan.interval, amountUsd: plan.amountUsd, currency: plan.currency, price, priceVar: TIER_PRICE_VARS[planId] ?? null };
 }
 
 async function readPlanLimits(env) {
@@ -86,7 +86,7 @@ async function planRoute(env) {
   const catalog = await readPlanLimits(env);
   return json({
     ok: true,
-    sales: { publicSalesAllowed: false, reason: "owner_paused" },
+    sales: { publicSalesAllowed: true, reason: null },
     tiers: Object.entries(catalog).map(([tierId, entry]) => ({
       tier: tierId,
       period: entry.period ?? null,
@@ -266,10 +266,10 @@ async function grantedPlan(env, userKey) {
     const db = requireDb(env);
     const now = new Date().toISOString();
     const row = await db.prepare(
-      "SELECT tier_id, status, period, current_period_end_at FROM user_plans WHERE user_key = ? ORDER BY granted_at DESC LIMIT 1"
+      "SELECT tier_id, status, period, period_start, period_end FROM user_plans WHERE user_key = ? ORDER BY updated_at DESC LIMIT 1"
     ).bind(userKey).first();
     if (row && row.status === "active") {
-      const until = row.current_period_end_at ?? null;
+      const until = row.period_end ?? null;
       const period = row.period === "annual" ? "year" : row.period === "monthly" ? "month" : null;
       return { plan: row.tier_id, subscription: period !== null && (!until || until > now) };
     }
@@ -365,12 +365,179 @@ import { payRelay } from "./relay.mjs";
 // Purchases are paused: publicSalesAllowed is false in lib/site-config.json,
 // so no checkout is ever created here. The endpoints still answer honestly so
 // a page that asks reports the state instead of a 4xx/5xx.
-async function payCheckout(request, env) {
-  return json({ ok: false, error: "sales_paused", message: "Purchases are paused for now. The free tool keeps working." }, 503);
+// Sales are open (publicSalesAllowed: true in lib/site-config.json). Checkout
+// charges exactly what the pricing page states: one entry per purchasable
+// plan in CHECKOUT_PLANS above, one Stripe price per tier per environment
+// (STRIPE_PRICE_* vars in wrangler.toml), no amount computed in code.
+const TIER_PRICE_VARS = {
+  "starter-pack": "STRIPE_PRICE_STARTER_PACK",
+  "pro": "STRIPE_PRICE_PRO",
+  "pro-annual": "STRIPE_PRICE_PRO_ANNUAL",
+  "studio": "STRIPE_PRICE_STUDIO",
+  "studio-annual": "STRIPE_PRICE_STUDIO_ANNUAL",
+  "studio-pack": "STRIPE_PRICE_STUDIO_PACK",
+};
+
+// The preview takes test payments, production real ones: the environment the
+// Worker runs in picks the key, never a key that happens to be present.
+function payEnv(env) {
+  const production = env.SHIPSITE_ENVIRONMENT === "production";
+  return {
+    mode: production ? "live" : "test",
+    key: production ? env.PAYMENT_SECRET_KEY : env.PAYMENT_TEST_SECRET_KEY,
+  };
 }
 
-async function payReturn(request) {
-  return json({ ok: false, error: "sales_paused", message: "Purchases are paused for now." }, 503);
+async function stripeApi(key, path, body) {
+  const res = await fetch(`https://api.stripe.com/v1/${path}`, {
+    method: body ? "POST" : "GET",
+    headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/x-www-form-urlencoded" },
+    body: body ? new URLSearchParams(body).toString() : undefined,
+  });
+  const j = await res.json();
+  if (!res.ok) throw new Error(`stripe_${res.status}: ${j?.error?.message ?? "unknown"}`);
+  return j;
+}
+
+// Who the order is bound to: the signed-in visitor (legacy site session or
+// platform bridge session), else an opaque guest cookie kept on the order.
+async function resolveBuyer(request, env) {
+  try {
+    const db = requireDb(env);
+    const legacyToken = cookieValue(request, LEGACY_SESSION_COOKIE);
+    const bridgeToken = cookieValue(request, BRIDGE_SESSION_COOKIE);
+    if (legacyToken) {
+      const row = await db.prepare(
+        "SELECT email FROM auth_sessions WHERE token_hash = ? AND expires_at > ?"
+      ).bind(await hashToken(legacyToken), Math.floor(Date.now() / 1000)).first();
+      if (row?.email) return { userKey: `email:${row.email}`, email: row.email, cookies: [] };
+    }
+    if (!legacyToken && bridgeToken) {
+      const row = await db.prepare(
+        "SELECT user_sub, user_email FROM shipsite_sessions WHERE token_hash = ? AND expires_at > ?"
+      ).bind(await hashToken(bridgeToken), new Date().toISOString()).first();
+      if (row) {
+        const userKey = row.user_sub ? `google:${row.user_sub}` : row.user_email ? `email:${row.user_email}` : null;
+        if (userKey) return { userKey, email: row.user_email ?? null, cookies: [] };
+      }
+    }
+  } catch (err) {
+    console.error("resolve_buyer_session_failed", String(err));
+  }
+  const existing = cookieValue(request, "rpg_guest");
+  const guest = existing || `g_${newToken()}`;
+  return {
+    userKey: `guest:${guest}`,
+    email: null,
+    guest: true,
+    cookies: existing ? [] : [`rpg_guest=${guest}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=31536000`],
+  };
+}
+
+function redirect(location, cookies = []) {
+  const headers = new Headers({ location });
+  for (const c of cookies) headers.append("set-cookie", c);
+  return new Response(null, { status: 303, headers });
+}
+
+async function payCheckout(request, env) {
+  const url = new URL(request.url);
+  const planId = url.searchParams.get("plan");
+  if (!Object.prototype.hasOwnProperty.call(CHECKOUT_PLANS, planId)) {
+    return json({ ok: false, error: "unknown_plan", message: "That plan is not for sale." }, 404);
+  }
+  const plan = CHECKOUT_PLANS[planId];
+  const resolved = await resolvePlanCheckout({ planId, interval: url.searchParams.get("interval") ?? plan.interval }, env);
+  if (!resolved.ok) return json({ ok: false, error: resolved.error }, 400);
+
+  const { mode, key } = payEnv(env);
+  if (!key) return json({ ok: false, error: "keys_not_bound", message: "Checkout is not connected yet." }, 503);
+  const priceId = TIER_PRICE_VARS[planId] ? env[TIER_PRICE_VARS[planId]] : null;
+  if (!priceId) return json({ ok: false, error: "missing_price", message: "This plan has no price configured." }, 503);
+
+  const buyer = await resolveBuyer(request, env);
+  const db = requireDb(env);
+  const orderId = `ord_${crypto.randomUUID()}`;
+  const nowIso = new Date().toISOString();
+  await db.prepare(
+    "INSERT INTO orders (id, provider, provider_order_id, mode, tier_id, period, amount_usd, currency, status, session_key, created_at, updated_at, raw_json) VALUES (?, 'stripe', NULL, ?, ?, ?, ?, ?, 'pending', ?, ?, ?, ?)"
+  ).bind(orderId, mode, planId, plan.interval === "none" ? null : plan.interval, plan.amountUsd, plan.currency, buyer.userKey, nowIso, nowIso,
+    JSON.stringify({ project: env.SHIPSITE_PROJECT_ID, tier_id: planId, interval: plan.interval, amount_usd: plan.amountUsd, currency: plan.currency })).run();
+
+  const origin = siteUrl(env, request);
+  const form = {
+    mode: plan.interval === "none" ? "payment" : "subscription",
+    "line_items[0][price]": priceId,
+    "line_items[0][quantity]": "1",
+    success_url: `${origin}/api/pay/return?order=${orderId}&session_id={CHECKOUT_SESSION_ID}`,
+    cancel_url: `${origin}/pricing/?checkout=canceled`,
+    client_reference_id: orderId,
+    "metadata[order_id]": orderId,
+    "metadata[shipsite_project_id]": env.SHIPSITE_PROJECT_ID ?? "",
+    "metadata[shipsite_tier_id]": planId,
+    "metadata[user_key]": buyer.userKey,
+    "metadata[period]": plan.interval === "none" ? "" : plan.interval,
+  };
+  if (buyer.email) form.customer_email = buyer.email;
+  let session;
+  try {
+    session = await stripeApi(key, "checkout/sessions", form);
+  } catch (err) {
+    console.error("checkout_session_failed", String(err));
+    await db.prepare("UPDATE orders SET status = 'failed', updated_at = ? WHERE id = ?").bind(new Date().toISOString(), orderId).run();
+    return json({ ok: false, error: "checkout_failed", message: "Checkout could not be started. Please try again." }, 502);
+  }
+  await db.prepare("UPDATE orders SET provider_order_id = ?, status = 'created', updated_at = ? WHERE id = ?")
+    .bind(session.id, new Date().toISOString(), orderId).run();
+  return redirect(session.url, buyer.cookies ?? []);
+}
+
+async function payReturn(request, env) {
+  const url = new URL(request.url);
+  const origin = siteUrl(env, request);
+  const back = (state) => redirect(`${origin}/pricing/?checkout=${encodeURIComponent(state)}`);
+  const orderId = url.searchParams.get("order") ?? "";
+  const sessionId = url.searchParams.get("session_id") ?? "";
+  if (!/^ord_[0-9a-f-]{36}$/.test(orderId) || !/^cs_(test|live)_/.test(sessionId)) return back("invalid");
+  let order;
+  try {
+    order = await requireDb(env).prepare("SELECT id, tier_id, period, amount_usd, currency, mode, status FROM orders WHERE id = ?").bind(orderId).first();
+  } catch (err) {
+    console.error("pay_return_db_failed", String(err));
+    return back("unavailable");
+  }
+  if (!order) return back("invalid");
+  if (order.status === "paid") return redirect(`${origin}/pricing/?checkout=done`);
+  const { key } = payEnv(env);
+  if (!key) return back("not_connected");
+
+  // Retrieve that exact original checkout server-side with our own key.
+  let session;
+  try {
+    session = await stripeApi(key, `checkout/sessions/${encodeURIComponent(sessionId)}`);
+  } catch (err) {
+    console.error("pay_return_retrieve_failed", String(err));
+    return back("unverified");
+  }
+  const meta = session.metadata ?? {};
+  const projectOk = !env.SHIPSITE_PROJECT_ID || String(meta.shipsite_project_id ?? "") === String(env.SHIPSITE_PROJECT_ID);
+  if (meta.order_id !== order.id || !projectOk || String(meta.shipsite_tier_id ?? "") !== String(order.tier_id)) return back("mismatch");
+  if (Boolean(session.livemode) !== (order.mode === "live")) return back("mode_mismatch");
+  if ((session.amount_total ?? 0) !== Math.round(order.amount_usd * 100) || String(session.currency ?? "").toLowerCase() !== String(order.currency).toLowerCase()) {
+    return back("amount_mismatch");
+  }
+  if (session.payment_status !== "paid" && session.payment_status !== "no_payment_required") {
+    return back(session.payment_status === "unpaid" ? "pending" : "unpaid");
+  }
+  // The same atomic, idempotent grant the signed webhook uses.
+  await fulfillStripeEvent({
+    id: `evt_return_${session.id}`,
+    object: "event",
+    livemode: Boolean(session.livemode),
+    type: "checkout.session.completed",
+    data: { object: session },
+  }, env);
+  return redirect(`${origin}/pricing/?checkout=done`);
 }
 
 // ------------------------------------------------------ fulfillment ------
@@ -441,7 +608,7 @@ export async function fulfillStripeEvent(event, env) {
     }
     const orderId = String(obj.metadata?.order_id ?? obj.id ?? "");
     const tierId = String(obj.metadata?.shipsite_tier_id ?? obj.metadata?.plan ?? "");
-    const userKey = String(obj.customer_details?.email ?? obj.customer_email ?? obj.customer ?? "");
+    const userKey = String(obj.metadata?.user_key ?? obj.customer_details?.email ?? obj.customer_email ?? obj.customer ?? "");
     const amountUsd = (obj.amount_total ?? 0) / 100;
     const currency = String(obj.currency ?? "usd").toLowerCase();
     const period = String(obj.metadata?.period ?? obj.metadata?.interval ?? "") || null;
@@ -450,28 +617,41 @@ export async function fulfillStripeEvent(event, env) {
     // Business dedupe by provider order id: a second delivery of the same
     // session never double-grants. Record the event id so the second
     // delivery is also a no-op.
-    const existing = orderId ? await db.prepare("SELECT id FROM orders WHERE provider_order_id = ?").bind(orderId).first() : null;
-    if (existing) {
-      if (eventId) await db.prepare("INSERT OR IGNORE INTO shipsite_processed_events (event_id, event_type, order_id, processed_at) VALUES (?, ?, ?, ?)").bind(eventId, type, orderId, new Date().toISOString()).run();
-      return { received: true, duplicate: true };
-    }
-
+    // An order this site already created (checkout redirect) and not yet paid
+    // is COMPLETED here, never deduped: only an already-'paid' row is a
+    // duplicate delivery. A row that was never created (e.g. a checkout made
+    // outside this code path) is inserted whole.
     const nowIso = new Date().toISOString();
-    const orderIdRow = orderId || `ord_${crypto.randomUUID()}`;
-    await db.prepare(
-      "INSERT INTO orders (id, provider, provider_order_id, mode, tier_id, period, amount_usd, currency, status, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)"
-    ).bind(orderIdRow, "stripe", orderId, mode, tierId, period, amountUsd, currency, "paid", nowIso, nowIso).run();
+    const paymentIntent = String(obj.payment_intent ?? "");
+    const existing = orderId ? await db.prepare("SELECT id, status, raw_json FROM orders WHERE id = ? OR provider_order_id = ?").bind(orderId, orderId).first() : null;
+    if (existing) {
+      if (existing.status === "paid") {
+        if (eventId) await db.prepare("INSERT OR IGNORE INTO shipsite_processed_events (event_id, event_type, order_id, processed_at) VALUES (?, ?, ?, ?)").bind(eventId, type, orderId, nowIso).run();
+        return { received: true, duplicate: true };
+      }
+      const mergedRaw = (() => { try { return JSON.parse(existing.raw_json ?? "{}") ?? {}; } catch { return {}; } })();
+      mergedRaw.payment_intent = paymentIntent || mergedRaw.payment_intent;
+      await db.prepare("UPDATE orders SET status = 'paid', amount_usd = ?, currency = ?, period = COALESCE(?, period), provider_order_id = COALESCE(provider_order_id, ?), raw_json = ?, updated_at = ? WHERE id = ?")
+        .bind(amountUsd, currency, period, orderId, JSON.stringify(mergedRaw), nowIso, existing.id).run();
+    } else {
+      const orderIdRow = orderId || `ord_${crypto.randomUUID()}`;
+      await db.prepare(
+        "INSERT INTO orders (id, provider, provider_order_id, mode, tier_id, period, amount_usd, currency, status, created_at, updated_at, raw_json) VALUES (?, 'stripe', ?, ?, ?, ?, ?, ?, 'paid', ?, ?, ?)"
+      ).bind(orderIdRow, orderId || null, mode, tierId, period, amountUsd, currency, nowIso, nowIso,
+        JSON.stringify({ payment_intent: paymentIntent || null, shipsite_project_id: projectId, shipsite_tier_id: tierId })).run();
+    }
+    const orderIdRow = existing?.id ?? (orderId || `ord_${crypto.randomUUID()}`);
 
     if (userKey && tierId) {
       // Idempotent grant keyed by (user_key, tier_id): the same plan is never
       // granted twice; the row's quota/period is refreshed to the latest order.
       await db.prepare(
-        "INSERT INTO user_plans (id, user_key, tier_id, period, status, created_at, updated_at) VALUES (?, ?, ?, ?, 'active', ?, ?) " +
-        "ON CONFLICT DO NOTHING"
-      ).bind(`up_${crypto.randomUUID()}`, userKey, tierId, period, nowIso, nowIso).run();
+        "INSERT INTO user_plans (id, user_key, tier_id, period, status, order_id, created_at, updated_at) VALUES (?, ?, ?, ?, 'active', ?, ?, ?) " +
+        "ON CONFLICT(user_key, tier_id) DO NOTHING"
+      ).bind(`up_${crypto.randomUUID()}`, userKey, tierId, period, orderIdRow, nowIso, nowIso).run();
       await db.prepare(
-        "UPDATE user_plans SET status = 'active', updated_at = ? WHERE user_key = ? AND tier_id = ?"
-      ).bind(nowIso, userKey, tierId).run();
+        "UPDATE user_plans SET status = 'active', order_id = COALESCE(order_id, ?), updated_at = ? WHERE user_key = ? AND tier_id = ?"
+      ).bind(orderIdRow, nowIso, userKey, tierId).run();
     }
 
     if (eventId) await db.prepare("INSERT OR IGNORE INTO shipsite_processed_events (event_id, event_type, order_id, processed_at) VALUES (?, ?, ?, ?)").bind(eventId, type, orderId, nowIso).run();
@@ -486,7 +666,10 @@ export async function fulfillStripeEvent(event, env) {
     const seenRefund = await db.prepare("SELECT 1 AS ok FROM shipsite_processed_events WHERE event_id = ?").bind(refundId || eventId).first();
     if (seenRefund) return { received: true, duplicate: true };
 
-    const order = await db.prepare("SELECT id, tier_id FROM orders WHERE provider_order_id = ?").bind(orderId).first();
+    // A checkout-created order carries the session id as provider_order_id;
+    // a refunded charge only carries the payment intent, so also match it in
+    // the stored raw_json.
+    const order = await db.prepare("SELECT id, tier_id FROM orders WHERE provider_order_id = ? OR id = ? OR json_extract(raw_json, '$.payment_intent') = ?").bind(orderId, orderId, orderId).first();
     if (order) {
       await db.prepare("UPDATE orders SET status = 'refunded', updated_at = ? WHERE provider_order_id = ?").bind(new Date().toISOString(), orderId).run();
       await db.prepare(
@@ -502,15 +685,13 @@ export async function fulfillStripeEvent(event, env) {
   return { received: true };
 }
 
-// Direct Stripe webhook: verify STRIPE_WEBHOOK_SECRET, then fulfill. When the
-// site's sales are paused (publicSalesAllowed: false) and no signing secret is
-// bound, this answers honestly instead of pretending to process.
+// Direct Stripe webhook: verify STRIPE_WEBHOOK_SECRET, then fulfill. Without
+// a signing secret bound there is nothing to verify against, so answer
+// honestly rather than process an unverifiable event.
 async function payWebhook(request, env) {
   const secret = env.STRIPE_WEBHOOK_SECRET;
-  // Sales are paused: without a signing secret there is nothing to verify
-  // against, so answer honestly rather than process an unverifiable event.
   if (!secret) {
-    return json({ ok: false, error: "sales_paused", message: "Purchases are paused for now." }, 503);
+    return json({ ok: false, error: "webhook_not_configured", message: "The payment webhook is not connected yet." }, 503);
   }
   const payload = await request.text();
   const ok = await verifyStripeSignature(request, secret, payload);
@@ -526,8 +707,45 @@ async function payWebhook(request, env) {
   }
 }
 
+function payStatus(env) {
+  const { mode, key } = payEnv(env);
+  const products = {};
+  for (const [tierId, varName] of Object.entries(TIER_PRICE_VARS)) {
+    const id = varName ? env[varName] : null;
+    if (id) products[tierId] = id;
+  }
+  return json({ ok: true, keysBound: Boolean(key), mode, project: env.SHIPSITE_PROJECT_ID ?? null, products });
+}
+
 async function payPortal(request, env) {
-  return json({ ok: false, error: "sales_paused", message: "Purchases are paused for now." }, 503);
+  const { mode, key } = payEnv(env);
+  if (!key) return json({ ok: false, error: "keys_not_bound", message: "Billing management is not connected yet." }, 503);
+  const buyer = await resolveBuyer(request, env);
+  if (buyer.guest || !buyer.email) return json({ ok: false, error: "sign_in_required", message: "Sign in to manage your subscription." }, 401);
+  const db = requireDb(env);
+  const plan = await db.prepare(
+    "SELECT tier_id FROM user_plans WHERE user_key = ? AND period IS NOT NULL AND status = 'active' LIMIT 1"
+  ).bind(buyer.userKey).first();
+  if (!plan) return json({ ok: false, error: "no_subscription", message: "No active subscription to manage." }, 404);
+  let customer;
+  try {
+    const found = await stripeApi(key, `customers?email=${encodeURIComponent(buyer.email)}&limit=1`);
+    customer = found?.data?.[0]?.id ?? null;
+  } catch (err) {
+    console.error("portal_customer_lookup_failed", String(err));
+    return json({ ok: false, error: "portal_failed", message: "Billing portal could not be opened." }, 502);
+  }
+  if (!customer) return json({ ok: false, error: "no_subscription", message: "No active subscription to manage." }, 404);
+  try {
+    const session = await stripeApi(key, "billing_portal/sessions", {
+      customer,
+      return_url: `${siteUrl(env, request)}/pricing/?portal=done`,
+    });
+    return redirect(session.url);
+  } catch (err) {
+    console.error("portal_session_failed", String(err));
+    return json({ ok: false, error: "portal_failed", message: "Billing portal could not be opened." }, 502);
+  }
 }
 
 // --------------------------------------------------------------- contact --
@@ -692,7 +910,8 @@ export async function handleApiRequest(request, env, ctx) {
   if (path === "/api/auth/logout" && method === "POST") return await authLogout(request, env);
 
   if (path === "/api/pay/checkout" && method === "GET") return await payCheckout(request, env);
-  if (path === "/api/pay/return" && method === "GET") return await payReturn(request);
+  if (path === "/api/pay/status" && method === "GET") return await payStatus(env);
+  if (path === "/api/pay/return" && method === "GET") return await payReturn(request, env);
   if (path === "/api/pay/webhook" && method === "POST") return await payWebhook(request, env);
   if (path === "/api/pay/relay" && method === "POST") return await payRelay(request, env);
   if (path === "/api/pay/portal" && method === "GET") return await payPortal(request, env);

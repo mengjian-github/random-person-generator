@@ -19,7 +19,7 @@
     {
       "id": "plans",
       "title": "Plans",
-      "body": "One free tier, two subscriptions and two one-off packs. Every paid tier unlocks a batch panel with a preview table, and you can cancel a subscription any time. Purchases are not open yet — the paid plans are listed here for reference, and the free generator keeps working with no account.",
+      "body": "One free tier, two subscriptions and two one-off packs. Every paid tier unlocks a batch panel with a preview table, and you can cancel a subscription any time. Checkout runs on Stripe and is open now — pick a plan above to buy it. The free generator keeps working with no account.",
       "items": [
         {
           "title": "Free — $0",
@@ -51,7 +51,7 @@
         },
         {
           "title": "Payment",
-          "body": "Purchases are not open yet: checkout is paused, so none of the plans above can be bought right now — the free generator keeps working, no account needed. When checkout opens it will run on Stripe and take card, Apple Pay, Google Pay and Link. Refunds and cancellations are set out on the [refund policy](/refund/)."
+          "body": "Checkout runs on Stripe and takes card, Apple Pay, Google Pay and Link. Choose a plan above and its Buy button starts your checkout; you sign in with Google first so the cards land on your account. Refunds and cancellations are set out on the [refund policy](/refund/)."
         }
       ]
     },
@@ -161,7 +161,7 @@
         },
         {
           "title": "Which payment methods do you take?",
-          "body": "The methods Stripe offers at checkout when purchases open — card, Apple Pay, Google Pay and Link — and this site never sees your card details. Refunds go back to the original payment method through Stripe."
+          "body": "Card, Apple Pay, Google Pay and Link — the methods Stripe offers at checkout, and this site never sees your card details. Refunds go back to the original payment method through Stripe."
         },
         {
           "title": "What if a purchase or download is broken?",
@@ -275,7 +275,7 @@
     },
     {
       "question": "Which payment methods do you take?",
-      "answer": "When purchases open, the methods shown beside the plans — all handled by Stripe, and this site never sees your card details."
+      "answer": "Card, Apple Pay, Google Pay and Link — all handled by Stripe, and this site never sees your card details."
     },
     {
       "question": "Can I get a refund?",

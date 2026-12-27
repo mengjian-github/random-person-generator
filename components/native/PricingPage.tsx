@@ -7,6 +7,22 @@ type PlanItem = { title: string; body: string };
 
 const SENTENCE_SPLIT = /(?<=[.!?])\s+(?=[A-Z0-9“])/;
 
+// Every tier for sale has its own checkout link, right in its card. The href
+// goes to the Worker's checkout route, which charges the exact amount the
+// card states (one Stripe price per tier per environment).
+const CHECKOUT_TIERS: { match: RegExp; tier: string; label: string }[] = [
+  { match: /^Starter Pack/, tier: "starter-pack", label: "Get Starter Pack" },
+  { match: /^Pro yearly/, tier: "pro-annual", label: "Get Pro yearly" },
+  { match: /^Pro/, tier: "pro", label: "Get Pro" },
+  { match: /^Studio yearly/, tier: "studio-annual", label: "Get Studio yearly" },
+  { match: /^Studio Pack/, tier: "studio-pack", label: "Get Studio Pack" },
+  { match: /^Studio/, tier: "studio", label: "Get Studio" },
+];
+
+function checkoutTier(title: string) {
+  return CHECKOUT_TIERS.find((entry) => entry.match.test(title));
+}
+
 function Body({ text }: { text: string }) {
   const parts = text.split(/(\[[^\]]+\]\([^)]+\))/g);
   const lead: string[] = [];
@@ -91,6 +107,14 @@ export default function PricingPage() {
                       <li key={item.title} className="rp-tile rp-plan-card">
                         <h3>{item.title}</h3>
                         <Body text={item.body} />
+                        {(() => {
+                          const tier = checkoutTier(item.title);
+                          return tier ? (
+                            <p className="rp-plan-cta">
+                              <a className="ss-primary rp-cta" href={`/api/pay/checkout?plan=${tier.tier}`} data-shipsite-checkout data-product={tier.tier}>{tier.label}</a>
+                            </p>
+                          ) : null;
+                        })()}
                       </li>
                     ))}
                   </ul>
