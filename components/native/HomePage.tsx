@@ -81,6 +81,34 @@ function Steps({ section }: { section: Extract<Section, { steps: unknown }> }) {
   );
 }
 
+/* Code-drawn schematic of one generated card: the seed it comes from,
+   the fields it fills and the illustrated avatar. Purely decorative
+   (aria-hidden) — the prose above carries the meaning. */
+function CardAnatomy() {
+  return (
+    <figure className="rp-anatomy" aria-hidden="true">
+      <div className="rp-anatomy-flow">
+        <span className="rp-anatomy-chip">seed: harbour-14</span>
+        <span className="rp-anatomy-arrow">&#8594;</span>
+        <span className="rp-anatomy-card-mini">1 card</span>
+      </div>
+      <div className="rp-anatomy-card">
+        <svg className="rp-anatomy-avatar" viewBox="0 0 64 64" role="presentation">
+          <circle cx="32" cy="24" r="12" fill="var(--accent, #7a5c2e)" />
+          <path d="M10 58c3-12 12-17 22-17s19 5 22 17z" fill="var(--navy, #24304a)" />
+        </svg>
+        <dl className="rp-anatomy-fields">
+          <div><dt>Name</dt><dd>Marta Okafor</dd></div>
+          <div><dt>Age</dt><dd>38</dd></div>
+          <div><dt>Occupation</dt><dd>Cartographer</dd></div>
+          <div><dt>Interests</dt><dd>orientering · ceramics · tide pools</dd></div>
+          <div><dt>Email</dt><dd>m.okafor@example.com</dd></div>
+        </dl>
+      </div>
+    </figure>
+  );
+}
+
 export default function HomePage() {
   const strings = uiStringsFor("en");
   const byId = Object.fromEntries(home.sections.map((s) => [s.id, s])) as Record<string, Section>;
@@ -192,6 +220,11 @@ export default function HomePage() {
                           </details>
                         ))}
                       </div>
+                    </>
+                  ) : section.id === "example" ? (
+                    <>
+                      <Body text={section.body} className="rp-prose" />
+                      <CardAnatomy />
                     </>
                   ) : (
                     <>

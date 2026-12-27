@@ -24,7 +24,7 @@ const primary = {
   menuClose: "Close menu",
   toolCountLabel: "How many people",
   toolSeedLabel: "Seed",
-  toolSeedPlaceholder: "Leave empty for a random person",
+  toolSeedPlaceholder: "Blank for a random person",
   toolSeedHint: "The same seed always makes the same person.",
   toolGenerateReady: "Generate {count} {count, plural, =1 {person} other {people}}",
   toolGenerateAgain: "Generate again",

@@ -1040,6 +1040,81 @@ li {
   .rp-cng-controls { grid-template-columns:minmax(0,1fr); }
 }
 
+/* ---------- example card anatomy figure ---------- */
+.rp-anatomy {
+  margin: 20px 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+  min-width: 0;
+}
+.rp-anatomy-flow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.rp-anatomy-chip {
+  border: 1px solid var(--line);
+  background: var(--surface);
+  border-radius: 999px;
+  padding: 4px 12px;
+  font-size: 0.85rem;
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.rp-anatomy-arrow { color: var(--text-muted, inherit); }
+.rp-anatomy-card-mini {
+  font-size: 0.85rem;
+  color: var(--text-muted, inherit);
+  min-width: 0;
+}
+.rp-anatomy-card {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+  border: 1.5px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  padding: 14px 16px;
+  flex: 1 1 260px;
+}
+.rp-anatomy-avatar {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  flex: 0 0 auto;
+  background: var(--surface-alt);
+}
+.rp-anatomy-fields {
+  margin: 0;
+  min-width: 0;
+  display: grid;
+  gap: 4px;
+  font-size: 0.9rem;
+}
+.rp-anatomy-fields div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 8px;
+  min-width: 0;
+}
+.rp-anatomy-fields dt {
+  color: var(--text-muted, inherit);
+  min-width: 0;
+}
+.rp-anatomy-fields dd {
+  margin: 0;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
 /* ---------- worked example (same engine as the tool) ---------- */
 .rp-example {
   margin-top: 24px;

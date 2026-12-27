@@ -160,7 +160,7 @@ export default function CharacterNameTool() {
               type="text"
               className="rp-input"
               value={seedInput}
-              placeholder="Blank for a fresh seed, or type one to repeat"
+              placeholder="Blank for a fresh seed"
               onChange={(event) => {
                 setSeedInput(event.target.value);
                 setCopied(false);
