@@ -1194,3 +1194,53 @@ li {
 .rp-closing-entry {
   margin-top: 1.5rem;
 }
+
+/* Name generator pages share a readable content column and clear tool spacing. */
+.rp-name-page > .rp-hero .rp-hero-title { margin-block:0 clamp(22px, 2.3vw, 34px); text-wrap:balance; }
+.rp-name-page > .rp-hero .rp-hero-lede { max-inline-size:68ch; margin:clamp(18px, 2vw, 28px) auto 0; text-wrap:pretty; }
+.rp-name-page .rp-section > .rp-shell { max-inline-size:min(var(--rp-edge, 1200px), 60rem); margin-inline:auto; }
+.rp-name-page .rp-section h2 { margin:0 0 1rem; max-inline-size:none; line-height:1.22; text-wrap:balance; }
+.rp-name-page .rp-section + .rp-section { padding-block-start:clamp(14px, 2vw, 26px); }
+.rp-name-page .rp-section > .rp-shell:has(> .rp-reading) { max-inline-size:72ch; }
+.rp-name-page .rp-reading { max-width:72ch; min-width:0; }
+.rp-name-page .rp-reading p { line-height:1.65; margin:0; max-width:none; text-wrap:pretty; }
+.rp-name-page .rp-reading p + p { margin-top:1em; }
+.rp-name-page .rp-section .rp-points { max-width:none; margin:0; gap:0; }
+.rp-name-page .rp-points > li { display:grid; grid-template-columns:minmax(0,1fr); align-items:baseline; gap:6px; padding:1.1rem 0; border:0; border-top:1px solid var(--line); background:transparent; border-radius:0; }
+.rp-name-page .rp-points > li > strong { line-height:1.4; margin:0; }
+.rp-name-page .rp-points > li > p { max-inline-size:70ch; margin:0; line-height:1.6; }
+.rp-name-page .rp-points > li:last-child { padding-bottom:0; }
+.rp-name-page .rp-faq { max-width:none; }
+.rp-name-page [data-tool="username-generator"] .rp-tool-panel { max-inline-size:60rem; text-align:left; }
+.rp-name-page [data-tool="username-generator"] :is(.rp-tool-grid,.rp-card,.rp-tool-cards,.rp-field,.rp-tool-controls) { min-width:0; }
+.rp-name-page [data-tool="username-generator"] .rp-tool-controls { display:grid; grid-template-columns:minmax(0,1fr); gap:16px; align-items:start; }
+.rp-name-page [data-tool="username-generator"] .rp-field { gap:7px; }
+.rp-name-page [data-tool="username-generator"] :is(input, select, button) { min-height:46px; width:100%; min-width:0; }
+.rp-name-page [data-tool="username-generator"] .rp-privacy { text-align:center; line-height:1.45; }
+.rp-name-page [data-tool="username-generator"] .rp-exports { border:0; padding:0; }
+.rp-name-page [data-tool="username-generator"] .rp-card-meta { overflow-wrap:anywhere; }
+.rp-name-page [data-tool="username-generator"] .rp-card-name { line-height:1.2; overflow-wrap:anywhere; font-size:clamp(1.55rem,3vw,2.25rem); }
+.rp-name-page [data-tool="username-generator"] .rp-tool-grid { grid-template-columns:minmax(0,1fr); }
+@media (min-width:760px) {
+  .rp-name-page .rp-section .rp-points > li { grid-template-columns:minmax(0,1fr) minmax(0,2.35fr); gap:clamp(22px,3vw,42px); }
+  .rp-name-page [data-tool="username-generator"] .rp-tool-grid--idle .rp-tool-controls { grid-template-columns:repeat(2,minmax(0,1fr)); column-gap:24px; row-gap:20px; }
+  .rp-name-page [data-tool="username-generator"] .rp-tool-grid--idle :is(.rp-generate,.rp-privacy,.rp-error) { grid-column:1/-1; justify-self:center; max-width:32rem; }
+  .rp-name-page [data-tool="username-generator"] .rp-tool-grid:not(.rp-tool-grid--idle) { grid-template-columns:minmax(0,1fr) minmax(0,1fr); align-items:center; }
+  .rp-name-page [data-tool="username-generator"] .rp-card-body { padding-block:clamp(20px,3vw,36px); }
+}
+@media(max-width:420px) {
+  .rp-name-page [data-tool="username-generator"] .rp-tool-panel { padding:16px; }
+  .rp-name-page [data-tool="username-generator"] .rp-tool-controls { gap:14px; }
+}
+.rp-name-page [data-tool="username-generator"] .rp-export-btn { color:var(--text); background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-control); font-weight:600; }
+@media (max-width:420px) {
+  .site-header:has(+ .rp-name-page) .site-header-inner { gap:10px; justify-content:space-between; }
+  .site-header:has(+ .rp-name-page) .site-brand { gap:7px; font-size:1rem; line-height:1.15; text-wrap:balance; }
+  .site-header:has(+ .rp-name-page) .site-brand-mark { width:28px; height:28px; }
+  .site-header:has(+ .rp-name-page) .site-menu-button { padding-inline:10px; }
+  .rp-name-page > .rp-hero { padding-block-start:22px; }
+  .rp-name-page > .rp-hero .rp-hero-title { font-size:clamp(1.76rem,8vw,2.05rem); line-height:1.12; margin-bottom:18px; }
+}
+
+.rp-name-page [data-tool="username-generator"] .rp-card .rp-exports { margin-block-start:1rem; }
+

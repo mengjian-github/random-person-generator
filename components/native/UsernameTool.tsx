@@ -5,7 +5,7 @@
 // No new engine, no server work: everything below composes one handle
 // from a seed and a style theme, on the visitor's device.
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { USERNAME_THEMES, generateUsername } from "@/lib/username-handle";
 
 type ToolState = "idle" | "working" | "success";
@@ -19,13 +19,34 @@ export default function UsernameTool() {
   const [notice, setNotice] = useState<string | null>(null);
   const copiedTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
+  const revision = useRef(0);
+  const waiting = useRef<ReturnType<typeof setTimeout> | null>(null);
   const usedSeed = seed.trim();
+
+  useEffect(() => () => {
+    ++revision.current;
+    if (waiting.current !== null) clearTimeout(waiting.current);
+    if (copiedTimer.current !== null) clearTimeout(copiedTimer.current);
+  }, []);
+
+  function reset() {
+    ++revision.current;
+    if (waiting.current !== null) clearTimeout(waiting.current);
+    if (copiedTimer.current !== null) clearTimeout(copiedTimer.current);
+    setState("idle");
+    setShown(null);
+    setCopied(false);
+    setNotice(null);
+  }
 
   function generate() {
     if (state === "working") return;
     const finalSeed = usedSeed || "77";
+    reset();
+    const ticket = revision.current;
     setState("working");
-    window.setTimeout(() => {
+    waiting.current = setTimeout(() => {
+      if (revision.current !== ticket) return;
       const result = generateUsername(finalSeed, theme);
       setShown({ handle: result.handle, seed: finalSeed, theme });
       setState("success");
@@ -33,13 +54,19 @@ export default function UsernameTool() {
   }
 
   async function copyHandle() {
-    if (!shown) return;
+    if (!shown || state !== "success") return;
+    const ticket = ++revision.current;
+    if (copiedTimer.current !== null) clearTimeout(copiedTimer.current);
+    setNotice(null);
+    setCopied(false);
     try {
       await navigator.clipboard.writeText(shown.handle);
+      if (revision.current !== ticket) return;
       setCopied(true);
       if (copiedTimer.current) clearTimeout(copiedTimer.current);
       copiedTimer.current = setTimeout(() => setCopied(false), 2000);
     } catch {
+      if (revision.current !== ticket) return;
       setNotice("Copying failed — select the handle text instead.");
     }
   }
@@ -69,6 +96,22 @@ export default function UsernameTool() {
                   <p className="rp-card-fine">
                     Same seed and theme later bring this exact handle back, on any device.
                   </p>
+                  <div className="rp-exports" role="group" aria-label="Use this handle" data-export-state="ready">
+                    <button
+                      type="button"
+                      id="ug-copy"
+                      data-tool-action="copy-handle"
+                      className="rp-export-btn"
+                      onClick={copyHandle}
+                    >
+                      {copied ? "Copied!" : "Copy handle"}
+                    </button>
+                  </div>
+                {notice ? (
+                  <p className="rp-error" role="alert">
+                    {notice}
+                  </p>
+                ) : null}
                 </div>
               </article>
             </div>
@@ -86,7 +129,7 @@ export default function UsernameTool() {
                 className="rp-input"
                 placeholder="e.g. 77"
                 value={seed}
-                onChange={(event) => setSeed(event.target.value)}
+                onChange={(event) => { reset(); setSeed(event.target.value); }}
                 onKeyDown={(event) => {
                   if (event.key === "Enter") generate();
                 }}
@@ -102,7 +145,7 @@ export default function UsernameTool() {
                 data-tool-input="theme"
                 className="rp-select"
                 value={theme}
-                onChange={(event) => setTheme(event.target.value)}
+                onChange={(event) => { reset(); setTheme(event.target.value); }}
               >
                 {USERNAME_THEMES.map((t) => (
                   <option key={t.id} value={t.id}>
@@ -122,24 +165,6 @@ export default function UsernameTool() {
             >
               Generate usernames
             </button>
-            {shown ? (
-              <div className="rp-exports" role="group" aria-label="Use this handle" data-export-state="ready">
-                <button
-                  type="button"
-                  id="ug-copy"
-                  data-tool-action="copy-handle"
-                  className="rp-export-btn"
-                  onClick={copyHandle}
-                >
-                  {copied ? "Copied!" : "Copy handle"}
-                </button>
-              </div>
-            ) : null}
-            {notice ? (
-              <p className="rp-error" role="alert">
-                {notice}
-              </p>
-            ) : null}
             <p className="rp-privacy">Everything runs in your browser. Nothing you type is uploaded.</p>
           </div>
         </div>

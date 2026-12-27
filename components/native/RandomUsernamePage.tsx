@@ -48,6 +48,23 @@ function renderCopy(value: string) {
   });
 }
 
+// Keep every sentence and inline link intact when a long section is one block.
+function paragraphs(text: string): string[] {
+  if (text.length < 560) return [text];
+  const parts: string[] = [];
+  let line = "";
+  for (const chunk of text.split(/\s+(?=[A-Z])/)) {
+    if (line.length >= 290 && /[.!?]$/.test(line)) {
+      parts.push(line);
+      line = "";
+    }
+    line += (line ? " " : "") + chunk;
+  }
+  if (line.length < 115 && parts.length) parts[parts.length - 1] += " " + line;
+  else parts.push(line);
+  return parts;
+}
+
 export default function RandomUsernamePage({ content }: { content: PageContent }) {
   const sections = content.sections.filter((s): s is Extract<Section, { title: string }> => "title" in s);
   const faq = faqItems(content);
@@ -55,7 +72,7 @@ export default function RandomUsernamePage({ content }: { content: PageContent }
   return (
     <>
       <SiteHeader route="/random-username-generator/" />
-      <main id="main">
+      <main className="rp-name-page" id="main">
         <section className="rp-hero rp-section-tight">
           <div className="rp-shell">
             <h1 className="rp-hero-title">{content.h1}</h1>
@@ -68,7 +85,7 @@ export default function RandomUsernamePage({ content }: { content: PageContent }
           <section key={section.id} id={section.id} className="rp-section">
             <div className="rp-shell">
               <h2>{section.title}</h2>
-              {"items" in section ? (
+              {section.items?.length ? (
                 <ul className="rp-points">
                   {(section.items ?? []).map((item) => (
                     <li key={item.title}>
@@ -78,8 +95,8 @@ export default function RandomUsernamePage({ content }: { content: PageContent }
                   ))}
                 </ul>
               ) : (
-                <div className="rp-cols rp-cols-75">
-                  <Body text={section.body} />
+                <div className="rp-reading">
+                  {paragraphs(section.body).map((text, i) => <Body key={i} text={text} />)}
                 </div>
               )}
             </div>

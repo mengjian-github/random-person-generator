@@ -46,7 +46,7 @@ export default function CharacterNamePage({ content }: { content: PageContent })
   return (
     <>
       <SiteHeader route="/character-name-generator/" />
-      <main id="main">
+      <main className="rp-name-page" id="main">
         <section className="rp-hero rp-section-tight">
           <div className="rp-shell">
             <h1 className="rp-hero-title">{content.h1}</h1>
@@ -60,7 +60,7 @@ export default function CharacterNamePage({ content }: { content: PageContent })
           <section key={section.id} id={section.id} className="rp-section">
             <div className="rp-shell">
               <h2>{section.title}</h2>
-              {"items" in section ? (
+              {section.items?.length ? (
                 <ul className="rp-points">
                   {(section.items ?? []).map((item) => (
                     <li key={item.title}>
@@ -70,7 +70,7 @@ export default function CharacterNamePage({ content }: { content: PageContent })
                   ))}
                 </ul>
               ) : (
-                <div className="rp-cols rp-cols-75">
+                <div className="rp-reading">
                   <Body text={section.body} />
                 </div>
               )}
