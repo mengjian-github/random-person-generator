@@ -88,7 +88,7 @@
     {
       "id": "next-steps",
       "title": "Need usernames or full profiles instead?",
-      "body": "A cast list is often the first half of a bigger job. When the name is for a player handle rather than a person, the [username generator](/username-generator/) builds screen-ready handles with the same lock, re-roll and seed controls, so the workflow you learned here carries over. When the name needs a person attached to it, the [random character generator](/random-character-generator/) expands any name into a full profile — age, occupation, interests, a short bio and an illustrated avatar — and exports the whole card as CSV, JSON or a PNG. Both tools run in the browser on the same free, no-account terms as this one, so you can move from a name to a handle or a complete character without starting over."
+      "body": "A cast list is often the first half of a bigger job. When the name is for a player handle rather than a person, the [username generator](/random-username-generator/) builds screen-ready handles with the same lock, re-roll and seed controls, so the workflow you learned here carries over. When the name needs a person attached to it, the [random character generator](/random-character-generator/) expands any name into a full profile — age, occupation, interests, a short bio and an illustrated avatar — and exports the whole card as CSV, JSON or a PNG. Both tools run in the browser on the same free, no-account terms as this one, so you can move from a name to a handle or a complete character without starting over."
     }
   ],
   "faq": [
