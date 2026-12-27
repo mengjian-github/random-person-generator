@@ -91,13 +91,16 @@ export default function ProfileExample() {
           ? `Checked: running the seed "${runSeed.trim() || "(random)"}" twice returned two identical cards — ${profile.name}, ${profile.age_band}, ${profile.occupation}, interests ${profile.interests.join(" / ")}.`
           : "The two runs did not match — press Re-run to verify again."}
       </p>
-      <p className="rp-note">The checked JSON output for this card (identical to what Copy JSON gives in the tool):</p>
-      <pre className="rp-json-block" data-example-json="">{profilesToJson([profile])}</pre>
-      <p className="rp-note">
-        This is the same generator as the{" "}
-        <a href="#tool">tool at the top of this page</a>: type any seed there
-        and the same person comes back.
-      </p>
+      <details className="rp-json-fold">
+        <summary>Show the JSON for this card</summary>
+        <p className="rp-note">The checked JSON output for this card (identical to what Copy JSON gives in the tool):</p>
+        <pre className="rp-json-block" data-example-json="">{profilesToJson([profile])}</pre>
+        <p className="rp-note">
+          This is the same generator as the{" "}
+          <a href="#tool">tool at the top of this page</a>: type any seed there
+          and the same person comes back.
+        </p>
+      </details>
     </div>
   );
 }

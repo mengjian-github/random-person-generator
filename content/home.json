@@ -3,7 +3,7 @@
   "description": "A random person generator with picture: name, age, job, interests, bio and an original illustrated avatar, reproducible by seed, free in your browser.",
   "h1": "Random Person Generator",
   "heroHint": "Press the button or type a seed — every card comes with an illustrated picture.",
-  "heroText": "This random person generator with picture runs entirely in your browser: no upload, no account, no wait. The card above was drawn by the same code you are about to press, and the seed printed under the card brings this exact person back on any device.",
+  "heroText": "This random person generator with picture runs entirely in your browser: no upload, no account, no wait. The card above was drawn by the same code you are about to press.",
   "ctas": [
     {
       "label": "See plans for batches",
@@ -15,7 +15,7 @@
     {
       "id": "answer",
       "title": "Random person generator with picture: the direct answer",
-      "body": "You are looking for a random person generator with picture, and this page is one. Press the button in the card above and the generator hands you one complete fictional adult: a name that fits the person, an age band, an occupation, three interests, a short bio and an original illustrated avatar drawn in code for that exact character. Nothing is fetched from a photo library and nothing comes back as loose fields — the picture and the text are produced together, so the face, the name and the story on one card always belong to each other.\n\nEverything happens on your device. The generator is a small deterministic engine plus a drawing routine, both loaded with this page, so a card appears in about a second even on a phone, and it keeps working if your connection drops after the page has loaded. Every card also prints a seed — a short code you can type back later to reproduce that same person, which matters when a character in a story or a test fixture has to stay identical between sessions. The sections below walk through a worked example you can edit, the seed steps, what each export contains, how this differs from photo-face and identity-data tools, and where a random person generator with picture genuinely fits.\n\nOne more thing worth knowing before you generate: the picture is not a stock image swapped in after the fact. The avatar is drawn by the same deterministic function that picks the name — hair style, hair colour, skin tone, shirt colour and glasses all come out of the seed's number stream, in a fixed order. That is why the same seed always returns the same face, why two different seeds never share a card, and why exporting the profile text is enough to rebuild the whole card, picture included, on any machine that has this page.",
+      "body": "Press the button in the card above: one complete fictional person with an original illustrated avatar, reproducible by the seed printed under it.",
       "items": [
         {
           "title": "One card contains",
@@ -26,17 +26,15 @@
     {
       "id": "example",
       "title": "An editable worked example, checked against the generator",
-      "body": "The card below is not a screenshot: it is the same generator, running live in this section. The seed is fixed at harbor-77 so the example is stable — with that seed the generator returns Priya Marchetti, mid 40s, a jeweller interested in grapefruit, weaving and night photography. Change the seed text and press Re-run and you get a different person from the same engine; type harbor-77 back and Priya returns, field for field. That is the whole verification: the same seed always yields the same card, and a different seed yields a different one, because the seed is the only thing the engine reads before it starts.\n\nThe check line under the card is measured, not written: the component on this page runs the generator twice on the seed it displays and compares the two results field by field. When they match it reports the actual name, age band, occupation and interests it saw; if a future browser ever failed the comparison, the line would say so instead of claiming a pass. You can point it at any seed you like — the verification runs the same way on your seed as on harbor-77.",
+      "body": "The card below is the same generator, running live in this section with the seed fixed at harbour-14. The check line under the card is measured, not written: the component runs the generator twice on the seed it displays and compares the results.",
       "notes": {
-        "verified": "Verified on this page: running the seed harbor-77 twice returns two identical cards — Priya Marchetti, mid 40s, jeweller, interests grapefruit / weaving / night photography.",
-        "limits": "Limits to keep in mind: bios are assembled from a fixed phrase set, so two cards can share a sentence pattern; interests come from one hobby list, so a jeweller with a telescope is possible but a precise historical or professional match is not.",
-        "trouble": "Troubleshooting: if the card does not change when you press Re-run, the seed field still holds the old value — edit it first. An empty seed is filled with a fresh random one, so a blank field never produces an error, just a new person."
+        "limits": "Limits to keep in mind: bios are assembled from a fixed phrase set, so two cards can share a sentence pattern; interests come from one hobby list, so a precise historical or professional match is not guaranteed."
       }
     },
     {
       "id": "seed-repro",
       "title": "Reproduce the same person with a seed: step by step",
-      "body": "A seed is what makes the tool reproducible instead of just random. The engine turns the seed text into one number, and that number alone decides the name, the age band, the job, the interests, the bio and every stroke of the avatar — nothing else (not the time of day, not the device, not how many cards you made before) takes part. Four steps, using the live tool at the top of this page:",
+      "body": "A seed is what makes the tool reproducible instead of just random: the seed text becomes one number, and that number alone decides the person.",
       "steps": [
         {
           "title": "Generate until one fits",
@@ -44,7 +42,7 @@
         },
         {
           "title": "Read the seed under the card",
-          "body": "Every card prints its own seed, for example harbor-77, in the fine print under the bio."
+          "body": "Every card prints its own seed, for example harbour-14, in the fine print under the bio."
         },
         {
           "title": "Write it down",
@@ -59,64 +57,75 @@
     {
       "id": "exports",
       "title": "What the avatar export and the profile export contain",
-      "body": "The tool's export row gives you four actions on the card you are looking at: copy JSON, download CSV, download JSON and download the avatar as PNG. They split cleanly into a profile export (the text data) and an avatar export (the picture), and knowing which holds what saves a round trip. The profile exports carry every text field plus the seed, so a CSV row or JSON object alone can rebuild the person later; the avatar PNG carries only the picture, at the card's illustration size, with no personal data inside it. There is no hidden field in either file — the JSON export is exactly the object the card displays.\n\nTwo practical details about the exports. First, nothing is uploaded to make them: the CSV and JSON are built as text strings in your browser and the PNG is rasterised on a canvas on your device, so a card you never export leaves no trace anywhere. Second, the files are small and plain — Random Person Generator keeps a profile export under two kilobytes and opens in any editor or spreadsheet, and the PNG is a flat illustration with no watermark, no metadata about you and no licence text to keep track of, because the drawing is generated fresh from your seed every time.",
-      "figure": {
-        "src": "/images/specimen-cards.png",
-        "alt": "Three specimen profile cards from Random Person Generator: an illustrated avatar, name, occupation, age band and seed on each",
-        "caption": "Three cards from three seeds, drawn by the same engine this page runs. Re-run any seed and its exact card, picture included, comes back."
-      },
+      "body": "The export row gives you copy JSON, download CSV, download JSON and download the avatar as PNG. Everything is built on your device — nothing is uploaded.",
       "table": {
-        "head": ["Export", "Contains", "Typical use"],
+        "head": [
+          "Export",
+          "Contains",
+          "Typical use"
+        ],
         "rows": [
-          ["Copy JSON / download JSON", "Name, age band, occupation, all three interests, bio, email, ID and seed", "Piping one character into a script, a wiki page or a test fixture"],
-          ["Download CSV", "One header row plus one row per generated card, safely quoted", "Filling a spreadsheet or seeding a development database"],
-          ["Download avatar PNG", "The illustrated portrait only, rendered from the card's own drawing", "A stand-in headshot in a mockup, slide or character sheet"]
+          [
+            "Copy JSON / download JSON",
+            "Name, age band, occupation, all three interests, bio, email, ID and seed",
+            "Piping one character into a script, a wiki page or a test fixture"
+          ],
+          [
+            "Download CSV",
+            "One header row plus one row per generated card, safely quoted",
+            "Filling a spreadsheet or seeding a development database"
+          ],
+          [
+            "Download avatar PNG",
+            "The illustrated portrait only, rendered from the card's own drawing",
+            "A stand-in headshot in a mockup, slide or character sheet"
+          ]
         ]
       }
     },
     {
       "id": "differences",
       "title": "Original illustrated avatars, photo faces and identity-data tools",
-      "body": "Three different kinds of tools rank for searches like this one, and they do different jobs. It is worth knowing which one you actually need before you pick.",
+      "body": "Three kinds of tools rank for this search, and they do different jobs. Pick the one you actually need.",
       "items": [
         {
           "title": "Here: an illustrated avatar with a full profile",
-          "body": "This random person generator draws an original illustration in code and pairs it with a complete character: name, age, occupation, interests and bio. The picture is a drawing, not a photograph of anyone, and the profile is coherent enough to use in a story, a game session or a design mockup as-is."
+          "body": "This generator draws an original illustration in code and pairs it with a complete character — name, age, occupation, interests and bio — ready to use as-is."
         },
         {
           "title": "Photo-face generators",
-          "body": "A photo-face site such as [This Person Does Not Exist](https://thispersondoesnotexist.com/) shows one photorealistic face with no name, job or story behind it, so you assemble the rest yourself. Useful when you specifically need a photoreal face; heavier when you need a whole character (read 23 Dec 2026)."
+          "body": "[This Person Does Not Exist](https://thispersondoesnotexist.com/) shows one photorealistic face with no name, job or story — useful when you specifically need a photoreal face (read 23 Dec 2026)."
         },
         {
           "title": "Identity-data sites",
-          "body": "Identity-data sites go further and produce addresses and phone numbers that look real — [Fake Name Generator](https://www.fakenamegenerator.com/)'s developer page, for example, sells API access in credit top-ups (read 23 Dec 2026). This site deliberately stops short: contact fields are always example.com placeholders, so nothing it makes can be mistaken for a real person's details. It is independent and not affiliated with any tool it names."
+          "body": "[Fake Name Generator](https://www.fakenamegenerator.com/) sells API access to data that looks real (read 23 Dec 2026). This site stops short: contact fields are always example.com placeholders. Not affiliated with any tool it names."
         }
       ]
     },
     {
       "id": "use-cases",
       "title": "Where a random person generator with picture fits — and where it does not",
-      "body": "The generator earns its keep wherever you need a believable placeholder person quickly and do not need them to be real. Just need names for the people in your story? The [character name generator](/character-name-generator/) rolls up to 10 at once for you to lock and copy.",
+      "body": "The generator earns its keep wherever you need a believable placeholder person quickly. Just need names? The [character name generator](/character-name-generator/) rolls up to 10 at once.",
       "items": [
         {
           "title": "Fictional characters for writers",
-          "body": "Need a minor character by tomorrow's chapter? Generate until one clicks, lock the name, and write from the age, job and bio you already have."
+          "body": "Generate until one clicks, lock the name, and write from the age, job and bio you already have."
         },
         {
           "title": "Non-player characters at the table",
-          "body": "Game masters keep a few spare profiles for the innkeeper the players decide to interrogate. The seed in your notes brings the same person back next session."
+          "body": "Keep a few spare profiles; the seed brings the same innkeeper back next session."
         },
         {
           "title": "Mock user data for designers",
-          "body": "Fill a mockup with believable sample people instead of lorem ipsum. Each profile has an occupation, interests and an avatar, so the design reads as real."
+          "body": "Believable sample people instead of lorem ipsum, each with an occupation, interests and an avatar."
         },
         {
           "title": "Test data for developers",
-          "body": "Generate rows with unique IDs and safe CSV quoting, then seed the test database. Need a whole batch at once? The [paid plans](/pricing/) generate up to 50 or 100 cards per run."
+          "body": "Rows with unique IDs and safe CSV quoting. Need a whole batch? The [paid plans](/pricing/) generate up to 50 or 100 cards per run."
         },
         {
           "title": "Where it does not fit",
-          "body": "Not for anything that must describe a real, contactable person: the profiles are fictional, the emails are example.com placeholders, and the avatars are illustrations, not photos of models."
+          "body": "Not for anything that must describe a real, contactable person: profiles are fictional, emails are example.com placeholders."
         }
       ]
     },
@@ -128,7 +137,7 @@
     {
       "id": "closing",
       "title": "Ready for your next character?",
-      "body": "The tool is at the top of this page. This page was last checked on 23 December 2026 — the seed steps, the worked example and the export notes above describe the generator exactly as it runs today.",
+      "body": "The tool is at the top of this page. This page was last checked on 23 December 2026.",
       "items": [
         {
           "title": "Generate another person",
