@@ -2,7 +2,6 @@ import home from "@/content/home.json";
 import { uiStringsFor } from "@/lib/ui-strings";
 import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
 import ProfileTool from "./ProfileTool";
-import ProfileExample from "./ProfileExample";
 
 type Section = (typeof home)["sections"][number];
 type FaqQA = { question: string; answer: string };
@@ -127,24 +126,7 @@ export default function HomePage() {
               >
                 <div className="site-edge">
                   <h2>{section.title}</h2>
-                  {section.id === "example" && "notes" in section ? (
-                    <>
-                      <Body text={section.body} className="rp-prose" />
-                      <ProfileExample />
-                      {(() => {
-                        const notes = (
-                          section as Extract<Section, { notes: { limits: string } }>
-                        ).notes;
-                        return (
-                          <>
-                            <p className="rp-prose rp-fine">
-                              <strong>Limits.</strong> {notes.limits}
-                            </p>
-                          </>
-                        );
-                      })()}
-                    </>
-                  ) : section.id === "seed-repro" && "steps" in section ? (
+                  {section.id === "seed-repro" && "steps" in section ? (
                     <>
                       {/* In-page target for links to /#how-it-works. */}
                       <span id="how-it-works" className="rp-anchor" aria-hidden="true" />

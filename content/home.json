@@ -26,10 +26,7 @@
     {
       "id": "example",
       "title": "An editable worked example, checked against the generator",
-      "body": "The card below is the same generator, running live in this section with the seed fixed at harbour-14. The check line under the card is measured, not written: the component runs the generator twice on the seed it displays and compares the results.",
-      "notes": {
-        "limits": "Limits to keep in mind: bios are assembled from a fixed phrase set, so two cards can share a sentence pattern; interests come from one hobby list, so a precise historical or professional match is not guaranteed."
-      }
+      "body": "A generated card pairs a name, age band, occupation, three interests, a short bio, an email and an original SVG avatar, and the same seed always returns the same person. [Try a worked seed on the character generator guide](/random-character-generator/#worked-example), or press the button at the top of this page to generate your own."
     },
     {
       "id": "seed-repro",
