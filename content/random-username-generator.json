@@ -35,7 +35,7 @@
       "items": [
         {
           "title": "1. Seed number",
-          "body": "The seed is the entire state of the run. It is short enough to write on a sticky note or paste into a chat message, and it replaces any need for the site to store your favorites on a server."
+          "body": "The seed is the entire state of the run. It is short enough to write on a sticky note or paste into a chat message, and everything is built on your device — nothing is uploaded."
         },
         {
           "title": "2. Corpus picks",
