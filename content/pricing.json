@@ -19,7 +19,7 @@
     {
       "id": "plans",
       "title": "Plans",
-      "body": "One free tier, two subscriptions and two one-off packs. Every paid tier unlocks a batch panel with a preview table, and you can cancel a subscription any time. Purchases are not open yet — the paid plans are listed here for reference, and the free generator keeps working with no account.",
+      "body": "One free tier, two subscriptions and two one-off packs. Every paid tier unlocks a batch panel with a preview table, and you can cancel a subscription any time. Checkout runs on Stripe, and the free generator keeps working with no account.",
       "items": [
         {
           "title": "Free — $0",
@@ -27,31 +27,31 @@
         },
         {
           "title": "Starter Pack — $4.99 once",
-          "body": "One purchase, no subscription: 40 profile cards you can use whenever you like — they never expire. Generate up to 10 cards per run, export CSV, JSON and avatar PNG, keep your cards on your account after sign-in. Sized for one novel or one round of test data."
+          "body": "[Get Starter Pack — $4.99 once](/api/pay/checkout?plan=starter-pack): One purchase, no subscription: 40 profile cards you can use whenever you like — they never expire. Generate up to 10 cards per run, export CSV, JSON and avatar PNG, keep your cards on your account after sign-in. Sized for one novel or one round of test data."
         },
         {
           "title": "Pro — $8/month",
-          "body": "For writers and game masters who open new characters every week: up to 150 cards a month, up to 50 in one run. Includes the batch panel with preview table, custom field templates you save and reuse, and one-click ZIP export of cards, CSV, JSON and avatar PNGs. Cancel anytime."
+          "body": "[Subscribe to Pro — $8/month](/api/pay/checkout?plan=pro): For writers and game masters who open new characters every week: up to 150 cards a month, up to 50 in one run. Includes the batch panel with preview table, custom field templates you save and reuse, and one-click ZIP export of cards, CSV, JSON and avatar PNGs. Cancel anytime."
         },
         {
           "title": "Pro yearly — $6.67 /mo",
-          "body": "Billed $80 yearly — the price of ten months, two months free, saving 17% against paying monthly."
+          "body": "[Subscribe to Pro yearly — $80/year](/api/pay/checkout?plan=pro-annual): Billed $80 yearly — the price of ten months, two months free, saving 17% against paying monthly."
         },
         {
           "title": "Studio — $20/month",
-          "body": "For developers building test data and hosts casting a whole season: up to 500 cards a month, up to 100 in one run, everything in Pro included — batch panel, custom field templates, ZIP export."
+          "body": "[Subscribe to Studio — $20/month](/api/pay/checkout?plan=studio): For developers building test data and hosts casting a whole season: up to 500 cards a month, up to 100 in one run, everything in Pro included — batch panel, custom field templates, ZIP export."
         },
         {
           "title": "Studio yearly — $16.67 /mo",
-          "body": "Billed $200 yearly — the same yearly saving as Pro's yearly plan."
+          "body": "[Subscribe to Studio yearly — $200/year](/api/pay/checkout?plan=studio-annual): Billed $200 yearly — the same yearly saving as Pro's yearly plan."
         },
         {
           "title": "Studio Pack — $9.99 once",
-          "body": "One purchase, no subscription: 80 profile cards that never expire, with batches of up to 10 cards per run and CSV, JSON and avatar PNG exports. Same per-card price as Starter Pack, twice the cards."
+          "body": "[Get Studio Pack — $9.99 once](/api/pay/checkout?plan=studio-pack): One purchase, no subscription: 80 profile cards that never expire, with batches of up to 10 cards per run and CSV, JSON and avatar PNG exports. Same per-card price as Starter Pack, twice the cards."
         },
         {
           "title": "Payment",
-          "body": "Purchases are not open yet: checkout is paused, so none of the plans above can be bought right now — the free generator keeps working, no account needed. When checkout opens it will run on Stripe and take card, Apple Pay, Google Pay and Link. Refunds and cancellations are set out on the [refund policy](/refund/)."
+          "body": "Checkout runs on Stripe and takes card, Apple Pay, Google Pay and Link. The free generator keeps working, no account needed. Refunds and cancellations are set out on the [refund policy](/refund/)."
         }
       ]
     },
@@ -161,7 +161,7 @@
         },
         {
           "title": "Which payment methods do you take?",
-          "body": "The methods Stripe offers at checkout when purchases open — card, Apple Pay, Google Pay and Link — and this site never sees your card details. Refunds go back to the original payment method through Stripe."
+          "body": "The methods Stripe offers at checkout — card, Apple Pay, Google Pay and Link — and this site never sees your card details. Refunds go back to the original payment method through Stripe."
         },
         {
           "title": "What if a purchase or download is broken?",
@@ -275,7 +275,7 @@
     },
     {
       "question": "Which payment methods do you take?",
-      "answer": "When purchases open, the methods shown beside the plans — all handled by Stripe, and this site never sees your card details."
+      "answer": "The methods shown beside the plans — card, Apple Pay, Google Pay and Link — all handled by Stripe, and this site never sees your card details."
     },
     {
       "question": "Can I get a refund?",

@@ -10,6 +10,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { SiteEvents } from "@/components/SiteEvents";
 import { MobileNav } from "./MobileNav";
+import { AccountArea } from "@/components/AccountArea";
 import { siteConfig, type SiteConfig } from "@/lib/site-config";
 
 export function SiteHeader({
@@ -44,6 +45,9 @@ export function SiteHeader({
           })}
         </nav>
         <MobileNav items={nav} />
+        <div className="site-header-actions">
+          <AccountArea />
+        </div>
       </div>
     </header>
   );

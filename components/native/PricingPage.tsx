@@ -41,8 +41,16 @@ function Line({ text }: { text: string }) {
     <>
       {parts.map((part, pi) => {
         const match = part.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
+        // A checkout link is a real purchase entry point: it carries the
+        // platform's checkout attributes so the buyer's click can be measured
+        // and the hosted checkout recognised.
+        const checkout = match?.[2].match(/^\/api\/pay\/checkout\?plan=([a-z0-9-]+)$/);
         return match ? (
-          <a key={pi} href={match[2]}>{match[1]}</a>
+          checkout ? (
+            <a key={pi} href={match[2]} data-shipsite-checkout="true" data-product={checkout[1]}>{match[1]}</a>
+          ) : (
+            <a key={pi} href={match[2]}>{match[1]}</a>
+          )
         ) : (
           <Fragment key={pi}>{part}</Fragment>
         );
