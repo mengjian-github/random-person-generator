@@ -98,6 +98,9 @@ export default function CharacterNamePage({ content }: { content: PageContent })
             <p className="rp-closing">
               Ready to build your cast? <a href="#tool">Generate character names</a> — a batch of up to ten is one press away.
             </p>
+            <p className="rp-closing">
+              Need the full profile that goes with the name? <a href="/compare/">Random Person Generator vs Fake Face Generator</a> shows what a complete card adds.
+            </p>
           </div>
         </section>
       </main>

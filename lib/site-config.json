@@ -250,6 +250,17 @@
       "navLabel": "Username Generator",
       "lastModified": "2026-12-27",
       "canonical": "/random-username-generator/"
+    },
+    {
+      "path": "/compare/",
+      "contentKey": "compare",
+      "role": "compare",
+      "title": "Random Person Generator vs Fake Face Generator: Which to Use",
+      "description": "Random person card vs fake face: compare avatar style, profile fields, seeds and exports, with a verified harbour-14 example you can reproduce.",
+      "index": true,
+      "navLabel": "Compare",
+      "lastModified": "2026-12-28",
+      "canonical": "/compare/"
     }
   ],
   "nav": [
@@ -264,6 +275,10 @@
     {
       "label": "Username Generator",
       "href": "/random-username-generator/"
+    },
+    {
+      "label": "Compare",
+      "href": "/compare/"
     }
   ],
   "navGroups": [],
@@ -1181,6 +1196,10 @@
         {
           "label": "Character name generator",
           "href": "/character-name-generator/"
+        },
+        {
+          "label": "Compare",
+          "href": "/compare/"
         },
         {
           "label": "Pricing",

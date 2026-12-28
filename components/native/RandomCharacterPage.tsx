@@ -141,6 +141,11 @@ export default function RandomCharacterPage({ content }: { content: PageContent 
                       <a href="/random-username-generator/">Random Username Generator</a> composes a
                       readable username from the same seeded engine, reproducible from its seed.
                     </p>
+                    <p className="rp-closing-entry">
+                      Deciding between an illustrated avatar and a photo face tool?{" "}
+                      <a href="/compare/">Random Person Generator vs Fake Face Generator</a> compares
+                      what each one actually returns.
+                    </p>
                   </>
                 ) : null}
               </div>

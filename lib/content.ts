@@ -158,11 +158,24 @@ function stripEvidenceMarkers(value: string): string {
 function sanitizeProse(value: string): string {
   const normalized = stripEvidenceMarkers(String(value ?? "")).replace(VISITOR_HEADING_PREFIX, "").replace(/\bthis shard\b/gi, "this page").trim();
   if (!normalized) return "";
-  return (normalized.match(/[\s\S]*?(?:[.!?。！？]+(?=\s|$)|$)/g) ?? [])
+  // Markdown pipe tables (e.g. the /compare/ worked example) keep one row per
+  // line; hold each table aside so sentence cleanup never collapses its rows.
+  const tables: string[] = [];
+  const withTokens = normalized.replace(/(?:^[ \t]*\|.*(?:\n|$))+/gm, (block) => {
+    const rows = block.split("\n").map((row) => row.trim()).filter(Boolean);
+    tables.push(rows.join("\n"));
+    return `\n\n\u0000TABLE${tables.length - 1}\u0000\n\n`;
+  });
+  const cleaned = (withTokens.match(/[\s\S]*?(?:[.!?。！？]+(?=\s|$)|$)/g) ?? [])
     .map((sentence) => sentence.trim())
     .filter(Boolean)
     .filter((sentence) => !VISITOR_PIPELINE_SENTENCE.test(sentence))
     .join(" ")
+    .trim();
+  if (tables.length === 0) return cleaned;
+  return cleaned
+    .replace(/\u0000TABLE(\d+)\u0000/g, (_match, index: string) => `\n\n${tables[Number(index)]}\n\n`)
+    .replace(/ *\n\n */g, "\n\n")
     .trim();
 }
 

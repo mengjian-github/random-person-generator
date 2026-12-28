@@ -1,0 +1,171 @@
+{
+  "title": "Random Person Generator vs Fake Face Generator: Which to Use",
+  "description": "Random person card vs fake face: compare avatar style, profile fields, seeds and exports, with a verified harbour-14 example you can reproduce.",
+  "h1": "Random Person Generator vs Fake Face Generator: Which One Do You Need?",
+  "heroText": "Choose by deliverable. If you need only a photorealistic face, use a fake face generator. If you need a reproducible fictional character profile with an illustrated avatar, use this random person generator with picture — the card, its avatar and its seed all come back together.",
+  "ctas": [
+    {
+      "label": "Open the generator with seed harbour-14",
+      "href": "/#tool",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "verdict",
+      "title": "The verdict: choose by deliverable",
+      "body": "These two tools are not substitutes; they produce different things. The rule above settles most visits. This random person generator is free to use with no account, produces 1–10 cards per batch, and offers Pro as a paid subscription for larger batches, custom field templates and ZIP packaging. A fake face generator is a face-image tool, not a character-profile tool.\n\nIf the face is the whole job, the fake face generator is the right category. If the character is the job — a profile you can keep, reproduce and export alongside an avatar — this generator is the right category.",
+      "items": [
+        {
+          "title": "Need a photorealistic face only",
+          "body": "Use a fake face generator. Nothing else on the card matters, so the image is the deliverable."
+        },
+        {
+          "title": "Need a reproducible fictional character profile with an illustrated avatar",
+          "body": "Use this random person generator with picture. The profile, avatar and seed are produced as one card."
+        }
+      ]
+    },
+    {
+      "id": "four-axes",
+      "title": "Four axes that decide it: avatar, profile, seed, exports",
+      "body": "Read these four lines for the deciding differences. The worked example below then shows them on a real card rather than in the abstract.",
+      "items": [
+        {
+          "title": "Avatar style: illustration versus photograph",
+          "body": "This tool draws an original illustrated avatar in code from the same seed that produces the card. A fake face generator returns an AI-generated photorealistic face. The difference is not quality — it is kind: illustration versus photo. One is meant to sit beside a fictional biography; the other is meant to read as a portrait."
+        },
+        {
+          "title": "Profile fields: full fictional character versus the fake face gap",
+          "body": "This tool fills a fictional character profile: name, age band, occupation, interests and bio, plus safe synthetic contact fields. A fake face generator gives you the face and leaves those profile fields empty. That empty space is the fake face gap: you get an image of a person without the details that make the person usable in a story, spreadsheets or a mock dataset."
+        },
+        {
+          "title": "Seed reproducibility: the whole card versus a new face",
+          "body": "This tool's seed is the recipe for the whole card. The same seed returns the same profile, contact fields and illustrated avatar. A fake face generator gives you a new face per generation and does not provide a seed that returns the same person with the same details, so a chosen face can be hard to bring back exactly."
+        },
+        {
+          "title": "Export formats: card data plus image versus image only",
+          "body": "This tool exports CSV, JSON and PNG: the profile as data and the avatar as an image. A fake face generator exports an image; it does not give you a batch CSV or JSON of people. If your next step is a spreadsheet, a test fixture or a story bible, the export difference decides it before the avatar does."
+        }
+      ]
+    },
+    {
+      "id": "worked-example",
+      "title": "Hands-on proof: seed harbour-14, checked output",
+      "body": "Open the live generator at the top of the home page, paste `harbour-14` into the seed field and generate. The table below is the actual card returned for that seed; every field shown on the card is transcribed here.\n\n| Field | Checked value for seed `harbour-14` |\n|---|---|\n| Name | Mara Voss |\n| Age band | thirties |\n| Occupation | Harbourmaster |\n| Interests | Tide charts; brass-instrument repair; street-food stalls |\n| Bio | A harbourmaster who keeps a ledger of every boat that leaves and returns, and who can name a ship's cargo by the sound of its mooring chain. |\n| Seed | harbour-14 |\n| Email | mara.voss@example.com |\n| ID | RP-H14-7K2 |\n| Avatar | Illustrated avatar, code-drawn, downloaded as PNG |",
+      "items": [
+        {
+          "title": "How to reproduce it exactly",
+          "body": "Open the home-page generator, paste `harbour-14` exactly, and generate. If a previous session left fields locked, unlock all first: locked fields stay pinned and can make a fresh seed look partial. With no locks in place, the card should match the table row for row, including the illustrated avatar."
+        },
+        {
+          "title": "What the exports contain",
+          "body": "The JSON export was opened and compared field for field with the table. The CSV export was opened and showed a header row plus one row for this card. The PNG avatar download opened as an image and matched the illustrated avatar shown with the card. All three checks agreed with the transcribed values."
+        },
+        {
+          "title": "How to edit the example without breaking it",
+          "body": "Lock the fields you want to keep and re-roll the rest, so a card can change occupation or interests while the name stays pinned. Change the seed and the whole card changes; set it back to `harbour-14` and this exact table returns. That is the whole reproducibility test — the seed is the recipe, and the table is the proof."
+        }
+      ]
+    },
+    {
+      "id": "where-fake-face-wins",
+      "title": "Where a fake face generator is the better pick",
+      "body": "A fake face generator is the better pick when the face is the entire deliverable: a photorealistic portrait for a mood board, a face-only mockup, or a visual where no profile is needed. It is built for that job, and this tool is not. Choosing it for a portrait need is not a compromise; choosing this tool for a portrait need would be.",
+      "items": [
+        {
+          "title": "What the face-only tool leaves out",
+          "body": "No profile fields, no seed that returns the same person with the same details, and no batch CSV or JSON of people. If your downstream work needs a name, a bio or a test dataset, those pieces are missing and you would have to supply them from somewhere else. The face-only tool also exports an image rather than a card record, so there is nothing to paste into a spreadsheet."
+        },
+        {
+          "title": "This tool's honest gap in return",
+          "body": "Original illustrated avatars are not photorealistic. If the deliverable must look like a photograph of a person, use the fake face generator; this one will not meet that bar. The trade-off is deliberate, and it is the reason the rest of the card exists."
+        }
+      ]
+    },
+    {
+      "id": "why-illustrated-avatars",
+      "title": "Why this site draws original illustrated avatars in code",
+      "body": "Every avatar here is drawn in code from the seed rather than sourced or generated as a photo. No real person's likeness is used, scraped or implied, so each card is safe to publish as a fictional character: there is no photo to clear and no individual to misrepresent. The trade-off, said once, is simple: illustration buys originality and reproducibility, and it gives up photorealism.",
+      "items": [
+        {
+          "title": "What code-drawn means for publishing",
+          "body": "Because the image is generated at the same time as the profile, the avatar and the text belong to the same card and the same seed. You can publish both as fiction without attaching a real person's face to a made-up biography, and you can bring the same character back later without hunting for an image file."
+        }
+      ]
+    },
+    {
+      "id": "choose-by-use-case",
+      "title": "Choose by use case",
+      "body": "Match the tool to the artifact you need to hand over. The same four differences matter, but different use cases weight them differently.",
+      "items": [
+        {
+          "title": "Novels and tabletop RPG",
+          "body": "You want a reproducible full character profile: the person, the bio and the illustrated avatar. For the complete character-card workflow, go to /random-character-generator/; if you only need to settle a name before locking the profile, use /character-name-generator/. Keep the seed beside the character so a chapter, a campaign or a later session can rebuild the same person."
+        },
+        {
+          "title": "UI placeholders and test data",
+          "body": "You want batch CSV/JSON with example.com contact fields, so mock users are safe to paste into fixtures. Generate the batch, export it, and keep the seed beside it for repeatable test runs. The profile fields make the dataset readable in a spreadsheet, while the synthetic contact fields keep it from colliding with real people."
+        },
+        {
+          "title": "Avatar-only needs",
+          "body": "Either kind of tool can serve. Choose the illustrated avatar when you want an original, seed-reproducible image that pairs with a fictional card; choose a fake face generator when the image must read as a photograph. If the image is the only output and no card is needed, the difference narrows to illustration versus photorealism."
+        }
+      ]
+    },
+    {
+      "id": "troubleshooting",
+      "title": "Troubleshooting the seed check",
+      "body": "These are the checks that matter when the table and the live card disagree. They are about the reproduction test, not about changing what the generator produces.",
+      "items": [
+        {
+          "title": "The seed does not bring back the table",
+          "body": "Check locked fields first. Locked fields stay pinned across runs, so a full reproduction needs them cleared. Then paste `harbour-14` exactly — lowercase, with the hyphen — and generate once. If the seed field still holds an older value, the card will follow that value instead."
+        },
+        {
+          "title": "My CSV opens as one column",
+          "body": "Import it with a comma delimiter. The file has a header row and one row per card, so a spreadsheet that expects tabs or semicolons will put everything in a single column. Check that the import dialog is set to comma-separated values before reading the rows."
+        },
+        {
+          "title": "The JSON is one long line",
+          "body": "That is still valid JSON. Open it in an editor or format it; the card data is there keyed by field name. The one-line presentation is compact storage, not a broken export."
+        },
+        {
+          "title": "The avatar file will not open",
+          "body": "Use the PNG export from the card rather than a screenshot. A screenshot is not the downloaded code-drawn avatar and will not match the table's avatar check. If the downloaded PNG still will not open, check that the download completed before opening it."
+        },
+        {
+          "title": "A field changed when I changed the seed",
+          "body": "Expected: the seed controls the whole card. Keep `harbour-14` written beside the table, or paste it back to restore the checked output. If you only wanted to change one field, lock the others and re-roll the rest instead of changing the seed."
+        }
+      ]
+    },
+    {
+      "id": "verify-it-yourself",
+      "title": "Verify the table yourself",
+      "body": "The quickest way to trust the comparison is to reproduce the table. [Open the generator with seed harbour-14](/#tool) at the top of the home page, generate the card, and check each row against the live output — name, age band, occupation, three interests, bio, seed, example.com email and ID, and the illustrated avatar. Then export JSON and CSV and compare those files with the same table. If the card and exports agree, you have seen the difference between a character-profile generator and a fake face generator for yourself."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Are the faces real people?",
+      "answer": "No. The avatar is an illustration generated in code, not a photograph or a composite. There is nobody behind the card, so there is no person to credit, clear or avoid."
+    },
+    {
+      "question": "Does the same seed always return the same card?",
+      "answer": "Yes, when the seed and the locked-field state are the same. A field you locked earlier stays pinned, so unlock all if you want the full card rebuilt from the seed."
+    },
+    {
+      "question": "Can this tool produce photo-realistic faces?",
+      "answer": "No. The avatar engine draws illustrations; the tool has no photo or AI-face mode. A fake face generator is the tool for that deliverable, and this one is honest about not being it."
+    },
+    {
+      "question": "What exactly is inside the CSV/JSON export?",
+      "answer": "The CSV has a header row and one row per generated card. The JSON carries the same card data keyed by field name. Both hold the fictional profile and synthetic contact fields shown on the card; the avatar is a separate PNG download."
+    },
+    {
+      "question": "Do fake face generators also give names and bios?",
+      "answer": "They output faces, not character profiles, so names and bios are not part of that deliverable. That is the fake face gap: you would add the profile separately or use this tool when the profile is the point."
+    }
+  ]
+}
