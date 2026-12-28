@@ -25,6 +25,8 @@ const PLAN_LIMITS = {
   pro: { period: "monthly", priceUsd: 8, annualPriceUsd: 80, limits: { maxCardsPerMonth: 150, maxCardsPerRun: 50, exports: ["csv", "json", "png"], templates: true, zipExport: true, batchPanel: true } },
   studio: { period: "monthly", priceUsd: 20, annualPriceUsd: 200, limits: { maxCardsPerMonth: 500, maxCardsPerRun: 100, exports: ["csv", "json", "png"], templates: true, zipExport: true, batchPanel: true } },
   "studio-pack": { period: null, priceUsd: 9.99, limits: { quotaTotal: 80, maxCardsPerRun: 10, exports: ["csv", "json", "png"], templates: false, zipExport: false, batchPanel: false, neverExpires: true } },
+  "pro-annual": { period: "annual", priceUsd: 80, limits: { maxCardsPerMonth: 150, maxCardsPerRun: 50, exports: ["csv", "json", "png"], templates: true, zipExport: true, batchPanel: true } },
+  "studio-annual": { period: "annual", priceUsd: 200, limits: { maxCardsPerMonth: 500, maxCardsPerRun: 100, exports: ["csv", "json", "png"], templates: true, zipExport: true, batchPanel: true } },
 };
 
 // The checkout mapping: one entry per purchasable plan, keyed by planId,

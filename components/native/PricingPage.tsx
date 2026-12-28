@@ -108,6 +108,9 @@ export default function PricingPage() {
                     <div className="rp-prose-block rp-payment-note">
                       <h3>{payment.title}</h3>
                       <Body text={payment.body} />
+                      <p>
+                        <a className="ss-secondary rp-cta" href="/api/pay/portal" data-shipsite-billing-portal="true">Manage or cancel your subscription</a>
+                      </p>
                     </div>
                   ) : null}
                 </div>
