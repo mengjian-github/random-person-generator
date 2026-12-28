@@ -1,6 +1,7 @@
 import { Fragment } from "react";
 import pricing from "@/content/pricing.json";
 import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
+import PlanCheckoutLink from "@/components/PlanCheckoutLink";
 
 type Section = (typeof pricing)["sections"][number];
 type PlanItem = { title: string; body: string };
@@ -41,13 +42,14 @@ function Line({ text }: { text: string }) {
     <>
       {parts.map((part, pi) => {
         const match = part.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
-        // A checkout link is a real purchase entry point: it carries the
-        // platform's checkout attributes so the buyer's click can be measured
-        // and the hosted checkout recognised.
+        // A checkout link is a purchase entry point only when the backend
+        // reports that plan's checkout can complete: the client component asks
+        // GET /api/pay/plan and renders the buy link (with the platform's
+        // checkout hook) only when ready, else a non-link "Coming soon" badge.
         const checkout = match?.[2].match(/^\/api\/pay\/checkout\?plan=([a-z0-9-]+)$/);
         return match ? (
           checkout ? (
-            <a key={pi} href={match[2]} data-shipsite-checkout="true" data-product={checkout[1]}>{match[1]}</a>
+            <PlanCheckoutLink key={pi} plan={checkout[1]} label={match[1]} />
           ) : (
             <a key={pi} href={match[2]}>{match[1]}</a>
           )

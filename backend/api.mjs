@@ -53,8 +53,14 @@ export async function resolvePlanCheckout({ planId, interval } = {}, env = {}) {
   let price = null;
   if (env && env.PROVIDER) {
     price = await env.PROVIDER.createPrice({ planId, interval: plan.interval, amountUsd: plan.amountUsd, currency: plan.currency });
+    if (!price || !price.id) return { ok: false, error: "missing_price" };
+  } else {
+    // Production and preview have no test PROVIDER binding: the price id comes
+    // from the configured environment variable when present, else the checkout
+    // route resolves it from the payment platform (findPriceId).
+    const configured = configuredPriceId(env, planId);
+    if (configured) price = { id: configured };
   }
-  if (!price || !price.id) return { ok: false, error: "missing_price" };
   return { ok: true, planId, interval: plan.interval, amountUsd: plan.amountUsd, currency: plan.currency, price };
 }
 
@@ -84,17 +90,33 @@ function requireDb(env) {
 
 async function planRoute(env) {
   const catalog = await readPlanLimits(env);
-  return json({
-    ok: true,
-    sales: { publicSalesAllowed: true },
-    tiers: Object.entries(catalog).map(([tierId, entry]) => ({
+  const key = paySecretKey(env);
+  const tiers = [];
+  // Each tier reports whether its checkout can actually complete right now:
+  // a purchasable plan whose price is resolved in this environment (configured
+  // env price id or the payment platform's tagged price). The pricing page
+  // renders a buy link only when this is true and a "Coming soon" badge else.
+  for (const [tierId, entry] of Object.entries(catalog)) {
+    const purchasable = Object.prototype.hasOwnProperty.call(CHECKOUT_PLANS, tierId);
+    let priceId = purchasable ? configuredPriceId(env, tierId) : null;
+    if (purchasable && !priceId && key) {
+      try {
+        priceId = await findPriceId(env, tierId);
+      } catch (err) {
+        console.error("price_lookup_failed", String(err));
+      }
+    }
+    tiers.push({
       tier: tierId,
       period: entry.period ?? null,
       priceUsd: entry.priceUsd ?? 0,
       annualPriceUsd: entry.annualPriceUsd ?? null,
       limits: entry.limits ?? {},
-    })),
-  });
+      checkoutReady: Boolean(priceId),
+      checkout: priceId ? "ready" : "unavailable",
+    });
+  }
+  return json({ ok: true, sales: { publicSalesAllowed: true }, tiers }, 200, { "cache-control": "no-store" });
 }
 
 // ----------------------------------------------------------------- auth ---
@@ -396,23 +418,55 @@ async function stripeRequest(env, method, path, params) {
 }
 
 const priceIdCache = new Map();
+const priceListCache = new Map();
+const PRICE_LIST_TTL_MS = 60_000;
+
+// Configured price ids for a plan, per environment/mode, when the owner binds
+// them in wrangler.toml (one variable per plan, e.g. STRIPE_PRICE_PRO).
+function configuredPriceId(env, planId) {
+  if (!env) return null;
+  const mode = payMode(env);
+  const slug = String(planId).replace(/[^a-z0-9]+/gi, "_").toUpperCase();
+  const prefixes = mode === "live"
+    ? ["STRIPE_PRICE", "PAYMENT_PRICE"]
+    : ["STRIPE_TEST_PRICE", "STRIPE_PRICE", "PAYMENT_TEST_PRICE", "PAYMENT_PRICE"];
+  for (const prefix of prefixes) {
+    for (const name of [`${prefix}_${slug}`, `${prefix}_ID_${slug}`]) {
+      const value = env[name];
+      if (typeof value === "string" && value.trim()) return value.trim();
+    }
+  }
+  return null;
+}
+
+async function stripePrices(env) {
+  const mode = payMode(env);
+  const cached = priceListCache.get(mode);
+  if (cached && Date.now() - cached.at < PRICE_LIST_TTL_MS) return cached.prices;
+  const list = await stripeRequest(env, "GET", "prices", { active: "true", limit: "100" });
+  const prices = Array.isArray(list.data) ? list.data : [];
+  priceListCache.set(mode, { at: Date.now(), prices });
+  return prices;
+}
+
 async function findPriceId(env, planId) {
   const cacheKey = `${payMode(env)}:${planId}`;
   if (priceIdCache.has(cacheKey)) return priceIdCache.get(cacheKey);
-  let found = null;
-  try {
-    const list = await stripeRequest(env, "GET", "prices", { active: "true", limit: "100" });
-    for (const price of list.data ?? []) {
-      if (
-        price.metadata?.shipsite_tier_id === planId &&
-        price.metadata?.shipsite_project_id === env.SHIPSITE_PROJECT_ID
-      ) {
-        found = price.id;
-        break;
+  let found = configuredPriceId(env, planId);
+  if (!found) {
+    try {
+      for (const price of await stripePrices(env)) {
+        if (
+          price.metadata?.shipsite_tier_id === planId &&
+          price.metadata?.shipsite_project_id === env.SHIPSITE_PROJECT_ID
+        ) {
+          found = price.id;
+          break;
+        }
       }
+    } catch (err) {
+      console.error("price_lookup_failed", String(err));
     }
-  } catch (err) {
-    console.error("price_lookup_failed", String(err));
   }
   if (found) priceIdCache.set(cacheKey, found);
   return found;
@@ -488,54 +542,83 @@ async function recordPayEvent(env, name, order, extra = {}) {
   }
 }
 
+function browserNavigation(request) {
+  const accept = request.headers.get("accept") ?? "";
+  const mode = request.headers.get("sec-fetch-mode") ?? "";
+  return accept.includes("text/html") || mode === "navigate";
+}
+
 async function payCheckout(request, env) {
   const url = new URL(request.url);
+  const navigation = browserNavigation(request);
+  // A visitor who clicks a checkout link gets a page, never raw JSON: any
+  // failure redirects back to pricing with a plain notice. The page's own
+  // fetch/XHR calls keep the JSON error answer.
+  const fail = (status, body) =>
+    navigation
+      ? new Response(null, {
+          status: 303,
+          headers: { location: new URL("/pricing/?checkout=unavailable", url).toString(), "cache-control": "no-store" },
+        })
+      : json(body, status);
   const planId = url.searchParams.get("plan") ?? "";
   const plan = Object.prototype.hasOwnProperty.call(CHECKOUT_PLANS, planId) ? CHECKOUT_PLANS[planId] : null;
-  if (!plan) return json({ ok: false, error: "unknown_plan", message: "That plan is not for sale." }, 400);
+  if (!plan) return fail(400, { ok: false, error: "unknown_plan", message: "That plan is not for sale." });
   const resolved = await resolvePlanCheckout({ planId, interval: plan.interval }, env);
-  if (!resolved.ok) return json({ ok: false, error: resolved.error }, 400);
-  const priceId = await findPriceId(env, planId);
-  if (!priceId) return json({ ok: false, error: "missing_price", message: "This plan is not set up for checkout yet." }, 503);
-
-  const db = requireDb(env);
-  const userKey = await sessionUserKey(request, env);
-  let sessionKey = userKey;
-  let guestCookie = null;
-  if (!sessionKey) {
-    sessionKey = `guest:${newToken()}`;
-    guestCookie = `rpg_guest=${encodeURIComponent(sessionKey)}; Path=/; Max-Age=31536000; Secure; HttpOnly; SameSite=Lax`;
+  if (!resolved.ok) return fail(400, { ok: false, error: resolved.error });
+  let priceId = resolved.price?.id ?? null;
+  if (!priceId) {
+    try {
+      priceId = await findPriceId(env, planId);
+    } catch (err) {
+      console.error("price_lookup_failed", String(err));
+    }
   }
+  if (!priceId) return fail(503, { ok: false, error: "missing_price", message: "This plan is not set up for checkout yet." });
 
-  const orderId = `ord_${crypto.randomUUID()}`;
-  const nowIso = new Date().toISOString();
-  // Persist the opaque order bound to the buyer (or guest session), tier,
-  // period, approved amount and currency BEFORE the redirect.
-  await db
-    .prepare(
-      "INSERT INTO orders (id, provider, provider_order_id, mode, tier_id, period, amount_usd, currency, status, session_key, created_at, updated_at) VALUES (?, 'stripe', ?, ?, ?, ?, ?, ?, 'pending', ?, ?, ?)"
-    )
-    .bind(orderId, null, payMode(env), planId, plan.interval === "none" ? null : plan.interval, plan.amountUsd, plan.currency, sessionKey, nowIso, nowIso)
-    .run();
+  try {
+    const db = requireDb(env);
+    const userKey = await sessionUserKey(request, env);
+    let sessionKey = userKey;
+    let guestCookie = null;
+    if (!sessionKey) {
+      sessionKey = `guest:${newToken()}`;
+      guestCookie = `rpg_guest=${encodeURIComponent(sessionKey)}; Path=/; Max-Age=31536000; Secure; HttpOnly; SameSite=Lax`;
+    }
 
-  const session = await stripeRequest(env, "POST", "checkout/sessions", {
-    mode: plan.interval === "none" ? "payment" : "subscription",
-    "line_items[0][price]": priceId,
-    "line_items[0][quantity]": "1",
-    client_reference_id: orderId,
-    success_url: `${url.origin}/api/pay/return?order_id=${orderId}&session_id={CHECKOUT_SESSION_ID}`,
-    cancel_url: `${url.origin}/pricing/?checkout=cancelled`,
-    "metadata[shipsite_project_id]": env.SHIPSITE_PROJECT_ID,
-    "metadata[shipsite_tier_id]": planId,
-    "metadata[order_id]": orderId,
-    "metadata[period]": plan.interval,
-  });
-  await db.prepare("UPDATE orders SET provider_order_id = ?, updated_at = ? WHERE id = ?").bind(session.id, new Date().toISOString(), orderId).run();
-  await recordPayEvent(env, "checkout_started", { id: orderId, tier_id: planId, amount_usd: plan.amountUsd }, { period: plan.interval });
+    const orderId = `ord_${crypto.randomUUID()}`;
+    const nowIso = new Date().toISOString();
+    // Persist the opaque order bound to the buyer (or guest session), tier,
+    // period, approved amount and currency BEFORE the redirect.
+    await db
+      .prepare(
+        "INSERT INTO orders (id, provider, provider_order_id, mode, tier_id, period, amount_usd, currency, status, session_key, created_at, updated_at) VALUES (?, 'stripe', ?, ?, ?, ?, ?, ?, 'pending', ?, ?, ?)"
+      )
+      .bind(orderId, null, payMode(env), planId, plan.interval === "none" ? null : plan.interval, plan.amountUsd, plan.currency, sessionKey, nowIso, nowIso)
+      .run();
 
-  const headers = { location: session.url };
-  if (guestCookie) headers["set-cookie"] = guestCookie;
-  return new Response(null, { status: 303, headers });
+    const session = await stripeRequest(env, "POST", "checkout/sessions", {
+      mode: plan.interval === "none" ? "payment" : "subscription",
+      "line_items[0][price]": priceId,
+      "line_items[0][quantity]": "1",
+      client_reference_id: orderId,
+      success_url: `${url.origin}/api/pay/return?order_id=${orderId}&session_id={CHECKOUT_SESSION_ID}`,
+      cancel_url: `${url.origin}/pricing/?checkout=cancelled`,
+      "metadata[shipsite_project_id]": env.SHIPSITE_PROJECT_ID,
+      "metadata[shipsite_tier_id]": planId,
+      "metadata[order_id]": orderId,
+      "metadata[period]": plan.interval,
+    });
+    await db.prepare("UPDATE orders SET provider_order_id = ?, updated_at = ? WHERE id = ?").bind(session.id, new Date().toISOString(), orderId).run();
+    await recordPayEvent(env, "checkout_started", { id: orderId, tier_id: planId, amount_usd: plan.amountUsd }, { period: plan.interval });
+
+    const headers = { location: session.url };
+    if (guestCookie) headers["set-cookie"] = guestCookie;
+    return new Response(null, { status: 303, headers });
+  } catch (err) {
+    console.error("checkout_failed", String(err));
+    return fail(503, { ok: false, error: "checkout_failed", message: "Checkout is not available right now." });
+  }
 }
 
 async function payReturn(request, env) {
@@ -739,12 +822,14 @@ export async function fulfillStripeEvent(event, env) {
 // bound, this answers honestly instead of pretending to process.
 async function payWebhook(request, env) {
   const secret = env.STRIPE_WEBHOOK_SECRET;
-  // Sales are paused: without a signing secret there is nothing to verify
-  // against, so answer honestly rather than process an unverifiable event.
-  if (!secret) {
-    return json({ ok: false, error: "sales_paused", message: "Purchases are paused for now." }, 503);
-  }
   const payload = await request.text();
+  const signature = request.headers.get("stripe-signature");
+  // Verify the signature before parsing or acting on the event. A missing
+  // secret or signature is a bad request (the provider never retries a 4xx),
+  // never a transient 503: 503 is kept for failures after verification.
+  if (!secret || !signature) {
+    return json({ ok: false, error: "invalid_signature", message: "Missing webhook signature." }, 400);
+  }
   const ok = await verifyStripeSignature(request, secret, payload);
   if (!ok) return json({ ok: false, error: "invalid_signature" }, 400);
   let event;
