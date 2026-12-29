@@ -86,14 +86,21 @@ export default function RandomUsernamePage({ content }: { content: PageContent }
             <div className="rp-shell">
               <h2>{section.title}</h2>
               {section.items?.length ? (
-                <ul className="rp-points">
+                <>
+                  {section.body ? (
+                    <div className="rp-reading">
+                      {paragraphs(section.body).map((text, i) => <Body key={i} text={text} />)}
+                    </div>
+                  ) : null}
+                  <ul className="rp-points">
                   {(section.items ?? []).map((item) => (
                     <li key={item.title}>
                       <strong>{item.title}</strong>
                       <Body text={item.body} />
                     </li>
                   ))}
-                </ul>
+                  </ul>
+                </>
               ) : (
                 <div className="rp-reading">
                   {paragraphs(section.body).map((text, i) => <Body key={i} text={text} />)}

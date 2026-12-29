@@ -1061,7 +1061,7 @@ li {
 /* ---------- Character Name Generator (dedicated tool) ---------- */
 .rp-cng-controls { display:grid; grid-template-columns:minmax(140px,180px) minmax(220px,1fr); gap:14px 18px; align-items:end; }
 .rp-cng-actions { display:flex; flex-wrap:wrap; gap:10px; }
-.rp-cng-hint { max-width:80ch; }
+.rp-cng-hint { max-width:80ch; margin-inline:auto; }
 .rp-cng-results-head { display:flex; flex-wrap:wrap; gap:8px 14px; align-items:baseline; justify-content:space-between; margin:18px 0 8px; }
 .rp-cng-seed-line { margin:0; font-size:0.92rem; }
 .rp-cng-seed-line code { background:var(--panel, #f3f2ee); padding:2px 7px; border-radius:6px; }

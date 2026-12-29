@@ -161,7 +161,7 @@
     },
     {
       "question": "What exactly is inside the CSV/JSON export?",
-      "answer": "The CSV has a header row and one row per generated card. The JSON carries the same card data keyed by field name. Both hold the fictional profile and synthetic contact fields shown on the card; the avatar is a separate PNG download."
+      "answer": "The CSV has a header row and one row per generated card. Pick CSV when a spreadsheet will open the file and JSON when a script will read it. Both hold the fictional profile and synthetic contact fields shown on the card; the avatar is a separate PNG download."
     },
     {
       "question": "Do fake face generators also give names and bios?",

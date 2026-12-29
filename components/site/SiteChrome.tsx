@@ -27,6 +27,7 @@ export function SiteHeader({
   const nav = config.nav ?? [];
   return (
     <header className="site-header">
+      <a className="skip-link" href="#main">Skip to main content</a>
       <div className="site-header-inner">
         <Link href="/" className="site-brand" aria-label="Random Person Generator — home">
           {config.brandLogo ? (

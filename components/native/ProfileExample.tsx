@@ -12,6 +12,15 @@ function svgDataUri(svg: string): string {
   return `data:image/svg+xml;utf8,${encodeURIComponent(svg)}`;
 }
 
+// Illustrates the export's field layout without repeating the bio the card
+// already shows the visitor: the JSON value is replaced by a shape note.
+function exampleJsonShape(profile: Profile): string {
+  return profilesToJson([profile]).replace(
+    JSON.stringify(profile.bio),
+    JSON.stringify("<the two-sentence bio shown on the card above>"),
+  );
+}
+
 function ExampleCard({ profile }: { profile: Profile }) {
   return (
     <article className="rp-card">
@@ -94,9 +103,11 @@ export default function ProfileExample() {
       <details className="rp-json-fold">
         <summary>Show the JSON for this card</summary>
         <p className="rp-note">The checked JSON output for this card (identical to what Copy JSON gives in the tool):</p>
-        <pre className="rp-json-block" data-example-json="">{profilesToJson([profile])}</pre>
+        <pre className="rp-json-block" data-example-json="">{exampleJsonShape(profile)}</pre>
         <p className="rp-note">
-          This is the same generator as the{" "}
+          The field layout Copy JSON gives, with the bio shortened here — the
+          card above shows this seed's real one. Copy JSON itself returns the
+          full values. This is the same generator as the{" "}
           <a href="#tool">tool at the top of this page</a>: type any seed there
           and the same person comes back.
         </p>
