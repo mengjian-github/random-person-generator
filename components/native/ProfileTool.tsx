@@ -4,7 +4,7 @@
 // port, 2026-12), never loaded from it at runtime — this file is the site's
 // own copy of the logic, in the site's design, driving lib/profile-card.ts.
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   COUNT_MAX,
   COUNT_MIN,
@@ -86,13 +86,32 @@ export function ProfileTool({ strings: t }: { strings: UiStrings }) {
   const generateLabel =
     count === 1 ? t.toolGenerateFirst : formatMessage(t.toolGenerateReady, { count });
 
-  function run(next: Profile[], nextSeed: string) {
+  const revision = useRef(0);
+  useEffect(() => () => {
+    revision.current++;
+    if (copiedTimer.current !== null) window.clearTimeout(copiedTimer.current);
+  }, []);
+
+  function resetOutput() {
+    revision.current++;
+    if (copiedTimer.current !== null) window.clearTimeout(copiedTimer.current);
+    setShown([]);
+    setState("idle");
+    setCopied(false);
+    setPngBusy(false);
+    setNotice(null);
+  }
+
+  function run(next: Profile[]) {
     if (state === "working") return;
     // Flip to "working" synchronously in its own commit before the result
     // lands, so the site's step measurement sees a distinct working frame
     // (task_start) and then success (task_complete), not one flip.
+    resetOutput();
+    const ticket = revision.current;
     setState("working");
     window.setTimeout(() => {
+      if (revision.current !== ticket) return;
       setShown(next);
       setState("success");
     }, 60);
@@ -101,23 +120,26 @@ export function ProfileTool({ strings: t }: { strings: UiStrings }) {
   function generate() {
     if (state === "working") return;
     const usedSeed = seed.trim() || randomSeed();
-    run(generateProfiles(usedSeed, Math.min(COUNT_MAX, Math.max(COUNT_MIN, count))), usedSeed);
+    run(generateProfiles(usedSeed, Math.min(COUNT_MAX, Math.max(COUNT_MIN, count))));
   }
 
   function trySample() {
     if (state === "working") return;
     setSeed(ARRIVAL_SEED);
-    run(generateProfiles(ARRIVAL_SEED, 1), ARRIVAL_SEED);
+    run(generateProfiles(ARRIVAL_SEED, count));
   }
 
   async function copyJson() {
+    if (!shown.length) return;
+    const ticket = revision.current;
     try {
       await navigator.clipboard.writeText(profilesToJson(shown));
+      if (ticket !== revision.current) return;
       setCopied(true);
       if (copiedTimer.current) clearTimeout(copiedTimer.current);
       copiedTimer.current = setTimeout(() => setCopied(false), 2000);
     } catch {
-      setNotice(t.toolCopyFailed);
+      if (ticket === revision.current) setNotice(t.toolCopyFailed);
     }
   }
 
@@ -133,14 +155,16 @@ export function ProfileTool({ strings: t }: { strings: UiStrings }) {
 
   async function downloadPng() {
     if (pngBusy || !shown.length) return;
+    const ticket = revision.current;
     setPngBusy(true);
     try {
       const blob = await avatarToPngBlob(shown[0].avatar_svg);
+      if (ticket !== revision.current) return;
       downloadBlob(blob, `avatar-${shown[0].id}.png`);
     } catch {
-      setNotice(t.toolPngFailed);
+      if (ticket === revision.current) setNotice(t.toolPngFailed);
     } finally {
-      setPngBusy(false);
+      if (ticket === revision.current) setPngBusy(false);
     }
   }
 
@@ -173,7 +197,10 @@ export function ProfileTool({ strings: t }: { strings: UiStrings }) {
                 data-tool-input="count"
                 className="rp-select"
                 value={count}
-                onChange={(event) => setCount(Number(event.target.value))}
+                onChange={(event) => {
+                  resetOutput();
+                  setCount(Number(event.target.value));
+                }}
               >
                 {Array.from({ length: COUNT_MAX - COUNT_MIN + 1 }, (_, i) => i + COUNT_MIN).map((value) => (
                   <option key={value} value={value}>
@@ -193,7 +220,10 @@ export function ProfileTool({ strings: t }: { strings: UiStrings }) {
                 className="rp-input"
                 placeholder={t.toolSeedPlaceholder}
                 value={seed}
-                onChange={(event) => setSeed(event.target.value)}
+                onChange={(event) => {
+                  resetOutput();
+                  setSeed(event.target.value);
+                }}
                 onKeyDown={(event) => {
                   if (event.key === "Enter") generate();
                 }}
