@@ -156,7 +156,7 @@ export default function HomePage() {
               {home.ctas.map((cta) => (
                 <a
                   key={cta.label}
-                  className={cta.primary ? "rp-btn rp-btn-primary" : "rp-btn rp-btn-secondary"}
+                  className={cta.primary ? "rp-btn rp-btn-primary" : "rp-btn rp-btn-secondary"} data-shipsite-cta=""
                   href={cta.href}
                 >
                   {cta.label}
@@ -300,7 +300,7 @@ export default function HomePage() {
               <div className="site-edge rp-closing-inner">
                 <h2>{closing.title}</h2>
                 <Body text={closing.body} />
-                <a className="rp-btn rp-btn-primary" href="#tool">
+                <a className="rp-btn rp-btn-primary" href="#tool" data-shipsite-cta="">
                   {closing.items?.[0]?.title ?? strings.footerBackToTool}
                 </a>
               </div>

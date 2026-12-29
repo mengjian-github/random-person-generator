@@ -3,6 +3,7 @@ import pricing from "@/content/pricing.json";
 import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
 import PlanCheckoutLink from "@/components/PlanCheckoutLink";
 import BillingPortalLink from "@/components/BillingPortalLink";
+import RestorePurchase from "@/components/RestorePurchase";
 
 type Section = (typeof pricing)["sections"][number];
 type PlanItem = { title: string; body: string };
