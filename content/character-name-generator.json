@@ -75,7 +75,67 @@
     {
       "id": "lock-and-track",
       "title": "Lock favourites, re-roll the rest, and keep track of who is who",
-      "body": "A cast list is a tracking problem as much as a naming problem. The tool treats each slot as its own small record: the name, its lock state, its note and the seed that produced it all stay attached to the slot, so “the harbourmaster” never silently becomes a different person after a re-roll.\n\nLocking is deliberate and visible. A locked name is marked in the list, and the counter above the tool shows how many slots are pinned, so you can see at a glance that 4 of 6 names are settled and only 2 are still open.\n\nUnlock all resets the batch to a blank slate when you want to start a fresh cast; it is one control at the end of the list, not a per-name decision you have to repeat ten times.\n\nRe-rolling is just as scoped. The per-name re-roll produces a different name for that slot only, drawn from the same engine — so if the style of the batch is right and one name is wrong, one press fixes one name. The whole-batch generate, by contrast, fills every unlocked slot at once. Between those two controls, curating a list of ten is a handful of presses, not a restart.\n\nLocking is what turns a pile of suggestions into a cast list: the loop is set the count, generate, lock the keepers, re-roll the rest, and repeat until every slot holds a name you would put in print.\n\nNotes survive re-rolls and travel with every copy and export, so the CSV you hand to your notes still says which name belongs to which role, and an npc name list built this way stays consistent across sessions because the locked names and their notes are the same data the seed can rebuild."
+      "body": "A cast list is a tracking problem as much as a naming problem. The tool treats each slot as its own small record: the name, its lock state, its note and the seed that produced it all stay attached to the slot, so “the harbourmaster” never silently becomes a different person after a re-roll.\n\nLocking is what turns a pile of suggestions into a cast list: the loop is set the count, generate, lock the keepers, re-roll the rest, and repeat until every slot holds a name you would put in print.",
+      "items": [
+        {
+          "title": "Locking is deliberate and visible",
+          "body": "A locked name is marked in the list, and the counter above the tool shows how many slots are pinned, so you can see at a glance that 4 of 6 names are settled and only 2 are still open."
+        },
+        {
+          "title": "Unlock all starts a fresh cast",
+          "body": "Unlock all resets the batch to a blank slate when you want to start a fresh cast; it is one control at the end of the list, not a per-name decision you have to repeat ten times."
+        },
+        {
+          "title": "Re-rolling is just as scoped",
+          "body": "The per-name re-roll produces a different name for that slot only, drawn from the same engine — so if the style of the batch is right and one name is wrong, one press fixes one name."
+        },
+        {
+          "title": "Whole-batch generate fills the rest",
+          "body": "The whole-batch generate, by contrast, fills every unlocked slot at once. Between those two controls, curating a list of ten is a handful of presses, not a restart."
+        },
+        {
+          "title": "Notes survive re-rolls",
+          "body": "Notes survive re-rolls and travel with every copy and export, so the CSV you hand to your notes still says which name belongs to which role, and an npc name list built this way stays consistent across sessions because the locked names and their notes are the same data the seed can rebuild."
+        }
+      ],
+      "table": {
+        "columns": [
+          "Control",
+          "What it does"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Lock a name",
+              "Marks the slot and pins the name; the counter above the tool shows how many slots are settled."
+            ]
+          },
+          {
+            "cells": [
+              "Re-roll one name",
+              "Produces a different name for that slot only, drawn from the same engine."
+            ]
+          },
+          {
+            "cells": [
+              "Generate the whole batch",
+              "Fills every unlocked slot at once."
+            ]
+          },
+          {
+            "cells": [
+              "Unlock all",
+              "Resets the batch to a blank slate — one control at the end of the list."
+            ]
+          },
+          {
+            "cells": [
+              "Notes",
+              "Survive re-rolls and travel with every copy and export, alongside the seed that produced the slot."
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "reproducible-seed",
@@ -94,7 +154,39 @@
           "title": "Share a cast with a collaborator",
           "body": "Send the seed and count to a co-writer and they see the identical list, so notes like “the ferry widow” mean the same person to both of you."
         }
-      ]
+      ],
+      "table": {
+        "columns": [
+          "You give the tool",
+          "You get back"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "The seed and the count",
+              "The exact list — same names, same order — on a phone, a tablet or a desktop, with nothing stored server-side."
+            ]
+          },
+          {
+            "cells": [
+              "A seed pasted from your notes",
+              "The full batch rebuilt as text instead of a screenshot."
+            ]
+          },
+          {
+            "cells": [
+              "A seed while slots are locked",
+              "A fresh list in which the pinned names stay pinned; use Unlock all first if you want a full batch."
+            ]
+          },
+          {
+            "cells": [
+              "The seed and count, shared",
+              "Your co-writer reproduces the identical cast, so shared notes mean the same person to both of you."
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "choosing-names",

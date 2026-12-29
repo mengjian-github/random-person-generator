@@ -198,7 +198,7 @@ export default function HomePage() {
                         <table className="rp-table">
                           <thead>
                             <tr>
-                              {section.table.head.map((cell) => (
+                              {section.table.head!.map((cell) => (
                                 <th key={cell} scope="col">
                                   {cell}
                                 </th>

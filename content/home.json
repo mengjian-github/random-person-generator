@@ -161,7 +161,39 @@
           "title": "The avatar does not look like a real photo",
           "body": "That is by design: avatars are original procedural illustrations, not photographs. The [profile vs photo face comparison](/compare/) explains when a photo-face tool fits better."
         }
-      ]
+      ],
+      "table": {
+        "columns": [
+          "What you see",
+          "What to do first"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "The same seed gives a different card",
+              "Locked fields override the seed — clear them, then paste the seed exactly, hyphens and lowercase."
+            ]
+          },
+          {
+            "cells": [
+              "You need the same person again next week",
+              "Save the seed from the card's fine print, or export JSON or CSV — both carry the seed column."
+            ]
+          },
+          {
+            "cells": [
+              "You need names or batches of names only",
+              "Use the character name generator for lists of names, or the random character generator for full profiles."
+            ]
+          },
+          {
+            "cells": [
+              "The avatar does not look like a real photo",
+              "By design: avatars are original procedural illustrations — the profile vs photo comparison explains when a photo tool fits."
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "faq",
