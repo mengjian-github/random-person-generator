@@ -10,6 +10,10 @@ import { useAccount } from "@/components/AccountArea";
  */
 export function BillingPortalLink() {
   const account = useAccount();
+  // The control is always present (owner-accounts: QA finds it by the
+  // attribute once the page's data has loaded). GET /api/pay/portal sends a
+  // visitor who is not signed in to sign-in and back, so the same anchor
+  // serves the signed-out visitor; only the label differs.
   if (account.status === "signed-in" && account.subscription === true) {
     return (
       <a className="ss-secondary rp-cta" href="/api/pay/portal" data-shipsite-billing-portal="true">
@@ -20,7 +24,8 @@ export function BillingPortalLink() {
   return (
     <a
       className="ss-secondary rp-cta"
-      href="/api/auth/google/start?returnTo=/pricing/"
+      href="/api/pay/portal"
+      data-shipsite-billing-portal="true"
       data-shipsite-google-login="true"
     >
       Sign in to manage or cancel your subscription

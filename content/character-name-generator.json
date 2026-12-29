@@ -1,6 +1,6 @@
 {
   "title": "Character Name Generator — Original Names for Writers and Game Masters",
-  "description": "Generate 1–10 original character names at a time in your browser. Lock favourites, re-roll the rest, bring a whole list back with its seed, and copy or export as CSV/JSON — free, no account.",
+  "description": "Generate 1–10 original character names in your browser. Lock favourites, re-roll the rest, reproduce a list with its seed, export CSV/JSON.",
   "h1": "Character Name Generator",
   "heroText": "Generate 1–10 original character names at a time. Lock the keepers, re-roll the rest, and bring a whole list back with its seed.",
   "ctas": [
@@ -14,7 +14,7 @@
     {
       "id": "cast-list-batches",
       "title": "Build a cast list in batches without losing the keepers",
-      "body": "One name is a decision; ten names in front of you is a choice. The generator works in batches of 1 to 10 **original character names** at a time, so a writer naming a whole supporting cast or a game master filling out a town can compare candidates side by side instead of committing to the first name that appears.\n\nBatching also protects the work you have already done. Suppose you are three names into an **npc name list** — the harbourmaster, the ferry widow, the customs clerk — and the fourth slot still sounds wrong. Set the count to 1, press generate again, and only the empty slot rolls: the three keepers never leave the list, because anything you have locked or starred is pinned in place before the next press. That is the difference between a list you curate and a slot machine you keep re-spinning.",
+      "body": "One name is a decision; ten names in front of you is a choice. The generator works in batches of 1 to 10 **original character names** at a time, so a writer naming a whole supporting cast or a game master filling out a town can compare candidates side by side instead of committing to the first name that appears.\n\nBatching also protects the work you have already done. Suppose you are three names into an **npc name list** — the harbourmaster, the ferry widow, the customs clerk — and the fourth slot still sounds wrong.\n\nSet the count to 1, press generate again, and only the empty slot rolls: the three keepers never leave the list, because anything you have locked or starred is pinned in place before the next press. That is the difference between a list you curate and a slot machine you keep re-spinning.",
       "items": [
         {
           "title": "Pick the batch size first",
@@ -32,17 +32,55 @@
           "title": "Name the roles as you go",
           "body": "Add a note next to a name while it is fresh — “innkeeper”, “rival duelist”, “mayor, secretly broke”. When the list is exported, the notes travel with the names, so the cast list stays readable weeks later."
         }
-      ]
+      ],
+      "table": {
+        "caption": "The batch controls and what each one changes",
+        "columns": [
+          "What you want",
+          "Control",
+          "What it does"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Set the batch size",
+              "Count selector",
+              "one to ten names in a single run"
+            ]
+          },
+          {
+            "cells": [
+              "Read and keep a name",
+              "Lock",
+              "pins a keeper so re-rolls cannot change it"
+            ]
+          },
+          {
+            "cells": [
+              "Fix one name",
+              "Re-roll",
+              "gives a different name for that slot only"
+            ]
+          },
+          {
+            "cells": [
+              "Start over",
+              "Unlock all",
+              "resets the batch to a blank slate"
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "lock-and-track",
       "title": "Lock favourites, re-roll the rest, and keep track of who is who",
-      "body": "A cast list is a tracking problem as much as a naming problem. The tool treats each slot as its own small record: the name, its lock state, its note and the seed that produced it all stay attached to the slot, so “the harbourmaster” never silently becomes a different person after a re-roll.\n\nLocking is deliberate and visible. A locked name is marked in the list, and the counter above the tool shows how many slots are pinned, so you can see at a glance that 4 of 6 names are settled and only 2 are still open. Unlock all resets the batch to a blank slate when you want to start a fresh cast; it is one control at the end of the list, not a per-name decision you have to repeat ten times.\n\nRe-rolling is just as scoped. The per-name re-roll produces a different name for that slot only, drawn from the same engine — so if the style of the batch is right and one name is wrong, one press fixes one name. The whole-batch generate, by contrast, fills every unlocked slot at once. Between those two controls, curating a list of ten is a handful of presses, not a restart. Locking is what turns a pile of suggestions into a cast list: the loop is set the count, generate, lock the keepers, re-roll the rest, and repeat until every slot holds a name you would put in print. Notes survive re-rolls and travel with every copy and export, so the CSV you hand to your notes still says which name belongs to which role, and an npc name list built this way stays consistent across sessions because the locked names and their notes are the same data the seed can rebuild."
+      "body": "A cast list is a tracking problem as much as a naming problem. The tool treats each slot as its own small record: the name, its lock state, its note and the seed that produced it all stay attached to the slot, so “the harbourmaster” never silently becomes a different person after a re-roll.\n\nLocking is deliberate and visible. A locked name is marked in the list, and the counter above the tool shows how many slots are pinned, so you can see at a glance that 4 of 6 names are settled and only 2 are still open.\n\nUnlock all resets the batch to a blank slate when you want to start a fresh cast; it is one control at the end of the list, not a per-name decision you have to repeat ten times.\n\nRe-rolling is just as scoped. The per-name re-roll produces a different name for that slot only, drawn from the same engine — so if the style of the batch is right and one name is wrong, one press fixes one name. The whole-batch generate, by contrast, fills every unlocked slot at once. Between those two controls, curating a list of ten is a handful of presses, not a restart.\n\nLocking is what turns a pile of suggestions into a cast list: the loop is set the count, generate, lock the keepers, re-roll the rest, and repeat until every slot holds a name you would put in print.\n\nNotes survive re-rolls and travel with every copy and export, so the CSV you hand to your notes still says which name belongs to which role, and an npc name list built this way stays consistent across sessions because the locked names and their notes are the same data the seed can rebuild."
     },
     {
       "id": "reproducible-seed",
       "title": "Bring a whole name list back with its seed",
-      "body": "Every batch is produced by a **reproducible name seed** — a short code shown with the results. The engine is deterministic: the same seed with the same count always produces the same names, in the same order, on any device, with no account and no server round-trip. Type the seed back in (or paste it from your notes) and the exact list reappears.\n\nThat turns a name list into something you can store as text instead of a screenshot. Keep “quay-27 · 6 names” at the top of your story bible; six months later, paste the seed, set the count to 6, and the same six townsfolk are back. It also makes the list shareable: give a co-writer or a fellow game master the seed and the count, and they reproduce your cast exactly — useful when two people are writing the same campaign or the same novel's shared chapters.\n\nTwo things to know about how seeds behave. First, a seed reproduces a *fresh* list: if slots are still locked from an earlier session, the pinned names stay pinned, so use Unlock all before reproducing a full batch from a stored seed. Second, the count matters as much as the seed — seed plus count is the full recipe, which is why both are shown together above the results. That is what makes a reproducible name seed worth keeping: write it beside the batch it produced, and any lost list can be rebuilt exactly, on any device, without an account.",
+      "body": "Every batch is produced by a **reproducible name seed** — a short code shown with the results. The engine is deterministic: the same seed with the same count always produces the same names, in the same order, on any device, with no account and no server round-trip. Type the seed back in (or paste it from your notes) and the exact list reappears.\n\nThat turns a name list into something you can store as text instead of a screenshot. Keep “quay-27 · 6 names” at the top of your story bible; six months later, paste the seed, set the count to 6, and the same six townsfolk are back.\n\nIt also makes the list shareable: give a co-writer or a fellow game master the seed and the count, and they reproduce your cast exactly — useful when two people are writing the same campaign or the same novel's shared chapters.\n\nTwo things to know about how seeds behave. First, a seed reproduces a *fresh* list: if slots are still locked from an earlier session, the pinned names stay pinned, so use Unlock all before reproducing a full batch from a stored seed. Second, the count matters as much as the seed — seed plus count is the full recipe, which is why both are shown together above the results.\n\nThat is what makes a reproducible name seed worth keeping: write it beside the batch it produced, and any lost list can be rebuilt exactly, on any device, without an account.",
       "items": [
         {
           "title": "Store the recipe, not the screenshot",
@@ -61,7 +99,7 @@
     {
       "id": "choosing-names",
       "title": "Choosing names readers can tell apart (and mistakes to avoid)",
-      "body": "A generator can give you ten good names; only you can make them a cast. The single most common failure is a list where every name is individually fine and collectively indistinct — two names starting with the same letter, two with the same rhythm, a protagonist and a minor clerk who could be swapped without a reader noticing. Use the batch to test for that before you commit: read the list aloud and check each name against the others, not just against your taste. Watch the common traps too. A name that is fun to say but hard to spell will be mangled by readers; a name that duplicates a famous character invites comparison you do not want; and names that all come from one register can flatten a setting meant to be mixed. The fix is the same in every case: lock the ones that pass, re-roll the rest, and read the final list aloud once before you commit. For original character names you plan to publish, search each shortlisted name once — the generator draws from original word lists, but it cannot know every published title.",
+      "body": "A generator can give you ten good names; only you can make them a cast. The single most common failure is a list where every name is individually fine and collectively indistinct — two names starting with the same letter, two with the same rhythm, a protagonist and a minor clerk who could be swapped without a reader noticing.\n\nUse the batch to test for that before you commit: read the list aloud and check each name against the others, not just against your taste. Watch the common traps too.\n\nA name that is fun to say but hard to spell will be mangled by readers; a name that duplicates a famous character invites comparison you do not want; and names that all come from one register can flatten a setting meant to be mixed.\n\nThe fix is the same in every case: lock the ones that pass, re-roll the rest, and read the final list aloud once before you commit. For original character names you plan to publish, search each shortlisted name once — the generator draws from original word lists, but it cannot know every published title.",
       "items": [
         {
           "title": "Vary the first letters",
@@ -88,7 +126,7 @@
     {
       "id": "next-steps",
       "title": "Need usernames or full profiles instead?",
-      "body": "A cast list is often the first half of a bigger job. When the name is for a player handle rather than a person, the [username generator](/random-username-generator/) builds screen-ready handles with the same lock, re-roll and seed controls, so the workflow you learned here carries over. When the name needs a person attached to it, the [random character generator](/random-character-generator/) expands any name into a full profile — age, occupation, interests, a short bio and an illustrated avatar — and exports the whole card as CSV, JSON or a PNG. Both tools run in the browser on the same free, no-account terms as this one, so you can move from a name to a handle or a complete character without starting over."
+      "body": "A cast list is often the first half of a bigger job. When the name is for a player handle rather than a person, the [username generator](/random-username-generator/) builds screen-ready handles with the same lock, re-roll and seed controls, so the workflow you learned here carries over.\n\nWhen the name needs a person attached to it, the [random character generator](/random-character-generator/) expands any name into a full profile — age, occupation, interests, a short bio and an illustrated avatar — and exports the whole card as CSV, JSON or a PNG.\n\nBoth tools run in the browser on the same free, no-account terms as this one, so you can move from a name to a handle or a complete character without starting over."
     }
   ],
   "faq": [

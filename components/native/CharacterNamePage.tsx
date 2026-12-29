@@ -1,9 +1,37 @@
-import type { PageContent } from "@/lib/content";
+import type { PageContent, PageTable } from "@/lib/content";
 import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
 import CharacterNameTool from "./CharacterNameTool";
 import CharacterNameExample from "./CharacterNameExample";
 
 type Section = PageContent["sections"][number];
+type SectionTable = PageTable;
+
+function Table({ table }: { table: SectionTable }) {
+  return (
+    <div className="rp-table-wrap ss-scroll">
+      <table className="rp-table">
+        {table.caption ? <caption>{table.caption}</caption> : null}
+        <thead>
+          <tr>
+            {table.columns.map((column) => (
+              <th key={column} scope="col">{column}</th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {table.rows.map((row, index) => (
+            <tr key={index}>
+              {row.cells.map((cell, cellIndex) =>
+                cellIndex === 0 ? <th key={cellIndex} scope="row">{cell}</th> : <td key={cellIndex}>{renderCopy(cell)}</td>
+              )}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
 type FaqQA = { question: string; answer: string };
 
 function faqItems(content: PageContent): FaqQA[] {
@@ -56,6 +84,12 @@ export default function CharacterNamePage({ content }: { content: PageContent })
           <section key={section.id} id={section.id} className="rp-section">
             <div className="rp-shell">
               <h2>{section.title}</h2>
+              {section.body ? (
+                <div className="rp-reading">
+                  <Body text={section.body} />
+                </div>
+              ) : null}
+              {section.table ? <Table table={section.table} /> : null}
               {section.items?.length ? (
                 <ul className="rp-points">
                   {(section.items ?? []).map((item) => (
@@ -65,11 +99,7 @@ export default function CharacterNamePage({ content }: { content: PageContent })
                     </li>
                   ))}
                 </ul>
-              ) : (
-                <div className="rp-reading">
-                  <Body text={section.body} />
-                </div>
-              )}
+              ) : null}
             </div>
           </section>
         ))}

@@ -84,20 +84,34 @@
       "id": "differences",
       "title": "Original illustrated avatars, photo faces and identity-data tools",
       "body": "Three kinds of tools rank for this search, and they do different jobs. Pick the one you actually need.",
-      "items": [
-        {
-          "title": "Here: an illustrated avatar with a full profile",
-          "body": "This generator draws an original illustration in code and pairs it with a complete character — name, age, occupation, interests and bio — ready to use as-is."
-        },
-        {
-          "title": "Photo-face generators",
-          "body": "[This Person Does Not Exist](https://thispersondoesnotexist.com/) shows one photorealistic face with no name, job or story — useful when you specifically need a photoreal face (read 23 Dec 2026)."
-        },
-        {
-          "title": "Identity-data sites",
-          "body": "[Fake Name Generator](https://www.fakenamegenerator.com/) sells API access to data that looks real (read 23 Dec 2026). This site stops short: contact fields are always example.com placeholders. Not affiliated with any tool it names."
-        }
-      ]
+      "table": {
+        "head": [
+          "You need",
+          "Tool",
+          "What it gives you",
+          "Watch out"
+        ],
+        "rows": [
+          [
+            "An illustrated avatar with a full profile",
+            "This generator (top of this page)",
+            "An original illustration drawn in code, paired with a complete character — name, age, occupation, interests and bio — ready to use as-is",
+            "Profiles are fictional; contact fields are example.com placeholders"
+          ],
+          [
+            "One photorealistic face, no name or story",
+            "[This Person Does Not Exist](https://thispersondoesnotexist.com/)",
+            "One photorealistic face with no name, job or story — useful when you specifically need a photoreal face (read 23 Dec 2026)",
+            "A face only; add the details yourself"
+          ],
+          [
+            "Identity data that looks real",
+            "[Fake Name Generator](https://www.fakenamegenerator.com/)",
+            "Sells API access to data that looks real (read 23 Dec 2026)",
+            "This site stops short: contact fields are always example.com placeholders; not affiliated with any tool it names"
+          ]
+        ]
+      }
     },
     {
       "id": "use-cases",

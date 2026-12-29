@@ -6,6 +6,33 @@ import ProfileTool from "./ProfileTool";
 type Section = (typeof home)["sections"][number];
 type FaqQA = { question: string; answer: string };
 
+// Table cells carry the same markdown-style links as prose; render them
+// inline without wrapping paragraphs.
+function ProseCell({ text }: { text: string }) {
+  const chunks = String(text ?? "").split(/(\[[^\]]+\]\([^)\s]+\))/g);
+  return (
+    <>
+      {chunks.map((chunk, index) => {
+        const link = /^\[([^\]]+)\]\(([^)\s]+)\)$/.exec(chunk);
+        if (!link) return chunk;
+        const href = link[2];
+        if (href.startsWith("https://")) {
+          return (
+            <a key={index} href={href} rel="nofollow noopener" target="_blank">
+              {link[1]}
+            </a>
+          );
+        }
+        return (
+          <a key={index} href={href}>
+            {link[1]}
+          </a>
+        );
+      })}
+    </>
+  );
+}
+
 function faqItems(): FaqQA[] {
   const graph = (home.schema as { "@graph"?: unknown[] })["@graph"] ?? [];
   const faq = graph.find((node) => (node as { "@type"?: string })["@type"] === "FAQPage") as
@@ -191,14 +218,35 @@ export default function HomePage() {
                         </table>
                       </div>
                     </>
-                  ) : section.id === "differences" && "items" in section ? (
+                  ) : section.id === "differences" && section.table ? (
                     <>
                       <Body text={section.body} className="rp-prose" />
-                      <Tiles
-                        items={
-                          (section.items ?? []) as { title: string; body: string }[]
-                        }
-                      />
+                      <div className="ss-scroll">
+                        <table className="rp-table">
+                          <thead>
+                            <tr>
+                              {section.table.head.map((cell) => (
+                                <th key={cell} scope="col">
+                                  {cell}
+                                </th>
+                              ))}
+                            </tr>
+                          </thead>
+                          <tbody>
+                            {section.table.rows.map((row, ri) => (
+                              <tr key={ri}>
+                                {row.map((cell, ci) =>
+                                  ci === 0 ? (
+                                    <th key={ci} scope="row">{cell}</th>
+                                  ) : (
+                                    <td key={ci}><ProseCell text={cell} /></td>
+                                  ),
+                                )}
+                              </tr>
+                            ))}
+                          </tbody>
+                        </table>
+                      </div>
                     </>
                   ) : section.id === "use-cases" && "items" in section ? (
                     <>

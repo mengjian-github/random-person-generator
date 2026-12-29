@@ -19,6 +19,7 @@ _(none yet)_
 _(none yet)_
 
 ## Open issues
+- 2026-12-29 · QA keeps finding: site-outcome:checkout-manage-missing: the site sells a subscription and its pricing page offers no way to manage or cancel it, on the page or in its menus (a control marked data-shipsite-billing-portal  — why: it blocked 2 QA rounds; fix its cause, and check an earlier fix did not bring it back [seen 2×] (from run_712cf2f8-95d-infra-qa)
 - 2026-12-23 · Random Person Generator 本站本轮无法渲染草稿：站长关闭了 Cloudflare 浏览器额度（owner_browser_held），render_draft 直接报 owner_browser_unavailable。 why: 2026-12 设计轮实测；设计契约已改用 check_design + self_check_draft（不耗渲染）完成验证，首页草稿已存在但未经浏览器截图确认，构建后 QA 需在真机 (from run_9eefda9c-162-design)
 
 ## Lessons
