@@ -945,6 +945,9 @@ const SERVER_ONLY_EVENTS = new Set([
   "checkout_started",
   "checkout_completed",
   "checkout_error",
+  // Server-only measurement settlement (prj_f4043cdd-af4): written only by
+  // server code that holds reliable job evidence (backend/trial-task.mjs).
+  "trial_task",
 ]);
 const eventRateBuckets = new Map();
 
