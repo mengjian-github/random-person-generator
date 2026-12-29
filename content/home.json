@@ -26,7 +26,7 @@
     {
       "id": "example",
       "title": "An editable worked example, checked against the generator",
-      "body": "A generated card pairs a name, age band, occupation, three interests, a short bio, an email and an original SVG avatar, and the same seed always returns the same person. [Try a worked seed on the character generator guide](/random-character-generator/#worked-example), or press the button at the top of this page to generate your own."
+      "body": "The complete worked example sits directly below — no need to leave this page. It comes pre-filled with the seed harbour-14: change the seed and press Re-run to see the same person the main tool would give you for it. The example is checked live: it runs the same generator engine twice on the seed and confirms the two cards match. For a longer walkthrough, see the [random character generator guide](/random-character-generator/), and if you are weighing an illustrated avatar against a photo face, read the [character profile vs photo face comparison](/compare/)."
     },
     {
       "id": "seed-repro",
@@ -54,7 +54,7 @@
     {
       "id": "exports",
       "title": "What the avatar export and the profile export contain",
-      "body": "The export row gives you copy JSON, download CSV, download JSON and download the avatar as PNG. Everything is built on your device — nothing is uploaded.",
+      "body": "The export row gives you copy JSON, download CSV, download JSON and download the avatar as PNG. The avatar download is a PNG rendered from the card's original code-drawn illustration — not a photo of a real person — and every export runs locally in your browser: nothing is uploaded.",
       "table": {
         "head": [
           "Export",
@@ -141,6 +141,29 @@
       ]
     },
     {
+      "id": "limits-troubleshooting",
+      "title": "Limits and troubleshooting: when a result looks wrong",
+      "body": "The generator only makes fictional people: emails are example.com placeholders, avatars are original illustrations drawn in code, and the output is never for contacting or impersonating a real person. Repeats are governed by the seed — the same seed with the same locks returns the same card, and a changed or cleared lock changes the result.",
+      "items": [
+        {
+          "title": "The same seed gives a different card",
+          "body": "Locked fields override the seed. Clear any locked fields first, then paste the exact seed — including its hyphens, in lowercase — and press generate."
+        },
+        {
+          "title": "I need the same person again next week",
+          "body": "Save the seed printed in the fine print on the card, or export JSON or CSV — both carry the seed column — and keep it with your project."
+        },
+        {
+          "title": "I need names or batches of names only",
+          "body": "Use the [character name generator](/character-name-generator/) for name lists, or the [random character generator](/random-character-generator/) for related workflows."
+        },
+        {
+          "title": "The avatar does not look like a real photo",
+          "body": "That is by design: avatars are original procedural illustrations, not photographs. The [profile vs photo face comparison](/compare/) explains when a photo-face tool fits better."
+        }
+      ]
+    },
+    {
       "id": "faq",
       "title": "Questions people ask",
       "body": "Short answers to the things visitors ask before or after their first card."
@@ -148,7 +171,7 @@
     {
       "id": "closing",
       "title": "Ready for your next character?",
-      "body": "The tool is at the top of this page. This page was last checked on 23 December 2026.",
+      "body": "The tool is at the top of this page. This page was last checked on 29 December 2026.",
       "items": [
         {
           "title": "Generate another person",
