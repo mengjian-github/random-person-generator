@@ -441,6 +441,12 @@
   grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
   gap: 20px;
 }
+/* Pricing example section: the sample card and the batch preview table sit
+   side by side on desktop, stack on narrow screens. */
+.rp-example-grid {
+  align-items: start;
+  margin-top: 24px;
+}
 .rp-tile {
   border: 1.5px solid var(--line);
   border-radius: var(--radius);

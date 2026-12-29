@@ -4,6 +4,50 @@ import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
 import PlanCheckoutLink from "@/components/PlanCheckoutLink";
 import BillingPortalLink from "@/components/BillingPortalLink";
 import RestorePurchase from "@/components/RestorePurchase";
+import { generateProfiles, type Profile } from "@/lib/profile-card";
+
+// The example section promises "one real card the site's own generator
+// produces from the fixed seed pricing-demo-01": the engine runs here so the
+// section shows that actual card and batch preview table — the product's own
+// result, never a stock photo (post-launch finding: a text-only stretch).
+const SAMPLE_SEED = "pricing-demo-01";
+
+function svgDataUri(svg: string): string {
+  return `data:image/svg+xml;utf8,${encodeURIComponent(svg)}`;
+}
+
+function SampleCard({ profile }: { profile: Profile }) {
+  return (
+    <article className="rp-card">
+      <div className="rp-card-avatar" aria-hidden="true">
+        <img
+          className="rp-avatar-img"
+          src={svgDataUri(profile.avatar_svg)}
+          alt=""
+          width={128}
+          height={128}
+        />
+      </div>
+      <div className="rp-card-body">
+        <p className="rp-card-name">{profile.name}</p>
+        <p className="rp-card-meta">
+          {profile.age_band}, {profile.occupation}
+        </p>
+        <ul className="rp-chips">
+          {profile.interests.map((interest) => (
+            <li key={interest} className="rp-chip">
+              {interest}
+            </li>
+          ))}
+        </ul>
+        <p className="rp-card-bio">{profile.bio}</p>
+        <p className="rp-card-fine">
+          {profile.email} — ID {profile.id} — seed {profile.seed}
+        </p>
+      </div>
+    </article>
+  );
+}
 
 type Section = (typeof pricing)["sections"][number];
 type PlanItem = { title: string; body: string };
@@ -166,6 +210,46 @@ export default function PricingPage() {
                   ) : (
                     <Body text={section.body} />
                   )}
+                </div>
+              </section>
+            );
+          }
+          if (section.id === "example") {
+            const sample = generateProfiles(SAMPLE_SEED, 1)[0];
+            const batch = generateProfiles(SAMPLE_SEED, 3);
+            return (
+              <section key={section.id} id={section.id} className="rp-section">
+                <div className="rp-shell rp-prose-block">
+                  <h2>{section.title}</h2>
+                  <Body text={section.body} />
+                  {sample ? (
+                    <div className="rp-grid-cards rp-example-grid">
+                      <SampleCard profile={sample} />
+                      <div className="ss-scroll">
+                        <table className="rp-table">
+                          <caption className="rp-table-caption">
+                            Batch preview from seed {SAMPLE_SEED} (first 3 of a paid batch)
+                          </caption>
+                          <thead>
+                            <tr>
+                              <th scope="col">Name</th>
+                              <th scope="col">Age band</th>
+                              <th scope="col">Occupation</th>
+                            </tr>
+                          </thead>
+                          <tbody>
+                            {batch.map((p) => (
+                              <tr key={p.id}>
+                                <th scope="row">{p.name}</th>
+                                <td>{p.age_band}</td>
+                                <td>{p.occupation}</td>
+                              </tr>
+                            ))}
+                          </tbody>
+                        </table>
+                      </div>
+                    </div>
+                  ) : null}
                 </div>
               </section>
             );
