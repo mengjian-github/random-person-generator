@@ -2,6 +2,7 @@ import { Fragment } from "react";
 import pricing from "@/content/pricing.json";
 import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
 import PlanCheckoutLink from "@/components/PlanCheckoutLink";
+import BillingPortalLink from "@/components/BillingPortalLink";
 
 type Section = (typeof pricing)["sections"][number];
 type PlanItem = { title: string; body: string };
@@ -109,7 +110,7 @@ export default function PricingPage() {
                       <h3>{payment.title}</h3>
                       <Body text={payment.body} />
                       <p>
-                        <a className="ss-secondary rp-cta" href="/api/pay/portal" data-shipsite-billing-portal="true">Manage or cancel your subscription</a>
+                        <BillingPortalLink />
                       </p>
                     </div>
                   ) : null}

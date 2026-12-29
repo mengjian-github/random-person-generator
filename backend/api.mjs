@@ -846,15 +846,28 @@ async function payWebhook(request, env) {
 }
 
 async function payPortal(request, env) {
+  const navigation = browserNavigation(request);
   const userKey = await sessionUserKey(request, env);
-  if (!userKey) return json({ ok: false, error: "signin_required", message: "Sign in with the account you bought your plan on." }, 401);
+  if (!userKey) {
+    // A visitor opening the link in a browser is sent to sign in (and back
+    // here); the page's own fetch calls keep the JSON error.
+    if (navigation) {
+      return Response.redirect(new URL("/api/auth/google/start?returnTo=/api/pay/portal", request.url).toString(), 302);
+    }
+    return json({ ok: false, error: "signin_required", message: "Sign in with the account you bought your plan on." }, 401);
+  }
   const db = requireDb(env);
   const order = await db
     .prepare("SELECT id, provider_order_id FROM orders WHERE session_key = ? AND status = 'paid' AND provider_order_id IS NOT NULL ORDER BY updated_at DESC LIMIT 1")
     .bind(userKey)
     .first()
     .catch(() => null);
-  if (!order) return json({ ok: false, error: "no_paid_order", message: "No purchase found on this account." }, 404);
+  if (!order) {
+    // Signed in but no purchase on the account: a browser goes back to the
+    // pricing page, which explains how to find a purchase; fetch keeps JSON.
+    if (navigation) return Response.redirect(new URL("/pricing/", request.url).toString(), 302);
+    return json({ ok: false, error: "no_paid_order", message: "No purchase found on this account." }, 404);
+  }
   try {
     const session = await stripeRequest(env, "GET", `checkout/sessions/${order.provider_order_id}`);
     if (!session.customer) return json({ ok: false, error: "no_customer", message: "This purchase has no billing customer to open." }, 404);
