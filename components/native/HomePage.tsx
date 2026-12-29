@@ -242,6 +242,30 @@ export default function HomePage() {
                         ))}
                       </div>
                     </>
+                  ) : section.id === "limits-troubleshooting" && "table" in section && section.table ? (
+                    <>
+                      <Body text={section.body} className="rp-prose" />
+                      <div className="ss-scroll">
+                        <table className="rp-table">
+                          <thead>
+                            <tr>
+                              {(section.table as { columns: string[] }).columns.map((col) => (
+                                <th key={col} scope="col">{col}</th>
+                              ))}
+                            </tr>
+                          </thead>
+                          <tbody>
+                            {(section.table as { rows: { cells: string[] }[] }).rows.map((row, ri) => (
+                              <tr key={ri}>
+                                {row.cells.map((cell, ci) =>
+                                  ci === 0 ? <th key={ci} scope="row">{cell}</th> : <td key={ci}><ProseCell text={cell} /></td>,
+                                )}
+                              </tr>
+                            ))}
+                          </tbody>
+                        </table>
+                      </div>
+                    </>
                   ) : section.id === "example" ? (
                     <>
                       <Body text={section.body} className="rp-prose" />

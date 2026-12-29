@@ -67,6 +67,12 @@ export default function CharacterNameExample() {
         </button>
       </div>
 
+      <p className="rp-verified" data-example-verified={verified ? "yes" : "no"}>
+        {verified
+          ? `Checked output: running seed “${effectiveSeed}” twice produced the identical four names ${editedNames.join(", ")}. Compared with reference seed “${REFERENCE_SEED}” (${referenceNames.join(", ")}), ${differenceCount} of ${EXAMPLE_SIZE} names differ.`
+          : "The two runs did not match. Press Run example to check again."}
+      </p>
+
       <div className="rp-table-wrap ss-scroll">
         <table className="rp-table">
           <caption>
@@ -92,12 +98,6 @@ export default function CharacterNameExample() {
           </tbody>
         </table>
       </div>
-
-      <p className="rp-verified" data-example-verified={verified ? "yes" : "no"}>
-        {verified
-          ? `Checked output: running seed “${effectiveSeed}” twice produced the identical four names ${editedNames.join(", ")}. Compared with reference seed “${REFERENCE_SEED}” (${referenceNames.join(", ")}), ${differenceCount} of ${EXAMPLE_SIZE} names differ.`
-          : "The two runs did not match. Press Run example to check again."}
-      </p>
 
       <div className="rp-cng-example-notes">
         <h3>Limitations</h3>
