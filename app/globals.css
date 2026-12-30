@@ -53,7 +53,10 @@
    ========================================================================== */
 
 :root {
-  --rp-measure: 726px;      /* one reading measure for prose and headings */
+  /* One reading measure for prose and headings, capped at 58ch (~82-85
+     rendered characters in Karla, whose "0" glyph is wider than its average
+     letter) so a line never runs past the eye's comfortable 45-90 band. */
+  --rp-measure: min(600px, 58ch);
   --rp-measure-lead: 880px; /* wider measure for hero/page leads */
 }
 
@@ -467,6 +470,9 @@
 }
 /* The plan body is one sentence per line with room between the lines, so a
    stack of 7 long items reads as a scannable list, not a wall. */
+.rp-sentences {
+  max-width: var(--rp-measure);
+}
 .rp-plan-card .rp-sentences {
   list-style: none;
   margin: 0;
@@ -696,7 +702,8 @@ li {
 .rp-prose p {
   margin: 0 0 12px;
 }
-.rp-lede {
+.rp-lede,
+.rp-hero-lede {
   font-size: 17px;
   max-width: var(--rp-measure-lead);
   margin-inline: auto;
@@ -908,10 +915,12 @@ li {
   flex-wrap: wrap;
   gap: 10px 20px;
   align-items: baseline;
+  max-width: 70ch;
 }
 .site-footer-note p {
   margin: 0;
   flex: 1 1 340px;
+  max-width: 70ch;
 }
 
 /* ---------- inner pages ---------- */
@@ -1063,10 +1072,10 @@ li {
 .rp-hero-hint {
   font-size: 15px;
   color: var(--rp-muted, #5b5f6b);
-  max-width: var(--rp-measure);
+  max-width: var(--rp-measure-lead);
   margin: 10px auto 24px;
   text-align: center;
-  text-wrap: pretty;
+  text-wrap: balance;
 }
 
 /* ---------- Character Name Generator (dedicated tool) ---------- */
@@ -1241,6 +1250,7 @@ li {
 }
 .rp-verified {
   margin: 0;
+  max-width: var(--rp-measure);
   font-size: 14px;
   color: var(--accent-deep);
   background: var(--surface-alt);
