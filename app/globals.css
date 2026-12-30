@@ -52,6 +52,11 @@
    and footer.
    ========================================================================== */
 
+:root {
+  --rp-measure: 726px;      /* one reading measure for prose and headings */
+  --rp-measure-lead: 880px; /* wider measure for hero/page leads */
+}
+
 .site-shell {
   --rp-edge: 1180px;
   color: var(--text);
@@ -610,7 +615,7 @@ details.rp-json {
 
 details.rp-json-fold {
   margin-top: 14px;
-  max-width: 62ch;
+  max-width: var(--rp-measure);
 }
 details.rp-json-fold summary {
   cursor: pointer;
@@ -656,7 +661,7 @@ details.rp-json-fold > .rp-json-block {
   margin: 18px 0 6px;
 }
 .rp-prose {
-  max-width: 62ch;
+  max-width: var(--rp-measure);
 }
 /* Titles break between phrases, reading text keeps its last line from
    orphaning (post-launch reading-rhythm findings, shared rule). */
@@ -678,7 +683,7 @@ li {
    measure, framed like the tool's own surfaces. */
 .rp-media-figure {
   margin: 4px 0 22px;
-  max-width: 62ch;
+  max-width: var(--rp-measure);
 }
 .rp-media-figure img {
   display: block;
@@ -693,10 +698,10 @@ li {
 }
 .rp-lede {
   font-size: 17px;
-  max-width: 62ch;
+  max-width: var(--rp-measure-lead);
   margin-inline: auto;
   text-align: center;
-  text-wrap: pretty;
+  text-wrap: balance;
 }
 .rp-hero-links {
   display: flex;
@@ -773,7 +778,7 @@ li {
   list-style: none;
   margin: 0 0 14px;
   padding: 0;
-  max-width: 62ch;
+  max-width: var(--rp-measure);
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: 0.55em;
@@ -812,7 +817,7 @@ li {
 .rp-faq {
   display: grid;
   gap: 10px;
-  max-width: 72ch;
+  max-width: var(--rp-measure);
 }
 .rp-faq-item {
   border: 1.5px solid var(--line);
@@ -847,7 +852,7 @@ li {
 }
 .rp-closing p {
   color: #e8eaf2;
-  max-width: 58ch;
+  max-width: var(--rp-measure);
   margin: 0 auto 20px;
 }
 .rp-closing .rp-btn-primary {
@@ -930,7 +935,7 @@ li {
   color: var(--rp-muted, #5b5f6b);
 }
 .prose-block {
-  max-width: 72ch;
+  max-width: var(--rp-measure);
 }
 .prose-block p {
   margin: 0 0 14px;
@@ -1058,7 +1063,7 @@ li {
 .rp-hero-hint {
   font-size: 15px;
   color: var(--rp-muted, #5b5f6b);
-  max-width: 62ch;
+  max-width: var(--rp-measure);
   margin: 10px auto 24px;
   text-align: center;
   text-wrap: pretty;
@@ -1067,7 +1072,7 @@ li {
 /* ---------- Character Name Generator (dedicated tool) ---------- */
 .rp-cng-controls { display:grid; grid-template-columns:minmax(140px,180px) minmax(220px,1fr); gap:14px 18px; align-items:end; }
 .rp-cng-actions { display:flex; flex-wrap:wrap; gap:10px; }
-.rp-cng-hint { max-width:80ch; margin-inline:auto; }
+.rp-cng-hint { max-width:var(--rp-measure); margin-inline:auto; }
 .rp-cng-results-head { display:flex; flex-wrap:wrap; gap:8px 14px; align-items:baseline; justify-content:space-between; margin:18px 0 8px; }
 .rp-cng-seed-line { margin:0; font-size:0.92rem; text-align:left; }
 .rp-cng-seed-line code { background:var(--panel, #f3f2ee); padding:2px 7px; border-radius:6px; }
@@ -1316,7 +1321,7 @@ li {
 .rp-section h2,
 .rp-subsection h3,
 .rp-subsection p {
-  max-width: 72ch;
+  max-width: var(--rp-measure);
   text-wrap: pretty;
 }
 .rp-section h2,
@@ -1336,20 +1341,20 @@ li {
 
 /* Name generator pages share a readable content column and clear tool spacing. */
 .rp-name-page > .rp-hero .rp-hero-title { margin-block:0 clamp(22px, 2.3vw, 34px); text-wrap:balance; }
-.rp-name-page > .rp-hero .rp-hero-lede { max-inline-size:68ch; margin:clamp(18px, 2vw, 28px) auto 0; text-wrap:pretty; }
+.rp-name-page > .rp-hero .rp-hero-lede { max-inline-size:var(--rp-measure-lead); margin:clamp(18px, 2vw, 28px) auto 0; text-wrap:balance; }
 .rp-name-page .rp-section > .rp-shell { max-inline-size:min(var(--rp-edge, 1200px), 60rem); margin-inline:auto; }
-.rp-name-page .rp-section h2 { margin:0 0 1rem; max-inline-size:72ch; line-height:1.22; text-wrap:balance; }
+.rp-name-page .rp-section h2 { margin:0 0 1rem; max-inline-size:var(--rp-measure); line-height:1.22; text-wrap:balance; }
 .rp-name-page .rp-section + .rp-section { padding-block-start:clamp(14px, 2vw, 26px); }
-.rp-name-page .rp-section > .rp-shell:has(> .rp-reading) { max-inline-size:72ch; }
-.rp-name-page .rp-reading { max-width:72ch; min-width:0; }
+.rp-name-page .rp-section > .rp-shell:has(> .rp-reading) { max-inline-size:var(--rp-measure); }
+.rp-name-page .rp-reading { max-width:var(--rp-measure); min-width:0; }
 .rp-name-page .rp-reading p { line-height:1.65; margin:0; max-width:none; text-wrap:pretty; }
 .rp-name-page .rp-reading p + p { margin-top:1em; }
 .rp-name-page .rp-section .rp-points { max-width:none; margin:0; gap:0; }
 .rp-name-page .rp-points > li { display:grid; grid-template-columns:minmax(0,1fr); align-items:baseline; gap:6px; padding:1.1rem 0; border:0; border-top:1px solid var(--line); background:transparent; border-radius:0; }
 .rp-name-page .rp-points > li > strong { line-height:1.4; margin:0; }
-.rp-name-page .rp-points > li > p { max-inline-size:70ch; margin:0; line-height:1.6; }
+.rp-name-page .rp-points > li > p { max-inline-size:var(--rp-measure); margin:0; line-height:1.6; }
 .rp-name-page .rp-points > li:last-child { padding-bottom:0; }
-.rp-name-page .rp-faq { max-width:72ch; }
+.rp-name-page .rp-faq { max-width:var(--rp-measure); }
 .rp-name-page [data-tool="username-generator"] .rp-tool-panel { max-inline-size:60rem; text-align:left; }
 .rp-name-page [data-tool="username-generator"] :is(.rp-tool-grid,.rp-card,.rp-tool-cards,.rp-field,.rp-tool-controls) { min-width:0; }
 .rp-name-page [data-tool="username-generator"] .rp-tool-controls { display:grid; grid-template-columns:minmax(0,1fr); gap:16px; align-items:start; }
