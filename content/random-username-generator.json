@@ -80,6 +80,29 @@
       "body": "A generator gives you candidates; choosing is still your job. A few honest principles hold across creative, writing and development work, and none of them depend on made-up platform rules. Prefer readable over clever: a handle you can read at a glance in a list of contributors or a cast of NPCs beats one that needs a second look. Prefer pronounceable: if you cannot say it to a player across a table or a teammate on a call, you will end up renaming it later anyway. Prefer easy to type: short, familiar words separated by a single clean hyphen survive being typed on a phone keyboard far better than strings stuffed with underscores, doubled letters and lookalike digits. Prefer memorable over meaningful-in-your-head: a word-plus-number pair like harbor-77 gives your memory two hooks — an image and a small number — instead of asking you to remember an arbitrary spelling. And prefer consistent: once you find a handle that fits a pen name, a studio persona or a test persona you reuse, write down its seed and theme next to it. The seed pair is what lets you return to the same handle for a fresh project without trusting your notes to spelling. One caution: consistency across accounts is a choice, not a safety shield, so think before reusing a personal handle in places where you would rather keep contexts separate. The generator also does not check availability on any service, so treat the last step — confirming the name is free where you want to use it — as yours."
     },
     {
+      "id": "single-vs-batch",
+      "title": "One reproducible handle or a batch of candidates?",
+      "body": "Not every naming session needs the same kind of tool, and the right choice depends on whether you are recording one decision or still exploring a field of options. When you know roughly what you want, a single seed-reproducible handle is usually the cleaner fit: you type a seed, choose a theme, and get one answer back. Once a handle clicks, note the seed and theme together and you can regenerate the exact string later, with no saved history or account required. That suits handing one alias to one character, keeping a stable test persona you will recreate months from now, or recording a pen name in project notes. A batch candidate tool serves an earlier moment, before you commit to a direction. On bestrandoms.com, for example, the username generator lists 48 results per run and adds keyword-combining and length filters, which suits skimming for a sound or keyword pairing you like. This page intentionally takes the narrower path: it returns one handle per seed-plus-theme pair and asks you to step seeds when you want another option, trading a wide grid for a result you can reproduce on demand. Format and collision odds matter either way. This engine always outputs a lowercase word, a single hyphen and a two-digit number from 10 to 99, so handles are about 5-15 characters. That shape does not fit platforms that disallow hyphens or require shorter or longer handles, so check each site's rules. Finally, each theme combines just 24 words with 90 numeric tails, making duplicates across runs or users possible rather than rare.",
+      "items": [
+        {
+          "title": "When one reproducible handle wins",
+          "body": "Pick this page when one alias belongs to one character or test persona and you want to note seed plus theme and regenerate that exact handle later. Write both values down together, because neither the seed nor the theme alone is enough to bring the string back."
+        },
+        {
+          "title": "When a batch list helps you choose",
+          "body": "If you are still comparing sounds, a batch view saves time: bestrandoms.com shows 48 results per run with keyword-combining and length filters, while this tool asks you to step seeds one by one until a single handle earns your commitment."
+        },
+        {
+          "title": "Check length and hyphen rules",
+          "body": "The fixed lowercase word + hyphen + number pattern produces handles about 5-15 characters long. Platforms that ban hyphens, cap names shorter or demand longer handles will reject that shape, so read the target service's naming rules before you settle on one."
+        },
+        {
+          "title": "Plan for collisions and availability checks",
+          "body": "With only 24 words and 90 tails per theme, each theme has 2,160 combinations, so two visitors can draw the same handle. Always search and check registration on the target service before adopting one, and nudge the seed if two characters collide."
+        }
+      ]
+    },
+    {
       "id": "when-a-handle-is-not-enough",
       "title": "When a handle is not enough",
       "body": "Sometimes all a scene, a mock-up or a login needs is a handle, and stopping here is the right call. But a username is only the label on the box. If you are sketching someone who has to live inside a story or a screen, a handle will not tell you what they do for a living or what they care about, and it will not give you a face for a layout. For that, the [home page](/) runs the full person generator: complete profile cards paired with original illustrated avatars, reproducible by seed, so the whole person comes back when you type the seed back in — and your handle seed notes can sit alongside that profile seed in your story bible. If you want something closer to a written role than a profile card, the [Random Character Generator](/random-character-generator/) builds complete fictional character profiles for fiction and tabletop work. Neither of those pages is a requirement for using this one; they are simply where the job continues when the job grows."
@@ -114,6 +137,10 @@
     {
       "question": "Are my seeds and generated handles uploaded anywhere?",
       "answer": "No. Seeded generation and one-click copy both happen on your device inside the browser. Nothing you type into the seed field is sent to a server to be processed."
+    },
+    {
+      "question": "Can the same handle come up for two different people?",
+      "answer": "Yes. Each theme draws from only 24 words and 90 two-digit numeric tails (10 to 99), so there are just 2,160 possible combinations per theme. Two different people using the same theme can land on the exact same handle, and you can hit the same pair yourself across runs. Always search and check registration or availability on the target service before adopting a handle, and if you are assigning handles to two characters, nudge the seed until their strings differ."
     }
   ]
 }
