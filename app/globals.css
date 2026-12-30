@@ -669,6 +669,15 @@ details.rp-json-fold > .rp-json-block {
 .rp-prose {
   max-width: var(--rp-measure);
 }
+/* Prose blocks (a shell wrapping headings and body text, used on the contact
+   and pricing pages) keep reading text at the shared measure, so a line never
+   runs past the eye's comfortable band on a wide screen (post-launch 1440px
+   finding). Tables, grids and the FAQ inside them keep the full shell. */
+.rp-prose-block > p,
+.rp-prose-block > h2,
+.rp-prose-block > h3 {
+  max-width: var(--rp-measure);
+}
 /* Titles break between phrases, reading text keeps its last line from
    orphaning (post-launch reading-rhythm findings, shared rule). */
 h1,
