@@ -73,7 +73,7 @@ export default function CharacterNameExample() {
           : "The two runs did not match. Press Run example to check again."}
       </p>
 
-      <div className="rp-table-wrap ss-scroll">
+      <div className="rp-table-wrap ss-scroll" role="region" aria-label="Scrollable table" tabIndex={0}>
         <table className="rp-table">
           <caption>
             Real output from the generator: slot 1 to {EXAMPLE_SIZE}, four names per run

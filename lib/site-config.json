@@ -261,6 +261,17 @@
       "navLabel": "Compare",
       "lastModified": "2026-12-30",
       "canonical": "/compare/"
+    },
+    {
+      "path": "/character-profile-template/",
+      "contentKey": "character-profile-template",
+      "role": "guide",
+      "title": "Character Profile Template — Fillable, With a Filled Example",
+      "description": "A fillable character profile template for fiction writers: every field explained, a blank sheet to copy, and a worked example reproduced from the generator.",
+      "index": true,
+      "navLabel": "Character Profile Template",
+      "lastModified": "2026-12-31",
+      "canonical": "/character-profile-template/"
     }
   ],
   "nav": [
@@ -279,6 +290,10 @@
     {
       "label": "Compare",
       "href": "/compare/"
+    },
+    {
+      "label": "Character Profile Template",
+      "href": "/character-profile-template/"
     }
   ],
   "navGroups": [],
@@ -1200,6 +1215,10 @@
         {
           "label": "Compare",
           "href": "/compare/"
+        },
+        {
+          "label": "Character profile template",
+          "href": "/character-profile-template/"
         },
         {
           "label": "Pricing",

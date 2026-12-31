@@ -111,6 +111,7 @@
   color: var(--text);
   text-decoration: none;
   font-weight: 500;
+  white-space: nowrap;
 }
 .site-nav a:hover {
   background: var(--surface-alt);
@@ -874,6 +875,15 @@ li {
 .rp-closing .rp-btn-primary {
   background: var(--accent);
 }
+.rp-closing a:not(.rp-btn) {
+  color: #fff;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+[data-prose-link] {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
 .rp-closing-inner {
   text-align: center;
 }
@@ -989,11 +999,7 @@ li {
 }
 
 /* ---------- phone ---------- */
-@media (max-width: 860px) {
-  .rp-tool-grid,
-  .rp-cols {
-    grid-template-columns: 1fr;
-  }
+@media (max-width: 1280px) {
   /* The brand keeps its own row on small screens so no word of it is ever
      broken; the menu button and the sign-in control share the row below. */
   .site-header-inner {
@@ -1071,6 +1077,12 @@ li {
   }
   .site-menu-link:hover {
     background: var(--surface-alt);
+  }
+}
+@media (max-width: 860px) {
+  .rp-tool-grid,
+  .rp-cols {
+    grid-template-columns: 1fr;
   }
   .rp-row {
     grid-template-columns: 1fr;

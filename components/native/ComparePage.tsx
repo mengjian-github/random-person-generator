@@ -44,7 +44,7 @@ function PipeTable({ lines }: { lines: string[] }) {
   const header = splitRow(lines[0]);
   const bodyLines = lines.filter((line, index) => index > 0 && !/^\|[\s:|-]+\|$/.test(line));
   return (
-    <div className="rp-table-wrap ss-scroll">
+    <div className="rp-table-wrap ss-scroll" role="region" aria-label="Scrollable table" tabIndex={0}>
       <table className="rp-table">
         <thead>
           <tr>
@@ -160,6 +160,11 @@ export default function ComparePage({ content }: { content: PageContent }) {
               <p className="rp-closing-entry">
                 Ready to see the checked card yourself?{" "}
                 <a href="/#tool">Open the generator with seed harbour-14</a>.
+              </p>
+              <p className="rp-closing-entry">
+                Writing a character by hand? The{" "}
+                <a href="/character-profile-template/">character profile template</a> gives the
+                blank sheet to copy and the harbour-14 card filled in.
               </p>
               <p className="rp-closing-entry">
                 Keep comparing on the tool pages: try the{" "}

@@ -172,7 +172,7 @@ export default function PricingPage() {
                   <Body text={section.body} />
                   {table ? (
                     <>
-                      <div className="ss-scroll">
+                      <div className="ss-scroll" role="region" aria-label="Scrollable table" tabIndex={0}>
                         <table className="rp-table">
                           {table.caption ? <caption className="rp-table-caption">{table.caption}</caption> : null}
                           <thead>
@@ -225,7 +225,7 @@ export default function PricingPage() {
                   {sample ? (
                     <div className="rp-grid-cards rp-example-grid">
                       <SampleCard profile={sample} />
-                      <div className="ss-scroll">
+                      <div className="ss-scroll" role="region" aria-label="Scrollable table" tabIndex={0}>
                         <table className="rp-table">
                           <caption className="rp-table-caption">
                             Batch preview from seed {SAMPLE_SEED} (first 3 of a paid batch)

@@ -23,7 +23,7 @@ type SectionTable = PageTable;
 
 function Table({ table }: { table: SectionTable }) {
   return (
-    <div className="rp-table-wrap ss-scroll">
+    <div className="rp-table-wrap ss-scroll" role="region" aria-label="Scrollable table" tabIndex={0}>
       <table className="rp-table">
         {table.caption ? <caption>{table.caption}</caption> : null}
         <thead>
@@ -133,6 +133,11 @@ export default function RandomCharacterPage({ content }: { content: PageContent 
                       Deciding between an illustrated avatar and a photo face tool?{" "}
                       <a href="/compare/">Random Person Generator vs Fake Face Generator</a> compares
                       what each one actually returns.
+                    </p>
+                    <p className="rp-closing-entry">
+                      Want the fields written out as a sheet to fill by hand? The{" "}
+                      <a href="/character-profile-template/">character profile template</a> gives a
+                      fillable blank page and a filled example.
                     </p>
                   </>
                 ) : null}

@@ -127,6 +127,14 @@ export default function RandomUsernamePage({ content }: { content: PageContent }
             </div>
           </section>
         ) : null}
+
+        <section className="rp-section rp-section-tight">
+          <div className="rp-shell">
+            <p className="rp-closing">
+              Building the whole character, not just the handle? The <a href="/character-profile-template/">character profile template</a> gives a fillable sheet and a filled example.
+            </p>
+          </div>
+        </section>
       </main>
       <SiteFooter />
     </>

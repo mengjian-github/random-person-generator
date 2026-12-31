@@ -8,7 +8,7 @@ type SectionTable = PageTable;
 
 function Table({ table }: { table: SectionTable }) {
   return (
-    <div className="rp-table-wrap ss-scroll">
+    <div className="rp-table-wrap ss-scroll" role="region" aria-label="Scrollable table" tabIndex={0}>
       <table className="rp-table">
         {table.caption ? <caption>{table.caption}</caption> : null}
         <thead>
@@ -118,6 +118,9 @@ export default function CharacterNamePage({ content }: { content: PageContent })
             </p>
             <p className="rp-closing">
               Need the full profile that goes with the name? <a href="/compare/">Random Person Generator vs Fake Face Generator</a> shows what a complete card adds.
+            </p>
+            <p className="rp-closing">
+              Want the fields written out as a sheet? The <a href="/character-profile-template/">character profile template</a> gives a fillable blank page and a filled example.
             </p>
           </div>
         </section>

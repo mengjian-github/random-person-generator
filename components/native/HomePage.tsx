@@ -164,7 +164,7 @@ export default function HomePage() {
                   ) : section.id === "exports" && "table" in section ? (
                     <>
                       <Body text={section.body} className="rp-prose" />
-                      <div className="ss-scroll">
+                      <div className="ss-scroll" role="region" aria-label="Scrollable table" tabIndex={0}>
                         <table className="rp-table">
                           <thead>
                             <tr>
@@ -194,7 +194,7 @@ export default function HomePage() {
                   ) : section.id === "differences" && section.table ? (
                     <>
                       <Body text={section.body} className="rp-prose" />
-                      <div className="ss-scroll">
+                      <div className="ss-scroll" role="region" aria-label="Scrollable table" tabIndex={0}>
                         <table className="rp-table">
                           <thead>
                             <tr>
@@ -245,7 +245,7 @@ export default function HomePage() {
                   ) : section.id === "limits-troubleshooting" && "table" in section && section.table ? (
                     <>
                       <Body text={section.body} className="rp-prose" />
-                      <div className="ss-scroll">
+                      <div className="ss-scroll" role="region" aria-label="Scrollable table" tabIndex={0}>
                         <table className="rp-table">
                           <thead>
                             <tr>

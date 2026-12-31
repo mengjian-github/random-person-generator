@@ -1,0 +1,180 @@
+{
+  "title": "Character Profile Template — Fillable, With a Filled Example",
+  "description": "A fillable character profile template for fiction writers: every field explained, a blank sheet to copy, and a worked example reproduced from the generator.",
+  "h1": "Character Profile Template: Fillable Sheet With a Worked Example",
+  "heroText": "A character profile template gives you the fields a fictional character needs in one place: name, age band, occupation, three interests, a short bio, an example.com email, an ID, a seed and an illustrated avatar. Below is the blank sheet to copy, then the harbour-14 card filled in at count 1 so you can see every line in use. The sheet is fillable in the plain-text sense: select it, paste it into your document and type over the blanks. To reproduce the worked example, open the generator and type harbour-14 into its Seed field.",
+  "ctas": [
+    {
+      "label": "Open the generator and type harbour-14",
+      "href": "/#tool",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "fields-and-purpose",
+      "title": "What a character profile template holds",
+      "body": "A character profile template works when every line has a job. The sheet below follows the order this site's generator returns, so you can compare a hand-filled profile with a generated card row by row. Read each field as a prompt: if the answer does not help the story, the mockup or the test data, leave it blank.",
+      "items": [
+        {
+          "title": "Name",
+          "body": "The label a reader or an export row uses to identify the character. It is the quickest field to recognise on a card, though not always the safest one to match by."
+        },
+        {
+          "title": "Age band",
+          "body": "A broad life stage, enough to steer voice and experience without fixing a birth date. Treat it as orientation, not as a calendar entry."
+        },
+        {
+          "title": "Occupation",
+          "body": "The daily work that gives the character a routine, a vocabulary and somewhere to be. It also gives a scene something practical to argue about."
+        },
+        {
+          "title": "Three interests",
+          "body": "Outside pursuits that show how unpaid time is spent and what the character notices. Three is enough to suggest texture without turning the sheet into a hobby list."
+        },
+        {
+          "title": "Short bio",
+          "body": "One sentence that connects work and interests so the card reads as a person, not a list. It is a starting line for your own prose, not a plot summary."
+        },
+        {
+          "title": "Example.com email",
+          "body": "A synthetic contact line on example.com, safe for mockups and exports without a real address. Keep it out of any place where a reader might mistake it for a live inbox."
+        },
+        {
+          "title": "ID",
+          "body": "The record's handle in exports and batches, used to match text rows to avatars and to check a regenerated card. It travels with the record rather than with the display order."
+        },
+        {
+          "title": "Seed",
+          "body": "The recipe text typed into the Seed field. The same seed returns the same card, which makes the line useful whenever a character needs to come back unchanged."
+        },
+        {
+          "title": "Illustrated avatar",
+          "body": "A code-drawn portrait that belongs to the same card and travels with it in exports. It is an illustration for a fictional profile, not a photograph of a real person."
+        }
+      ]
+    },
+    {
+      "id": "blank-template",
+      "title": "The blank fillable character profile template",
+      "body": "The block below is the blank fillable character profile template as plain selectable text. Copy the character sheet template into your own document and type over the underscores. It is fillable in that sense only: this page does not provide an interactive form or a PDF, and the blanks are there to make missing lines visible before you start. Leave a line empty rather than inventing a placeholder that looks like data.",
+      "items": [
+        {
+          "title": "Blank sheet to copy",
+          "body": "Name: ____________________\nAge band: ________________\nOccupation: ______________\nInterests: _______________, _______________, _______________\nShort bio: ________________________________________________\nEmail: ___________________@example.com\nID: ______________________\nSeed: ____________________\nAvatar: [illustrated avatar attached]"
+        }
+      ]
+    },
+    {
+      "id": "worked-example",
+      "title": "Worked example: harbour-14 filled into the same template",
+      "body": "The next block fills the same character profile template with the live generator's card for seed harbour-14 at count 1. These lines are the returned card, not a paraphrase, and at count 1 the card is position one of one. Use the field notes after the card to see where each value comes from and how to check a regenerated copy.",
+      "items": [
+        {
+          "title": "Filled card: harbour-14 at count 1",
+          "body": "Name: Delia Quinn\nAge band: late 20s\nOccupation: quarry surveyor\nInterests: mineral collections, woodblock printing, chess problems\nShort bio: Spends the working week as a quarry surveyor and the weekend woodblock printing, with mineral collections never far away.\nEmail: deliaquinn@example.com\nID: pcg-harbour-14-1\nSeed: harbour-14\nAvatar: illustrated portrait included as avatar_svg in the JSON export"
+        }
+      ]
+    },
+    {
+      "id": "field-notes",
+      "title": "Where each value comes from, and how to check it",
+      "body": "Use this character profile template as a checklist, not only a writing sheet. On screen, the seed and ID sit under the biography; in exports, they travel with the record. Each note below names where a value comes from and the quickest check for a mismatch. The notes follow the card's order, with one practical batch note at the end.",
+      "items": [
+        {
+          "title": "Name",
+          "body": "Source: the name line on the generated card and the name field in a JSON or CSV export. Check: read the name back from the export and compare it with the card. If a different person appears, inspect the seed before editing any other line."
+        },
+        {
+          "title": "Age band",
+          "body": "Source: the age band printed on the card. Check: compare the band with the exported record and treat it as a broad stage rather than a date. Do not convert it into a birth year unless your own story needs one, and if you do, mark that year as your addition."
+        },
+        {
+          "title": "Occupation",
+          "body": "Source: the occupation line on the card and the occupation field in the export. Check: confirm the phrase appears in the row you plan to use. If you edit the occupation in your document, keep the original export separate so a later regenerated card is not mistaken for your revised version."
+        },
+        {
+          "title": "Three interests",
+          "body": "Source: the three interests listed on the card. Check: count the items in the export and keep their order when you copy the card. A comma-separated line is easy to merge by accident; if you paste it into a table, make sure each interest still reads as a separate item."
+        },
+        {
+          "title": "Short bio",
+          "body": "Source: the one-sentence bio on the card and the bio field in JSON. Check: read the sentence against the occupation and interests to see that it connects them. If you rewrite it for your manuscript, label the rewrite as your own text and leave the original card unchanged."
+        },
+        {
+          "title": "Example.com email",
+          "body": "Source: the example.com contact line on the card. Check: keep the local part exactly as generated and use the address only as synthetic contact data. A real address should not be substituted in mockups or test rows, and an edited address should stay out of the original export."
+        },
+        {
+          "title": "Seed",
+          "body": "Source: the text you typed into the Seed field. Check: compare the seed line on the card with your entry; if they differ, correct the field and generate again. Copy the seed rather than retyping it from memory."
+        },
+        {
+          "title": "ID",
+          "body": "Source: the ID line under the biography and the same value in CSV or JSON. Check: after regenerating, compare the ID first; a matching name with a different ID is a different record. If the ID matches, move on to the seed and the other fields."
+        },
+        {
+          "title": "Illustrated avatar",
+          "body": "Source: the portrait drawn for the same card. Check: open the JSON and look for avatar_svg; the portrait is stored with the record rather than in a separate file name you choose later. The image is an illustration made for the card, not a photo asset to clear."
+        },
+        {
+          "title": "Batch count and position",
+          "body": "Source: the count control and the row's position in the export. Check: set the count to the number of cards you need and confirm the position before copying. In a green-a-37 run with a count of two, the CSV and JSON held Anders Kovac first and Delia Kirby second, while the PNG download contained only the first portrait; use the ID to match a drawing to its row."
+        }
+      ]
+    },
+    {
+      "id": "writer-fields",
+      "title": "Filling the three fields the generator does not supply",
+      "body": "The generator returns the card lines above, but it does not supply a motivation, a secret or a next decision. Those three belong to the writer, and they are where a character profile template starts turning a record into a story. The lines below continue the Delia Quinn sheet; they are the writer's own addition, not generator output, and they are not reproduced on the card. Use them as a model for your own three lines: one want, one thing withheld, one choice waiting.",
+      "items": [
+        {
+          "title": "Writer's addition to the Delia Quinn sheet",
+          "body": "Motivation (writer's addition): Delia wants the quarry's oldest survey marks re-measured before a new access road is cut, because she suspects the earlier survey missed a fault line.\nSecret (writer's addition): She has kept a private notebook of readings that contradict her employer's published map and has not shown it to anyone.\nNext decision (writer's addition): At the next site meeting she must decide whether to table the notebook or ask for another week of measurements before the road plan is approved."
+        },
+        {
+          "title": "How to shape your own three lines",
+          "body": "Give the motivation a deadline so it can drive a scene. Make the secret something the character could lose by telling, not a fact the reader already knows. Put the next decision at the edge of the next scene or session, with two options the character could defend. Add these lines below the bio in your own copy; keep the generator's original card separate if you need it for comparison."
+        },
+        {
+          "title": "Prompts to copy into your document",
+          "body": "Motivation: ____________________\nSecret: ____________________\nNext decision: ____________________"
+        }
+      ]
+    },
+    {
+      "id": "troubleshooting",
+      "title": "Troubleshooting a regenerated card that does not match",
+      "body": "If a regenerated card does not match the one you saved, the most common cause is a tiny difference in the seed or a batch position you did not intend. Check the sheet in this order before you edit anything. The goal is to reproduce the same record, not to rebuild it by hand.",
+      "items": [
+        {
+          "title": "Trim leading and trailing spaces",
+          "body": "Delete any spaces before or after the seed text in the Seed field. A trailing space makes the entry a different string even though it looks identical on screen. Copy the seed from the card or export when you can, and trim only the outside whitespace, not spaces inside a hyphenated seed."
+        },
+        {
+          "title": "Keep capitalisation, digits and hyphens",
+          "body": "Leave the seed exactly as it was written: capitals, lowercase letters, digits and hyphens all count. In a test on this site, changing the first letter of harbour-14 to an uppercase H returned Sofia Nwosu instead of Delia Quinn. If your card changes after a retype, compare the seed character by character before changing any other setting."
+        },
+        {
+          "title": "Confirm the count and the position",
+          "body": "If the card came from a batch, check that the count control is set to the same number as the original run and that you are reading the same row position. A regenerated card with a different count will not sit in the same place. Read the position from the export row, not from the order in which cards appeared on screen."
+        },
+        {
+          "title": "Unlock or reset before Generate another",
+          "body": "If a field was locked before you clicked Generate another, unlock it or reset the lock before regenerating. A locked field stays as it is by design, so the new card can look partly unchanged. For a fully fresh card, release every lock; for a controlled change, lock only the lines you want to keep."
+        }
+      ]
+    },
+    {
+      "id": "next-steps",
+      "title": "Next steps",
+      "body": "When the sheet is full, move from template to working character. The full fictional character profiles at [the random character generator](/random-character-generator/) give you a generated card with its illustrated avatar, seed and ID to compare against your draft. The [home tool](/) is where you reproduce the harbour-14 example or start a different card. If you need a batch of names for a crowd scene, use [batch names](/character-name-generator/); if your project needs social handles rather than people, try [handles](/random-username-generator/). For a side-by-side look at what this kind of card does and does not replace, read [the comparison](/compare/)."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I use only part of the sheet?",
+      "answer": "Yes. The blank block is a writing aid, not a form with required fields. Keep the lines your project needs and leave the rest empty; an avatar or an ID matters only when you plan to compare the sheet with an exported card."
+    }
+  ]
+}

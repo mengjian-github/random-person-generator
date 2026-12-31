@@ -1,0 +1,146 @@
+import type { ReactNode } from "react";
+import type { PageContent } from "@/lib/content";
+import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
+
+type Section = PageContent["sections"][number];
+type TitledSection = Extract<Section, { title: string }>;
+
+const KNOWN_ROUTE =
+  /\/(?:random-character-generator|character-name-generator|random-username-generator|compare|pricing|character-profile-template)\//;
+const ROUTE_SPLIT =
+  /(\/(?:random-character-generator|character-name-generator|random-username-generator|compare|pricing|character-profile-template)\/)/g;
+
+function renderCopy(value: string, prefix = "c"): ReactNode[] {
+  const text = String(value ?? "");
+  const chunks = text.split(/(\*\*[^*]+\*\*|`[^`]+`|\[[^\]]+\]\([^)\s]+\))/g);
+  return chunks.flatMap((chunk, index): ReactNode[] => {
+    const key = `${prefix}-${index}`;
+    const bold = /^\*\*([^*]+)\*\*$/.exec(chunk);
+    if (bold) return [<strong key={key}>{bold[1]}</strong>];
+    const code = /^`([^`]+)`$/.exec(chunk);
+    if (code) return [<code key={key}>{code[1]}</code>];
+    const link = /^\[([^\]]+)\]\(([^)\s]+)\)$/.exec(chunk);
+    if (link) {
+      const label = link[1];
+      const href = link[2];
+      if (href.startsWith("https://")) {
+        return [<a key={key} href={href} data-prose-link="" rel="nofollow noopener" target="_blank">{label}</a>];
+      }
+      return [<a key={key} href={href} data-prose-link="">{label}</a>];
+    }
+    return chunk.split(ROUTE_SPLIT).map((part, partIndex) =>
+      KNOWN_ROUTE.test(part) && part.startsWith("/") && part.endsWith("/") ? (
+        <a key={`${key}-${partIndex}`} href={part} data-prose-link="">{part}</a>
+      ) : (
+        part
+      ),
+    );
+  });
+}
+
+function Body({ text }: { text: string }) {
+  const blocks = String(text ?? "")
+    .split(/\n\n+/)
+    .map((block) => block.trim())
+    .filter(Boolean);
+  return (
+    <>
+      {blocks.map((block, index) => {
+        const lines = block.split("\n").map((line) => line.trim()).filter(Boolean);
+        if (lines.length >= 2) {
+          return (
+            <p key={index}>
+              {lines.map((line, lineIndex) => (
+                <span key={lineIndex}>
+                  {lineIndex > 0 ? <br /> : null}
+                  {renderCopy(line, `blk-${index}-l${lineIndex}`)}
+                </span>
+              ))}
+            </p>
+          );
+        }
+        return <p key={index}>{renderCopy(block, `blk-${index}`)}</p>;
+      })}
+    </>
+  );
+}
+
+export default function CharacterProfilePage({ content }: { content: PageContent }) {
+  const sections = content.sections.filter((s): s is TitledSection => "title" in s);
+  const faq = content.faq ?? [];
+  const ctas = content.ctas ?? [];
+  let altIndex = 0;
+
+  return (
+    <>
+      <SiteHeader route="/character-profile-template/" />
+      <main id="main">
+        <section className="rp-hero rp-section-tight">
+          <div className="rp-shell">
+            <h1 className="rp-hero-title">{renderCopy(content.h1, "h1")}</h1>
+            {content.heroText ? <p className="rp-hero-lede">{renderCopy(content.heroText, "lede")}</p> : null}
+            {ctas.length > 0 ? (
+              <div className="rp-hero-links">
+                {ctas.map((cta) => (
+                  <a
+                    key={cta.href}
+                    className={cta.primary ? "ss-primary rp-cta" : "rp-cta-link"}
+                    href={cta.href}
+                  >
+                    {cta.label}
+                  </a>
+                ))}
+              </div>
+            ) : null}
+          </div>
+        </section>
+
+        {sections.map((section) => {
+          const className = altIndex % 2 === 1 ? "rp-section rp-section-alt" : "rp-section";
+          altIndex += 1;
+          return (
+            <section key={section.id} id={section.id} className={className}>
+              <div className="rp-shell">
+                <h2>{renderCopy(section.title, `${section.id}-h`)}</h2>
+                {section.body ? <Body text={section.body} /> : null}
+                {section.items && section.items.length > 0 ? (
+                  <ul className="rp-points">
+                    {section.items.map((item, itemIndex) => (
+                      <li key={item.title}>
+                        <strong>{renderCopy(item.title, `${section.id}-i${itemIndex}`)}</strong>
+                        <Body text={item.body} />
+                      </li>
+                    ))}
+                  </ul>
+                ) : null}
+              </div>
+            </section>
+          );
+        })}
+
+        {faq.length > 0 ? (
+          <section id="faq" className="rp-section">
+            <div className="rp-shell">
+              <h2>Questions people ask</h2>
+              <div className="rp-faq">
+                {faq.map((item) => (
+                  <details key={item.question} className="rp-faq-item" open>
+                    <summary>{item.question}</summary>
+                    <Body text={item.answer} />
+                  </details>
+                ))}
+              </div>
+              <p className="rp-closing-entry">
+                Fill the sheet in with the{" "}
+                <a href="/character-name-generator/">character name generator</a>{" "}
+                or generate a ready-made card with the{" "}
+                <a href="/random-character-generator/">random character generator</a>.
+              </p>
+            </div>
+          </section>
+        ) : null}
+      </main>
+      <SiteFooter />
+    </>
+  );
+}
