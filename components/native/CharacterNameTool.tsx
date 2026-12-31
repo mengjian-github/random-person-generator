@@ -51,10 +51,10 @@ export default function CharacterNameTool() {
 
   const plainList = useMemo(() => visible.map((slot) => slot.name).join("\n"), [visible]);
 
-  function runGenerate(nextSeedRaw?: string) {
+  function runGenerate() {
     setError("");
     setCopied(false);
-    const typed = (nextSeedRaw ?? seedInput).trim();
+    const typed = seedInput.trim();
     if (typed && typed !== activeSeed) {
       setActiveSeed(typed);
       setRound(0);
@@ -72,6 +72,15 @@ export default function CharacterNameTool() {
     const nextRound = round + 1;
     setRound(nextRound);
     setSlots((prev) => buildSlots(activeSeed, nextRound, prev));
+  }
+
+  function loadSample(seed: string) {
+    setError("");
+    setCopied(false);
+    setSeedInput(seed);
+    setActiveSeed(seed);
+    setRound(0);
+    setSlots((prev) => buildSlots(seed, 0, prev));
   }
 
   function toggleLock(index: number) {
@@ -184,12 +193,7 @@ export default function CharacterNameTool() {
               type="button"
               className="rp-sample-btn"
               data-tool-action="sample-seed"
-              onClick={() => {
-                setSeedInput("quay-27");
-                setActiveSeed("quay-27");
-                setRound(0);
-                setSlots((prev) => buildSlots("quay-27", 0, prev));
-              }}
+              onClick={() => loadSample("quay-27")}
             >
               Try seed quay-27
             </button>
@@ -198,7 +202,7 @@ export default function CharacterNameTool() {
         <p className="rp-hint rp-cng-hint">
           Type a seed to reproduce its list, or leave the seed blank and press Generate names for a fresh one.
           Pressing Generate names again with the same seed re-rolls every unlocked name.{" "}
-          <button type="button" className="rp-inline-btn" onClick={() => runGenerate("harbour-14")}>
+          <button type="button" className="rp-inline-btn" onClick={() => loadSample("harbour-14")}>
             Use sample seed harbour-14
           </button>
         </p>

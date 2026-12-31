@@ -2,7 +2,7 @@
   "title": "Character Name Generator — Original Names for Writers and Game Masters",
   "description": "Generate 1–10 original character names in your browser. Lock favourites, re-roll the rest, reproduce a list with its seed, export CSV/JSON.",
   "h1": "Character Name Generator",
-  "heroText": "Generate 1–10 original character names at a time. Lock the keepers, re-roll the rest, and bring a whole list back with its seed.",
+  "heroText": "Generate 1–10 character names. Lock your favourites, re-roll the rest and export your final cast as CSV or JSON.",
   "ctas": [
     {
       "label": "Generate names",
@@ -14,23 +14,23 @@
     {
       "id": "cast-list-batches",
       "title": "Build a cast list in batches without losing the keepers",
-      "body": "One name is a decision; ten names in front of you is a choice. The generator works in batches of 1 to 10 **original character names** at a time, so a writer naming a whole supporting cast or a game master filling out a town can compare candidates side by side instead of committing to the first name that appears.\n\nBatching also protects the work you have already done. Suppose you are three names into an **npc name list** — the harbourmaster, the ferry widow, the customs clerk — and the fourth slot still sounds wrong.\n\nSet the count to 1, press generate again, and only the empty slot rolls: the three keepers never leave the list, because anything you have locked or starred is pinned in place before the next press. That is the difference between a list you curate and a slot machine you keep re-spinning.",
+      "body": "One name is a decision; ten names in front of you is a choice. The generator works in batches of 1 to 10 **original character names** at a time, so a writer naming a whole supporting cast or a game master filling out a town can compare candidates side by side instead of committing to the first name that appears.\n\nBatching also protects the work you have already done. Suppose you are three names into an **npc name list** — the harbourmaster, the ferry widow, the customs clerk — and the fourth slot still sounds wrong.\n\nKeep four names on screen. Lock the three you like and press Generate names. With just the fourth slot open, you can audition a new customs clerk without changing the rest of the town. Reducing the count to one would show you the first slot, leaving the clerk out of view.",
       "items": [
         {
           "title": "Pick the batch size first",
           "body": "The count control takes any number from 1 to 10. Ten suits a first sweep of a whole village or crew; one or two suits filling a single gap in a scene you are writing right now."
         },
         {
-          "title": "Star the keepers as you read",
-          "body": "Each name carries a lock control. Locking a name pins it: the next batch fills only the unlocked slots around it, so a good name is never replaced by accident."
+          "title": "Lock the keepers as you read",
+          "body": "Use the Lock button beside a name to keep it in its position. Check for the Locked label before generating another batch. Click the same button again to put that character back in the running."
         },
         {
-          "title": "Re-roll one slot, not the list",
-          "body": "Every name also has its own re-roll control, so a batch of ten can lose the three names that clash and keep the seven that work — without regenerating anything else."
+          "title": "Replace one name in a full cast",
+          "body": "Scan the list for open slots. To change just one name in a group of ten, lock the other nine first. If you leave three slots open, Generate names will draw a candidate for each of those three positions."
         },
         {
-          "title": "Name the roles as you go",
-          "body": "Add a note next to a name while it is fresh — “innkeeper”, “rival duelist”, “mayor, secretly broke”. When the list is exported, the notes travel with the names, so the cast list stays readable weeks later."
+          "title": "Keep a separate role column",
+          "body": "Download CSV and add a role column in your spreadsheet. Write “innkeeper”, “rival duelist” or “mayor, secretly broke” beside each choice. Keep that edited sheet as your working copy. A fresh export from this page will contain only the four original fields."
         }
       ],
       "table": {
@@ -57,16 +57,16 @@
           },
           {
             "cells": [
-              "Fix one name",
-              "Re-roll",
-              "gives a different name for that slot only"
+              "Replace one name",
+              "Lock the others, then Generate names",
+              "draws another candidate for the open position"
             ]
           },
           {
             "cells": [
-              "Start over",
+              "Release the whole cast",
               "Unlock all",
-              "resets the batch to a blank slate"
+              "leaves the current names in place until the next draw"
             ]
           }
         ]
@@ -75,27 +75,27 @@
     {
       "id": "lock-and-track",
       "title": "Lock favourites, re-roll the rest, and keep track of who is who",
-      "body": "A cast list is a tracking problem as much as a naming problem. The tool treats each slot as its own small record: the name, its lock state, its note and the seed that produced it all stay attached to the slot, so “the harbourmaster” never silently becomes a different person after a re-roll.\n\nLocking is what turns a pile of suggestions into a cast list: the loop is set the count, generate, lock the keepers, re-roll the rest, and repeat until every slot holds a name you would put in print.",
+      "body": "Try this four-person cast for a scene at the quay. Set Names per batch to four, release any locks and choose Try seed quay-27. The first name is Delia Kovac. Below her are Mara Halvorsen, Sofia Brennan and Delia Brennan. You already have a decision to make. Do you want two Delias in a scene where a shouted first name is the only clue to who should catch a rope?\n\nKeep Delia Kovac as the harbourmaster. Lock her row and press Generate names once. The other three positions now read Ravi Marchetti, Anders Byrne and Hugo Quinn. Read the four names in order, then try the line “Delia, tell Hugo to wait for Ravi.” You can give each speaker a short, distinct cue before you write a single line of backstory.",
       "items": [
         {
           "title": "Locking is deliberate and visible",
           "body": "A locked name is marked in the list, and the counter above the tool shows how many slots are pinned, so you can see at a glance that 4 of 6 names are settled and only 2 are still open."
         },
         {
-          "title": "Unlock all starts a fresh cast",
-          "body": "Unlock all resets the batch to a blank slate when you want to start a fresh cast; it is one control at the end of the list, not a per-name decision you have to repeat ten times."
+          "title": "What happens when you unlock everyone",
+          "body": "Press Unlock all while those four names are visible. Delia is still the harbourmaster on screen and the list is still on round two. You have given the next draw permission to replace her. Export first if you want to compare this cast with the next one."
         },
         {
-          "title": "Re-rolling is just as scoped",
-          "body": "The per-name re-roll produces a different name for that slot only, drawn from the same engine — so if the style of the batch is right and one name is wrong, one press fixes one name."
+          "title": "Compare two versions of a scene",
+          "body": "Generate again with the same seed after clearing the locks. Round three starts with Iris Halvorsen. The other names are Oskar Alvarez, Wren Ferrari and Priya Rahman. Try reading your dialogue with Iris in charge. Keep the version that sounds clearest when an actor reads it at speed."
         },
         {
-          "title": "Whole-batch generate fills the rest",
-          "body": "The whole-batch generate, by contrast, fills every unlocked slot at once. Between those two controls, curating a list of ten is a handful of presses, not a restart."
+          "title": "Use the position to track a part",
+          "body": "If the third slot always belongs to the witness, note that in your script. You can change Anders to Wren without losing the purpose of the scene. When sorting a spreadsheet, sort the whole row so the position and your role column stay with the right name."
         },
         {
-          "title": "Notes survive re-rolls",
-          "body": "Notes survive re-rolls and travel with every copy and export, so the CSV you hand to your notes still says which name belongs to which role, and an npc name list built this way stays consistent across sessions because the locked names and their notes are the same data the seed can rebuild."
+          "title": "Keep a record of the handoff",
+          "body": "Copy list gives you one name per line for pasting into a script. Choose CSV for a spreadsheet or JSON for a record that includes the round. Neither file contains the jobs you assigned in your story. Send your annotated sheet as well when a collaborator needs those details."
         }
       ],
       "table": {
@@ -112,8 +112,8 @@
           },
           {
             "cells": [
-              "Re-roll one name",
-              "Produces a different name for that slot only, drawn from the same engine."
+              "Unlock a single name",
+              "Click its Locked button. That row can change the next time you generate."
             ]
           },
           {
@@ -125,13 +125,13 @@
           {
             "cells": [
               "Unlock all",
-              "Resets the batch to a blank slate — one control at the end of the list."
+              "Releases the pins without changing names or restarting the round."
             ]
           },
           {
             "cells": [
-              "Notes",
-              "Survive re-rolls and travel with every copy and export, alongside the seed that produced the slot."
+              "CSV download",
+              "Each row gives the position, name, locked status and active seed."
             ]
           }
         ]
@@ -139,20 +139,20 @@
     },
     {
       "id": "reproducible-seed",
-      "title": "Bring a whole name list back with its seed",
-      "body": "Every batch is produced by a **reproducible name seed** — a short code shown with the results. The engine is deterministic: the same seed with the same count always produces the same names, in the same order, on any device, with no account and no server round-trip. Type the seed back in (or paste it from your notes) and the exact list reappears.\n\nThat turns a name list into something you can store as text instead of a screenshot. Keep “quay-27 · 6 names” at the top of your story bible; six months later, paste the seed, set the count to 6, and the same six townsfolk are back.\n\nIt also makes the list shareable: give a co-writer or a fellow game master the seed and the count, and they reproduce your cast exactly — useful when two people are writing the same campaign or the same novel's shared chapters.\n\nTwo things to know about how seeds behave. First, a seed reproduces a *fresh* list: if slots are still locked from an earlier session, the pinned names stay pinned, so use Unlock all before reproducing a full batch from a stored seed. Second, the count matters as much as the seed — seed plus count is the full recipe, which is why both are shown together above the results.\n\nThat is what makes a reproducible name seed worth keeping: write it beside the batch it produced, and any lost list can be rebuilt exactly, on any device, without an account.",
+      "title": "How to recover a first draw and save a later cast",
+      "body": "A **reproducible name seed** helps you and a co-writer start with the same candidates. The first draw is the easy one to share. For the harbour scene, tell your co-writer to choose four names, clear any locks and try quay-27. Compare both the first name and the last one. Delia Kovac and Delia Brennan should bookend the list.\n\nA later cast can combine names from several rounds. Delia Kovac stayed because you locked her before the second draw. The seed alone cannot tell another writer which choice you protected. Keep a download of that cast alongside the scene. You can read the names directly from the file even if you forget which round each character joined.",
       "items": [
         {
-          "title": "Store the recipe, not the screenshot",
-          "body": "A seed plus a count is a few characters of text that rebuild the whole list. Paste both into your notes and the cast is never lost."
+          "title": "Return to round one",
+          "body": "Release the locks, switch to a different seed, then enter your original seed and press Generate names. Check the label above the list for round one. If you simply press Generate names again with the active seed, the counter advances."
         },
         {
-          "title": "Reproduce on any device",
-          "body": "Generation runs entirely in your browser. The same seed gives the same names on a phone, a tablet and a desktop — nothing is stored server-side."
+          "title": "Understand the round number",
+          "body": "The first round shown on screen is stored as round 0 in JSON. The harbourmaster example on round two is saved as round 1. Check the names and the locked flags together when you compare a download with a screenshot."
         },
         {
-          "title": "Share a cast with a collaborator",
-          "body": "Send the seed and count to a co-writer and they see the identical list, so notes like “the ferry widow” mean the same person to both of you."
+          "title": "Share a final cast",
+          "body": "Send the downloaded list with the draft and label both files with the same revision date. A reader can see immediately whether your scene still features Hugo Quinn or has moved on to Priya Rahman. The file gives them the actual spellings without a replay of your choices."
         }
       ],
       "table": {
@@ -163,14 +163,14 @@
         "rows": [
           {
             "cells": [
-              "The seed and the count",
-              "The exact list — same names, same order — on a phone, a tablet or a desktop, with nothing stored server-side."
+              "A different seed, then the original with no locks",
+              "The first draw for the original seed, up to the selected count."
             ]
           },
           {
             "cells": [
-              "A seed pasted from your notes",
-              "The full batch rebuilt as text instead of a screenshot."
+              "The same active seed and another press of Generate names",
+              "The next round for the open positions."
             ]
           },
           {
@@ -181,8 +181,8 @@
           },
           {
             "cells": [
-              "The seed and count, shared",
-              "Your co-writer reproduces the identical cast, so shared notes mean the same person to both of you."
+              "An empty seed field and a press of Generate names",
+              "A fresh seed appears. Save it with the count if you like the first draw."
             ]
           }
         ]
@@ -203,7 +203,7 @@
         },
         {
           "title": "Say each name out loud",
-          "body": "Dialogue is read at speaking speed. If a name is hard to say — a tongue-twister, an ambiguous stress — it will slow every line it appears in. Re-roll it; the engine produces alternatives in one press."
+          "body": "Dialogue is read at speaking speed. If a name is hard to say — a tongue-twister, an ambiguous stress — it will slow every line it appears in. Lock the other names before you draw an alternative."
         },
         {
           "title": "Check the pairings, not just the names",
@@ -218,29 +218,29 @@
     {
       "id": "next-steps",
       "title": "Need usernames or full profiles instead?",
-      "body": "A cast list is often the first half of a bigger job. When the name is for a player handle rather than a person, the [username generator](/random-username-generator/) builds screen-ready handles with the same lock, re-roll and seed controls, so the workflow you learned here carries over.\n\nWhen the name needs a person attached to it, the [random character generator](/random-character-generator/) expands any name into a full profile — age, occupation, interests, a short bio and an illustrated avatar — and exports the whole card as CSV, JSON or a PNG.\n\nBoth tools run in the browser on the same free, no-account terms as this one, so you can move from a name to a handle or a complete character without starting over."
+      "body": "For a player handle, try the [username generator](/random-username-generator/). Choose a theme and a numeric seed. For example, 77 with the Harbor theme gives harbor-77. Copy the handle you like and save the theme with the number. The username tool has its own controls and does not carry over your locked cast.\n\nFor a fuller character sketch, open the [random character generator](/random-character-generator/). It draws a separate profile with an occupation, interests, a short bio and an illustrated avatar. Keep your chosen name in your script and compare the generated details with the part you wrote. A ferry clerk might have just the hobby you need for a clue, even if you keep the name you chose here."
     }
   ],
   "faq": [
     {
       "question": "Are these names real people's names?",
-      "answer": "No. Every name is generated on the spot from name parts in your browser — they belong to no one, and you are free to use any of them in your fiction."
+      "answer": "The generator combines first and last names in your browser. A combination may also belong to a real person or an existing fictional character. Search a shortlisted name before you use it in a published story."
     },
     {
       "question": "How many names can I generate at once?",
-      "answer": "Between 1 and 10 in a single press. Lock or star the ones you want to keep and the next batch fills only the open slots around them."
+      "answer": "Choose between 1 and 10. Lock the names you like and press Generate names to draw other candidates for the open slots."
     },
     {
       "question": "Can I get the same list twice?",
-      "answer": "Yes. Enter the seed shown above the results, set the same count, and the generator reproduces that exact list — on any device, with no account."
+      "answer": "For a first draw, clear the locks, switch away from the active seed and then return to the seed and count you used. For a later round or a mix of locked names, save the final list as CSV or JSON."
     },
     {
       "question": "Do locked names survive a new batch?",
-      "answer": "They do. A locked or starred name is pinned to its slot; generating again rolls only the unlocked slots, and Unlock all is the one control that clears every pin."
+      "answer": "Yes. Generate names keeps each locked name in its slot. Click Locked to release one name or Unlock all to release the whole cast. The displayed names stay put until you generate again."
     },
     {
       "question": "Do I need an account?",
-      "answer": "No. The generator is free and needs no sign-up; nothing you generate leaves your device."
+      "answer": "You can generate, lock, copy and download names in your browser without signing up."
     }
   ],
   "schema": {

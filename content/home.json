@@ -3,7 +3,7 @@
   "description": "A random person generator with picture: name, age, job, interests, bio and an original illustrated avatar, reproducible by seed, free in your browser.",
   "h1": "Random Person Generator",
   "heroHint": "Press the button or type a seed — every card comes with an illustrated picture.",
-  "heroText": "This random person generator with picture runs entirely in your browser: no upload, no account, no wait. The card above was drawn by the same code you are about to press.",
+  "heroText": "Build a fictional profile with the random person generator. Type a seed to repeat the same card later. Use JSON to keep the illustration with the profile, CSV to open the details in a spreadsheet or Avatar PNG for a single portrait. With two people selected, the PNG shows the first card.",
   "ctas": [
     {
       "label": "See plans for batches",
@@ -15,7 +15,7 @@
     {
       "id": "answer",
       "title": "Random person generator with picture: the direct answer",
-      "body": "Press the button in the card above: one complete fictional person with an original illustrated avatar, reproducible by the seed printed under it.",
+      "body": "Choose one person, type green-a-37 in the Seed field and press Generate a person. You should see Anders Kovac, a tile setter in his late thirties. His interests include zoological illustration, grapefruit and mineral collections. His bio starts with his trade and ends with grapefruit. The picture is a drawing made for the card. Give this example a try before building a whole cast or a spreadsheet of test users.\n\nThe random person generator works from a seed, a short piece of text that determines which details go together. Think of the seed as a way to request the same result again. Keep the generated file as well if you need an exact record of a character for a project. A file captures the output you have today, even if a future version changes the available names or occupations.",
       "items": [
         {
           "title": "One card contains",
@@ -26,35 +26,31 @@
     {
       "id": "example",
       "title": "An editable worked example, checked against the generator",
-      "body": "The complete worked example sits directly below — no need to leave this page. It comes pre-filled with the seed harbour-14: change the seed and press Re-run to see the same person the main tool would give you for it. The example is checked live: it runs the same generator engine twice on the seed and confirms the two cards match. For a longer walkthrough, see the [random character generator guide](/random-character-generator/), and if you are weighing an illustrated avatar against a photo face, read the [character profile vs photo face comparison](/compare/)."
+      "body": "The example here has its own Seed field. It starts with harbour-14 and shows Delia Quinn, a quarry surveyor in her late twenties. Her interests include mineral collections, woodblock printing and chess problems. The bio mentions the quarry during the week and woodblock printing at the weekend. Read the short description beside the three interests. Which detail would help you recognise her in a scene?\n\nTry the same text in the random person generator at the top of the page. Leave the count at one, generate the card and read the ID beneath the biography. For this example it should be pcg-harbour-14-1. Open the JSON in the example area if you want to compare the field names with the card. Editing the example and pressing Re-run lets you try another character without typing over the seed in the main form.\n\nFor a longer exercise, see the [random character generator guide](/random-character-generator/). If your design calls for a headshot, check the [profile and portrait comparison](/compare/) before settling on the illustration."
     },
     {
       "id": "seed-repro",
       "title": "Reproduce the same person with a seed: step by step",
-      "body": "A seed is what makes the tool reproducible instead of just random: the seed text becomes one number, and that number alone decides the person.",
+      "body": "To find out which details the seed controls, change just the last number. In the random person generator, replace green-a-37 with green-a-38. The new card shows Mara Vance in her mid forties. She shares Anders's occupation and his interest in zoological illustration. Kayaking and hand-drawn maps take the place of grapefruit and mineral collections. A different seed can reuse a job, interest or first name.\n\nSwitch back to green-a-37. In our test, the downloaded JSON, CSV and PNG each matched their first download byte for byte. If a detail matters to you, save it before trying the next seed. The controls here let you choose a count and a seed. To keep an occupation while you invent a new name, make a copy of the exported record and edit that copy in your own notes.",
       "steps": [
         {
-          "title": "Generate until one fits",
-          "body": "Press the generate button until a character clicks — a name, a job and a bio you can write from."
+          "title": "Record the exact seed",
+          "body": "Keep the capitalisation, digits and hyphens. The seed appears beside the ID under the biography."
         },
         {
-          "title": "Read the seed under the card",
-          "body": "Every card prints its own seed, for example harbour-14, in the fine print under the bio."
+          "title": "Write down the count and position",
+          "body": "If you need the second person in a batch, record that position along with the seed. A count of one will only give you the first card."
         },
         {
-          "title": "Write it down",
-          "body": "Copy that seed into your notes, your design spec or your test fixture next to the character it belongs to."
-        },
-        {
-          "title": "Type it back later",
-          "body": "Enter the seed in the seed field and generate: the identical person returns, on any device, months later."
+          "title": "Check the ID after rebuilding",
+          "body": "Set the original count and generate again. Use the final number in the ID to locate the same row before comparing the name or picture."
         }
       ]
     },
     {
       "id": "exports",
       "title": "What the avatar export and the profile export contain",
-      "body": "The export row gives you copy JSON, download CSV, download JSON and download the avatar as PNG. The avatar download is a PNG rendered from the card's original code-drawn illustration — not a photo of a real person — and every export runs locally in your browser: nothing is uploaded.",
+      "body": "Choose two people and enter green-a-37. The random person generator returns Anders Kovac first and Delia Kirby second. Download CSV and open it with a spreadsheet application. You should have a header followed by two records. Look for pcg-green-a-37-1 and pcg-green-a-37-2 in the first column. The biography includes commas, so use the spreadsheet's CSV import option and let it handle quoted text. Splitting the file at every comma can move the email and seed into the wrong columns.\n\nNext, open the JSON download in a text editor. It contains an array with two objects. Each has a name, age band, occupation, a list of interests, a biography, an example email, a seed and an ID. There is also an avatar_svg field containing the drawing for that person. If you need a portrait for each row of a mock directory, the JSON gives you a way to keep each drawing paired with its own ID.\n\nChoose Avatar PNG while those same two cards are on screen. The download is one 512 by 512 image of Anders, the first person in the batch. The file name ends in the first card's ID. A second click gives you the same portrait. Save the JSON alongside the picture if the other character matters to your project.",
       "table": {
         "head": [
           "Export",
@@ -64,7 +60,7 @@
         "rows": [
           [
             "Copy JSON / download JSON",
-            "Name, age band, occupation, all three interests, bio, email, ID and seed",
+            "All profile fields and an avatar_svg drawing for each person",
             "Piping one character into a script, a wiki page or a test fixture"
           ],
           [
@@ -74,7 +70,7 @@
           ],
           [
             "Download avatar PNG",
-            "The illustrated portrait only, rendered from the card's own drawing",
+            "One 512 by 512 image of the first person in the batch",
             "A stand-in headshot in a mockup, slide or character sheet"
           ]
         ]
@@ -83,7 +79,7 @@
     {
       "id": "differences",
       "title": "Original illustrated avatars, photo faces and identity-data tools",
-      "body": "Three kinds of tools rank for this search, and they do different jobs. Pick the one you actually need.",
+      "body": "Decide which part of the finished layout you need to test. A picture alone can show whether a circular frame crops a portrait cleanly. A complete profile also tells you whether a long occupation wraps onto another line, whether three interests fit inside a card and whether the biography pushes a button off screen.\n\nFor example, try Anders and Mara in the same narrow sidebar. The job title stays the same, so changes in the height of the two cards are easier to trace to the other fields. If the text runs into the portrait, try moving the biography below the name and occupation. Check again with a longer job title before shortening your copy to fit one example.",
       "table": {
         "head": [
           "You need",
@@ -116,23 +112,23 @@
     {
       "id": "use-cases",
       "title": "Where a random person generator with picture fits — and where it does not",
-      "body": "The generator earns its keep wherever you need a believable placeholder person quickly. Just need names? The [character name generator](/character-name-generator/) rolls up to 10 at once.",
+      "body": "A useful way to work with the random person generator is to choose a question before you generate anything. A writer might need a reason for a character to visit a particular place. A designer might need to see how a list looks with two similar names. A developer might need a predictable row for an import test. Each task suggests a different detail to keep.",
       "items": [
         {
           "title": "Fictional characters for writers",
-          "body": "Generate until one clicks, lock the name, and write from the age, job and bio you already have."
+          "body": "Save a card and underline one ordinary detail. A quarry surveyor who spends weekends printing woodblocks might know two quite different groups of people. Write down which group recognises her in the next scene. The setting and the reason for the encounter are your additions. Keep them in your notes alongside the original biography."
         },
         {
           "title": "Non-player characters at the table",
-          "body": "Keep a few spare profiles; the seed brings the same innkeeper back next session."
+          "body": "Give the players one clue they can remember after a session. If two characters have the same trade, distinguish them with an object connected to an interest, such as a folded map or a mineral box. Record each character's ID beside your notes so the next session starts with the right person."
         },
         {
           "title": "Mock user data for designers",
-          "body": "Believable sample people instead of lorem ipsum, each with an occupation, interests and an avatar."
+          "body": "Place a real export in your mockup and view it at phone width. Check long words in the interests list, the spacing between the drawing and the name, and the position of the last line. Keep the seed and screenshot together so another designer can reproduce the layout."
         },
         {
           "title": "Test data for developers",
-          "body": "Rows with unique IDs and safe CSV quoting. Need a whole batch? The [paid plans](/pricing/) generate up to 50 or 100 cards per run."
+          "body": "Build a small import test with two rows. Verify that the CSV reader returns eight columns for each row, including a biography that contains commas. Check that interests appear in one field separated by semicolons. For a JSON import, check that they arrive as an array instead. Use IDs to compare the imported rows with the originals."
         },
         {
           "title": "Where it does not fit",
@@ -143,11 +139,11 @@
     {
       "id": "limits-troubleshooting",
       "title": "Limits and troubleshooting: when a result looks wrong",
-      "body": "The generator only makes fictional people: emails are example.com placeholders, avatars are original illustrations drawn in code, and the output is never for contacting or impersonating a real person. Repeats are governed by the seed — the same seed with the same locks returns the same card, and a changed or cleared lock changes the result.",
+      "body": "The random person generator creates fictional profiles with drawn portraits and example.com addresses. Keep them labelled as sample data when you share a layout or a spreadsheet. Avoid including a real client's details in a seed. The seed appears in the exported data and may also appear in file names.\n\nIf a result looks unfamiliar, check the case of the first letter. In our test, harbour-14 produced Delia Quinn and Harbour-14 produced Sofia Nwosu, a paralegal. Spaces before and after the lowercase seed made no difference. For a mismatched batch, compare the number at the end of the ID before trying a new seed.",
       "items": [
         {
           "title": "The same seed gives a different card",
-          "body": "Locked fields override the seed. Clear any locked fields first, then paste the exact seed — including its hyphens, in lowercase — and press generate."
+          "body": "Compare the capital letters, punctuation and row number with your saved JSON. Try one person first, then restore the original count."
         },
         {
           "title": "I need the same person again next week",
@@ -171,7 +167,7 @@
           {
             "cells": [
               "The same seed gives a different card",
-              "Locked fields override the seed — clear them, then paste the seed exactly, hyphens and lowercase."
+              "Compare the capital letters, punctuation and row number with your saved JSON. Try one person first, then restore the original count."
             ]
           },
           {
@@ -198,7 +194,7 @@
     {
       "id": "faq",
       "title": "Questions people ask",
-      "body": "Short answers to the things visitors ask before or after their first card."
+      "body": "Before sharing a profile, check that the seed, card and exported file belong together. You can return to the random person generator above to repeat the example with a different count."
     },
     {
       "id": "closing",

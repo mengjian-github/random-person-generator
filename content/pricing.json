@@ -142,32 +142,7 @@
       "id": "faq",
       "title": "Billing questions",
       "body": "The billing rules in one place; the refund policy page has the details.",
-      "items": [
-        {
-          "title": "Can I use the generator without paying?",
-          "body": "Yes. The generator on the home page is free with no sign-up: one complete profile card at a time, with CSV, JSON and avatar PNG downloads. Nothing about the card itself is cut down on the free tier."
-        },
-        {
-          "title": "What happens when I reach a limit?",
-          "body": "Generation continues free and the count resets at the start of the next month. A pack's cards never expire, and Pro or Studio simply renew until you cancel."
-        },
-        {
-          "title": "How do I cancel a subscription?",
-          "body": "Cancel any time from your account's billing portal, or write through the contact form. Cancelling stops the next charge, and you keep the plan until the end of the period you have already paid for — there is no partial-period refund. [Read the refund policy](/refund/)."
-        },
-        {
-          "title": "Do the packs expire?",
-          "body": "No. Starter Pack (40 cards) and Studio Pack (80 cards) are one-off purchases: the cards stay available on your account until you have used them, whenever that is. Packs are fully refundable within 14 days via the contact page — after that, case by case, or once spent."
-        },
-        {
-          "title": "Which payment methods do you take?",
-          "body": "The methods Stripe offers at checkout — card, Apple Pay, Google Pay and Link — and this site never sees your card details. Refunds go back to the original payment method through Stripe."
-        },
-        {
-          "title": "What if a purchase or download is broken?",
-          "body": "Tell us through the contact page. A broken purchase or download is the site's to fix or refund regardless of any window."
-        }
-      ]
+      "items": []
     },
     {
       "id": "trust",

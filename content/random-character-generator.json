@@ -2,7 +2,7 @@
   "title": "Random Character Generator — complete fictional profiles",
   "description": "Generate a random character in your browser: name, age, job, interests, bio and an original avatar. Reproduce with a seed; export CSV, JSON and PNG.",
   "h1": "Random Character Generator",
-  "heroText": "One press gives you a complete fictional character — appearance-style avatar, occupation, interests and a short bio — generated entirely in your browser.",
+  "heroText": "Use the random character generator to create a fictional adult with an illustrated avatar, occupation, three interests and a short biography. Save the profile as a starting point. The character's motive, secret and next decision are yours to write.",
   "heroHint": "Pick 1–10 profiles and press Generate.",
   "ctas": [
     {
@@ -15,11 +15,11 @@
     {
       "id": "what-a-profile-includes",
       "title": "What a complete character profile includes",
-      "body": "A random character profile generator earns its name by filling every slot a scene needs, not just the name. Each card this tool deals carries six parts, and each part answers a different question about the person:",
+      "body": "Read the card from the random character generator as a set of clues. Which detail would a stranger notice first? Which would a friend know? Keep the occupation and interests in view as you read the short bio. They give you something concrete to build a scene around.",
       "items": [
         {
           "title": "A name",
-          "body": "A first and last name drawn from a wide pool, so a whole cast of ten never repeats itself and no two cards in one batch collide."
+          "body": "Read the first and last name together. Use the ID when matching records across files, especially when two characters share a first name."
         },
         {
           "title": "An age band",
@@ -50,7 +50,7 @@
     {
       "id": "writers-and-gamemasters",
       "title": "How writers and game masters use complete character profiles",
-      "body": "A finished character is more than a name. A complete profile gives you everything you need to introduce a person in a scene and keep them consistent afterwards.\n\nThe occupation tells you how they speak and what they worry about, the interests give them something to care about on the page, the bio sketches their history in two sentences, and the illustrated avatar fixes their appearance so the tall, grey-templed harbour clerk in chapter two is the same person in chapter twelve.\n\nWriters use profiles for walk-on characters who would otherwise stay cardboard; game masters use them for the innkeeper the party interrogates five minutes into a session, and for a whole table of ready-made townsfolk prepared the night before.",
+      "body": "A random character generator can give you details that are easy to picture. Try green-a-37 and green-a-38, one person at a time. Anders Kovac and Mara Vance both work as tile setters. Each has an interest in zoological illustration. Anders also collects minerals, while Mara likes kayaking and hand-drawn maps. What could bring them to the same place after work?\n\nOne possible scene starts with a damaged mosaic at a riverside landing. Give Anders a reason to finish repairs before the next boat leaves. Give Mara a reason to keep the old tiles in place long enough to copy the pattern. Decide what each would risk by waiting. The landing, deadline and disagreement are writing prompts you add. They do not appear in the downloaded profiles.\n\nFor a tabletop session, write the two goals on separate cards. When the players ask about the damage, answer from the goal on the card in front of you. The shared occupation explains why both people are there. Their competing priorities give the players a choice.",
       "table": {
         "caption": "Which part of the card answers which scene need",
         "columns": [
@@ -88,7 +88,7 @@
     {
       "id": "worked-example",
       "title": "A worked character from seed to export",
-      "body": "The best way to see what the generator does is to follow one card end to end. This example was generated for real, with the tool above, from the seed **harbour-14** — nothing on this card was written by hand:"
+      "body": "Try the random character generator with one person and the seed harbour-14. The example below uses that seed. Look for Delia Quinn, then check the full ID to confirm you are looking at her first card."
     },
     {
       "id": "worked-example-steps",
@@ -108,10 +108,10 @@
         },
         {
           "title": "4 · Compare the JSON",
-          "body": "Press Copy JSON in the tool and compare it with the checked JSON output inside the example panel: every field matches, byte for byte."
+          "body": "Download JSON. Look for the record with the ID pcg-harbour-14-1 and compare the name, job and interests with the example. The file also carries the portrait drawing as avatar_svg."
         }
       ],
-      "body": "That is the whole contract of a reproducible random character generator: the seed printed on the card is the character. Keep it in your notes and the character is yours to recall indefinitely — type it in months later on a phone and the same person walks back out, avatar and all. To try it without typing anything by hand, use the editable seed box in the example panel above: change the seed, press Re-run, and watch a coherent stranger arrive."
+      "body": "The random character generator uses the same engine for the example and the main form. The two fields work separately. Try a different seed in the example box and press Re-run to see the profile change. Enter the same text in the main tool when you want to download that character. Keep a copy of the file with your project so that your notes refer to the version of the character you actually used."
     },
     {
       "id": "worked-example-verify",
@@ -119,11 +119,11 @@
       "items": [
         {
           "title": "Same seed, same everything",
-          "body": "The name, age band, occupation, interests, bio, email and the avatar's colours and expression are all functions of harbour-14, so any device, any browser and any date returns this identical card."
+          "body": "With the seed harbour-14 we found Delia Quinn, a quarry surveyor, on both desktop and phone. Repeating the test gave the same ID and the same interests. A saved copy of the JSON gives you a reference if a future edition changes the available profiles."
         },
         {
           "title": "What legitimately differs",
-          "body": "Nothing inside the card. The only thing that changes between runs is the filename the downloads suggest, which follows the card's ID, not its content."
+          "body": "With one person and the same seed, our suggested JSON file name stayed the same as well. Your browser may append a number if that name is already in your downloads folder. Compare the ID inside the file before using the number to identify a character."
         },
         {
           "title": "The one deliberate difference",
@@ -131,14 +131,14 @@
         },
         {
           "title": "If your card shows a different person",
-          "body": "The seed field is not exactly harbour-14 — a stray space before the h or a capital H produces a different, still-reproducible stranger. Clear the field and type the seed again."
+          "body": "Try the lowercase seed again. Harbour-14 with a capital H produced Sofia Nwosu. With a space at each end of the lowercase seed we still got Delia Quinn. Look for a letter change or a different row in your batch."
         }
       ]
     },
     {
       "id": "fiction-tabletop-mockups",
       "title": "Profiles for fiction, tabletop and mockups",
-      "body": "A complete card solves a different problem in each of the three places complete profiles get used. The common thread is that the character arrives finished — occupation, interests, bio and avatar together — so you spend your time writing the scene, not filling in the form.",
+      "body": "Decide what you will use from the random character generator before you make a batch. A novel might require one memorable habit. A game master needs a quick way to tell several people apart. A designer needs enough variation to stretch the layout.",
       "items": [
         {
           "title": "Fiction and serialised writing",
@@ -157,7 +157,7 @@
     {
       "id": "seeds",
       "title": "Reproduce a character with its seed",
-      "body": "Every character carries a seed — a short code printed on the card. Type the same seed into the seed field and the generator produces exactly the same character again, on any device, months later. Keep the seeds of characters you like in your notes and your cast stays reproducible; leave the field empty and every press deals a brand-new person.\n\nThe seed drives every field through the same deterministic path, which is what makes this a reproducible random character generator rather than a slot machine: nothing about a card is remembered on a server, because there is no server — the seed plus the code is the whole character, so your notes can live in a plain text file and outlive any account.\n\nTwo habits make seeds work well in practice. Name seeds after their job — harbour-14, innkeeper-03, table-seven — so your notes read back as a cast list. And when a seed gives a person who is almost right, do not edit the card by hand; change one character of the seed and a coherent stranger arrives, whose occupation, interests and avatar still agree with each other.",
+      "body": "Record the seed and position beside each name in your cast list. The random character generator can return several people in a single batch, and the same seed appears on every record in that batch. In the two-person example with green-a-37, the final 1 in the first ID refers to Anders Kovac. The final 2 belongs to Delia Kirby. If you generate only one person, you will see Anders. Select two to recover both records.\n\nA seed can help you remember a location or scene. The words in it do not specify the job you will get. For example, harbour-14 gave us a quarry surveyor. To make that person a harbour worker in your story, edit your notes and keep the export as a record of the starting point.",
       "table": {
         "caption": "What the seed field decides",
         "columns": [
@@ -185,8 +185,8 @@
           },
           {
             "cells": [
-              "Typo the seed (a space, a capital)",
-              "A different, still-reproducible person — re-read the field first"
+              "Capitalise the first letter of harbour-14",
+              "Harbour-14 produced Sofia Nwosu. Spaces at the ends of the lowercase seed were trimmed."
             ]
           }
         ]
@@ -198,14 +198,14 @@
         },
         {
           "title": "Seeds are case-sensitive",
-          "body": "Harbour-14 and harbour-14 are two different people, and so are harbour-14 and harbour-14 with a stray space. The tool never silently normalises what you type, because a reproducible random character generator has to treat every seed as exact. If a card surprises you, re-read the field before anything else."
+          "body": "The random character generator distinguishes uppercase and lowercase letters. Paste the seed from your saved record to avoid typing errors. The tool trims extra space at either end of the field."
         }
       ]
     },
     {
       "id": "exports",
       "title": "CSV, JSON and avatar export walkthrough",
-      "body": "Once a batch is on screen, the export row under the controls gives you four ways to take the characters with you. All of them run entirely on your device — nothing is uploaded, so exports work offline too. Here is what each one is for and what you get:",
+      "body": "After a run, use the export row in the random character generator to save your cast. For a batch of two, check that you can find both IDs in the data file. Choose an image only when you need a portrait on its own.",
       "items": [
         {
           "title": "Copy JSON",
@@ -224,15 +224,15 @@
           "body": "Renders the first card's illustrated avatar to a 512×512 PNG in your browser. Use it wherever a portrait is wanted on its own — a token, a placeholder headshot, a slide."
         },
         {
-          "title": "What the exports never include",
-          "body": "No tracking pixels, no hidden metadata, no account identifiers: the CSV, JSON and PNG carry exactly the fields shown on the cards, and the PNG is rendered fresh in your browser from the avatar's vector description. What you export is the whole file, and it is only yours."
+          "title": "Keep data and artwork together",
+          "body": "The PNG contains the illustrated portrait alone. The CSV holds the text fields. In the JSON each person has an avatar_svg drawing next to their own details. Save the JSON if you need to rebuild both portraits from a two-person cast."
         }
       ]
     },
     {
       "id": "limits",
       "title": "Limits, privacy and troubleshooting",
-      "body": "The tool is deliberately small, and its limits are part of the design. Knowing them up front saves a confusing afternoon:",
+      "body": "Several characters can share an occupation or an interest. When you try a new seed in the random character generator, look at the ID and name as well as the first detail that catches your eye.",
       "items": [
         {
           "title": "Batch size",
@@ -256,7 +256,7 @@
         },
         {
           "title": "If a card looks wrong",
-          "body": "Check the seed for typos first — one changed letter is a different person. If a bio reads oddly for its occupation, regenerate: the pools are large and the next seed is one press away."
+          "body": "Check for a capital letter or a different batch size. To try a new combination of traits, replace the seed or clear it before generating another card. Repeating a saved seed usually brings back the same result."
         },
         {
           "title": "Avatars are flat-vector portraits",
@@ -267,7 +267,7 @@
     {
       "id": "closing",
       "title": "Character names only or the full generator",
-      "body": "Sometimes a name is all a scene needs — and for that there is the [character name generator](/character-name-generator/), which deals names fast without the rest of the card. When you want the whole person, this full random character profile generator is the one to use: name, age, occupation, interests, bio and avatar in one seeded card. And if you only need one complete profile at a time, the [Random Person Generator on our home page](/) shares this engine, the same seeds and the same exports — free, without sign-up, entirely in your browser."
+      "body": "Use the [character name generator](/character-name-generator/) for a list of names. For one full character, the [Random Person Generator on our home page](/) shares the same seed system. In our test the JSON, CSV and PNG for green-a-37 matched across the two tools. Save your own additions to the story separately so you can tell where your writing began."
     }
   ],
   "faq": [

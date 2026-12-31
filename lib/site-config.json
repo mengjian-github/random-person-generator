@@ -42,7 +42,7 @@
       ],
       "copyContractRef": "copy:236ce79525888c6624bbdd45ab7c2219a4559ea4449739dfe0d618f03f85332f",
       "verdict": "not_applicable",
-      "lastModified": "2026-12-23"
+      "lastModified": "2026-12-30"
     },
     {
       "path": "/character-name-generator/",
@@ -56,7 +56,7 @@
       "routeArchetype": "tool",
       "indexPolicy": "index",
       "publicExposure": true,
-      "lastModified": "2026-12-24",
+      "lastModified": "2026-12-31",
       "coverageMode": "primary"
     },
     {
@@ -71,7 +71,7 @@
       "routeArchetype": "tool",
       "indexPolicy": "index",
       "publicExposure": true,
-      "lastModified": "2026-12-24"
+      "lastModified": "2026-12-30"
     },
     {
       "path": "/pricing/",
@@ -100,7 +100,7 @@
       ],
       "copyContractRef": "copy:c27c7dc0fdff8f1ccb2b408e54af4b9d07d59705cf261bafbf8cbfaef2898d96",
       "verdict": "not_applicable",
-      "lastModified": "2026-12-23"
+      "lastModified": "2026-12-30"
     },
     {
       "path": "/contact/",
@@ -259,7 +259,7 @@
       "description": "Random person card vs fake face: compare avatar style, profile fields, seeds and exports, with a verified harbour-14 example you can reproduce.",
       "index": true,
       "navLabel": "Compare",
-      "lastModified": "2026-12-28",
+      "lastModified": "2026-12-30",
       "canonical": "/compare/"
     }
   ],
@@ -1239,6 +1239,7 @@
     }
   ],
   "footerNote": "Profiles here are invented in your browser and are never real people; the site is independent of the generators it names.",
+  "attribution": false,
   "analyticsTags": {
     "ga4": "G-SBXQXEMF6V",
     "clarity": "zxkh38ou3k",

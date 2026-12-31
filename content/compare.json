@@ -2,10 +2,10 @@
   "title": "Random Person Generator vs Fake Face Generator: Which to Use",
   "description": "Random person card vs fake face: compare avatar style, profile fields, seeds and exports, with a verified harbour-14 example you can reproduce.",
   "h1": "Random Person Generator vs Fake Face Generator: Which One Do You Need?",
-  "heroText": "Choose by deliverable. If you need only a photorealistic face, use a fake face generator. If you need a reproducible fictional character profile with an illustrated avatar, use this random person generator with picture — the card, its avatar and its seed all come back together.",
+  "heroText": "The random person generator vs fake face generator choice starts with what you need to hand over. A picture can fill an empty frame. A fictional profile can fill the frame, the biography and a row in a spreadsheet. To follow the example, open the generator and type harbour-14 yourself. The link takes you to the form with an empty Seed field.",
   "ctas": [
     {
-      "label": "Open the generator with seed harbour-14",
+      "label": "Open the generator and enter harbour-14",
       "href": "/#tool",
       "primary": true
     }
@@ -14,7 +14,7 @@
     {
       "id": "verdict",
       "title": "The verdict: choose by deliverable",
-      "body": "These two tools are not substitutes; they produce different things. The rule above settles most visits. This random person generator is free to use with no account, produces 1–10 cards per batch, and offers Pro as a paid subscription for larger batches, custom field templates and ZIP packaging. A fake face generator is a face-image tool, not a character-profile tool.\n\nIf the face is the whole job, the fake face generator is the right category. If the character is the job — a profile you can keep, reproduce and export alongside an avatar — this generator is the right category.",
+      "body": "For a random person generator vs fake face generator comparison, sketch one finished screen. Draw a line around everything a single person needs to supply. If that line goes around a picture, test an image file at the size you intend to display. If it goes around a name, job, interests and a picture, ask how those details will stay together when you move from the design to a working prototype.\n\nWe tested the profile output on this site. The image-only option here describes a type of deliverable. Individual portrait services vary in what else they export, whether they can repeat an image and how you may use it. Check those details with the service you choose.",
       "items": [
         {
           "title": "Need a photorealistic face only",
@@ -29,15 +29,15 @@
     {
       "id": "four-axes",
       "title": "Four axes that decide it: avatar, profile, seed, exports",
-      "body": "Read these four lines for the deciding differences. The worked example below then shows them on a real card rather than in the abstract.",
+      "body": "Put two folders side by side for your random person generator vs fake face generator test. Save one exported profile in the first and an image you are allowed to use in the second. Look at what you can finish with each folder before creating any extra data.",
       "items": [
         {
           "title": "Avatar style: illustration versus photograph",
           "body": "This tool draws an original illustrated avatar in code from the same seed that produces the card. A fake face generator returns an AI-generated photorealistic face. The difference is not quality — it is kind: illustration versus photo. One is meant to sit beside a fictional biography; the other is meant to read as a portrait."
         },
         {
-          "title": "Profile fields: full fictional character versus the fake face gap",
-          "body": "This tool fills a fictional character profile: name, age band, occupation, interests and bio, plus safe synthetic contact fields. A fake face generator gives you the face and leaves those profile fields empty. That empty space is the fake face gap: you get an image of a person without the details that make the person usable in a story, spreadsheets or a mock dataset."
+          "title": "Profile fields",
+          "body": "Open the JSON and find the name, occupation, bio and avatar_svg fields. In an image-only folder you will need a source for each line of text. If your design already has approved copy, an extra biography may be unnecessary. If your job is to test an import, an image on its own cannot tell you whether a job title went into the correct column."
         },
         {
           "title": "Seed reproducibility: the whole card versus a new face",
@@ -52,19 +52,19 @@
     {
       "id": "worked-example",
       "title": "Hands-on proof: seed harbour-14, checked output",
-      "body": "Open the live generator at the top of the home page, paste `harbour-14` into the seed field and generate. The table below is the actual card returned for that seed; every field shown on the card is transcribed here.\n\n| Field | Checked value for seed `harbour-14` |\n|---|---|\n| Name | Mara Voss |\n| Age band | thirties |\n| Occupation | Harbourmaster |\n| Interests | Tide charts; brass-instrument repair; street-food stalls |\n| Bio | A harbourmaster who keeps a ledger of every boat that leaves and returns, and who can name a ship's cargo by the sound of its mooring chain. |\n| Seed | harbour-14 |\n| Email | mara.voss@example.com |\n| ID | RP-H14-7K2 |\n| Avatar | Illustrated avatar, code-drawn, downloaded as PNG |",
+      "body": "Use the home page example to check a real output. Choose one person and type harbour-14 into the Seed field. The button takes you to the generator, where you enter the seed manually. Choose Generate a person and read the ID under the biography before comparing the other fields.\n\n| Field | Checked value for seed harbour-14 |\n|---|---|\n| Name | Delia Quinn |\n| Age band | late 20s |\n| Occupation | quarry surveyor |\n| Interests | mineral collections, woodblock printing, chess problems |\n| Bio | Spends the working week as a quarry surveyor and the weekend woodblock printing, with mineral collections never far away. |\n| Seed | harbour-14 |\n| Email | deliaquinn@example.com |\n| ID | pcg-harbour-14-1 |\n| Avatar | Illustrated portrait included as avatar_svg in JSON |",
       "items": [
         {
-          "title": "How to reproduce it exactly",
-          "body": "Open the home-page generator, paste `harbour-14` exactly, and generate. If a previous session left fields locked, unlock all first: locked fields stay pinned and can make a fresh seed look partial. With no locks in place, the card should match the table row for row, including the illustrated avatar."
+          "title": "Read the fields back",
+          "body": "Open the downloaded JSON with a text editor and search for pcg-harbour-14-1. We found Delia Quinn on desktop and phone. Changing the first letter of the seed to an uppercase H returned Sofia Nwosu instead. Check the exact spelling if a different person appears."
         },
         {
-          "title": "What the exports contain",
-          "body": "The JSON export was opened and compared field for field with the table. The CSV export was opened and showed a header row plus one row for this card. The PNG avatar download opened as an image and matched the illustrated avatar shown with the card. All three checks agreed with the transcribed values."
+          "title": "Test a second row",
+          "body": "With green-a-37 and a count of two, the CSV and JSON both contained Anders Kovac and Delia Kirby in that order. The PNG download contained only the first portrait. In a contact list, use the ID to associate each drawing in the JSON with the right row. Matching by first name can confuse Delia Kirby with Delia Quinn."
         },
         {
-          "title": "How to edit the example without breaking it",
-          "body": "Lock the fields you want to keep and re-roll the rest, so a card can change occupation or interests while the name stays pinned. Change the seed and the whole card changes; set it back to `harbour-14` and this exact table returns. That is the whole reproducibility test — the seed is the recipe, and the table is the proof."
+          "title": "Keep an edited version",
+          "body": "If you want to keep a name but give a character a different occupation, save the JSON and edit a working copy. The generator has count and seed controls. Changing the seed can replace several fields at once. Keep your edited copy separate from the original so that a later run cannot be mistaken for your revision."
         }
       ]
     },
@@ -101,7 +101,7 @@
       "items": [
         {
           "title": "Novels and tabletop RPG",
-          "body": "You want a reproducible full character profile: the person, the bio and the illustrated avatar. For the complete character-card workflow, go to /random-character-generator/; if you only need to settle a name before locking the profile, use /character-name-generator/. Keep the seed beside the character so a chapter, a campaign or a later session can rebuild the same person."
+          "body": "A writer may want a name, a short history and an illustrated portrait together. Use /random-character-generator/ to build a character and give them a reason to enter a scene. For a list of names, use /character-name-generator/. Record the seed and the position of each character so you can look up the right person after a long gap between sessions."
         },
         {
           "title": "UI placeholders and test data",
@@ -120,7 +120,7 @@
       "items": [
         {
           "title": "The seed does not bring back the table",
-          "body": "Check locked fields first. Locked fields stay pinned across runs, so a full reproduction needs them cleared. Then paste `harbour-14` exactly — lowercase, with the hyphen — and generate once. If the seed field still holds an older value, the card will follow that value instead."
+          "body": "The link opens the form. Paste harbour-14 into the Seed field yourself, choose one person and generate. Check for the name Delia Quinn. An uppercase H changes the result. The tool trims spaces around the seed. If you were looking at a batch, check which row you selected."
         },
         {
           "title": "My CSV opens as one column",
@@ -136,24 +136,24 @@
         },
         {
           "title": "A field changed when I changed the seed",
-          "body": "Expected: the seed controls the whole card. Keep `harbour-14` written beside the table, or paste it back to restore the checked output. If you only wanted to change one field, lock the others and re-roll the rest instead of changing the seed."
+          "body": "A new seed can change the name and interests while leaving the occupation alone. In our test both green-a-37 and green-a-38 gave a tile setter. Save the original profile before making variations and change individual details in a separate copy."
         }
       ]
     },
     {
       "id": "verify-it-yourself",
       "title": "Verify the table yourself",
-      "body": "The quickest way to trust the comparison is to reproduce the table. [Open the generator with seed harbour-14](/#tool) at the top of the home page, generate the card, and check each row against the live output — name, age band, occupation, three interests, bio, seed, example.com email and ID, and the illustrated avatar. Then export JSON and CSV and compare those files with the same table. If the card and exports agree, you have seen the difference between a character-profile generator and a fake face generator for yourself."
+      "body": "Finish your random person generator vs fake face generator test with the actual layout. Place the portrait at its final size. Paste in a job title and a biography. Check whether the image crops cleanly, whether the text wraps legibly and whether a teammate can match the files again without asking you which picture belongs to which name.\n\n[Open the generator](/#tool), type harbour-14 and compare the record with the table above. The link at the bottom also opens the form. You will need to enter the seed there. If you can hand someone the CSV and JSON and they can reconstruct the card, the profile package has done its job. If a portrait alone fills every space your layout requires, you have a simpler handoff."
     }
   ],
   "faq": [
     {
       "question": "Are the faces real people?",
-      "answer": "No. The avatar is an illustration generated in code, not a photograph or a composite. There is nobody behind the card, so there is no person to credit, clear or avoid."
+      "answer": "The avatars are drawings based on the generated profile. The example names and biographies are fictional. Label them as examples when presenting a mockup."
     },
     {
       "question": "Does the same seed always return the same card?",
-      "answer": "Yes, when the seed and the locked-field state are the same. A field you locked earlier stays pinned, so unlock all if you want the full card rebuilt from the seed."
+      "answer": "The same seed and position in the batch gave the same profile in our tests. Keep the exact seed, count and original export for reference."
     },
     {
       "question": "Can this tool produce photo-realistic faces?",
@@ -161,11 +161,11 @@
     },
     {
       "question": "What exactly is inside the CSV/JSON export?",
-      "answer": "The CSV has a header row and one row per generated card. Pick CSV when a spreadsheet will open the file and JSON when a script will read it. Both hold the fictional profile and synthetic contact fields shown on the card; the avatar is a separate PNG download."
+      "answer": "CSV gives eight columns, including interests joined with semicolons. JSON keeps the interests in a list and includes an avatar_svg drawing for each record. The separate PNG download gives one portrait."
     },
     {
       "question": "Do fake face generators also give names and bios?",
-      "answer": "They output faces, not character profiles, so names and bios are not part of that deliverable. That is the fake face gap: you would add the profile separately or use this tool when the profile is the point."
+      "answer": "It depends on the product. Check the actual download. If you receive only a picture, you will need to supply the name and bio separately."
     }
   ]
 }

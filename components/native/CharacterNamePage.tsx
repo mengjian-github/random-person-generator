@@ -32,19 +32,6 @@ function Table({ table }: { table: SectionTable }) {
   );
 }
 
-type FaqQA = { question: string; answer: string };
-
-function faqItems(content: PageContent): FaqQA[] {
-  const graph = ((content.schema as { "@graph"?: unknown[] })?.["@graph"] ?? []) as unknown[];
-  const faq = graph.find((node) => (node as { "@type"?: string })["@type"] === "FAQPage") as
-    | { mainEntity?: { name?: string; acceptedAnswer?: { text?: string } }[] }
-    | undefined;
-  return (faq?.mainEntity ?? []).map((q) => ({
-    question: q.name ?? "",
-    answer: q.acceptedAnswer?.text ?? "",
-  }));
-}
-
 function Body({ text }: { text: string }) {
   // Approved copy carries markdown-style links and paragraph breaks; render
   // [label](href) as anchors and split on blank lines into paragraphs.
@@ -62,7 +49,8 @@ function Body({ text }: { text: string }) {
 
 export default function CharacterNamePage({ content }: { content: PageContent }) {
   const sections = content.sections.filter((s): s is Extract<Section, { title: string }> => "title" in s);
-  const faq = faqItems(content);
+  // Use the same entries as PageRenderer uses for FAQ structured data.
+  const faq = content.faq ?? [];
 
   return (
     <>

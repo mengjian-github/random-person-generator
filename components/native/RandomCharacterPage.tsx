@@ -6,19 +6,6 @@ import ProfileExample from "./ProfileExample";
 
 type Section = PageContent["sections"][number];
 type TitledSection = Extract<Section, { title: string }>;
-type FaqQA = { question: string; answer: string };
-
-function faqItems(content: PageContent): FaqQA[] {
-  const graph = ((content.schema as { "@graph"?: unknown[] })?.["@graph"] ?? []) as unknown[];
-  const faq = graph.find((node) => (node as { "@type"?: string })["@type"] === "FAQPage") as
-    | { mainEntity?: { name?: string; acceptedAnswer?: { text?: string } }[] }
-    | undefined;
-  return (faq?.mainEntity ?? []).map((q) => ({
-    question: q.name ?? "",
-    answer: q.acceptedAnswer?.text ?? "",
-  }));
-}
-
 function Body({ text }: { text: string }) {
   const paragraphs = String(text ?? "")
     .split(/\n\n+/)
@@ -97,7 +84,8 @@ export default function RandomCharacterPage({ content }: { content: PageContent 
   const strings = uiStringsFor("en");
   const sections = content.sections.filter((s): s is TitledSection => "title" in s);
   const byId = Object.fromEntries(sections.map((s) => [s.id, s])) as Record<string, TitledSection>;
-  const faq = faqItems(content);
+  // Use the same entries as PageRenderer uses for FAQ structured data.
+  const faq = content.faq ?? [];
   const heroHint = (content as PageContent & { heroHint?: string }).heroHint;
   let altIndex = 0;
 
