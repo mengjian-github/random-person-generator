@@ -88,10 +88,8 @@ function Line({ text }: { text: string }) {
     <>
       {parts.map((part, pi) => {
         const match = part.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
-        // A checkout link is a purchase entry point only when the backend
-        // reports that plan's checkout can complete: the client component asks
-        // GET /api/pay/plan and renders the buy link (with the platform's
-        // checkout hook) only when ready, else a non-link "Coming soon" badge.
+        // A checkout link is a real buy button straight to that plan's
+        // checkout endpoint; every plan renders one (see PlanCheckoutLink).
         const checkout = match?.[2].match(/^\/api\/pay\/checkout\?plan=([a-z0-9-]+)$/);
         return match ? (
           checkout ? (
@@ -142,7 +140,7 @@ export default function PricingPage() {
                 <div className="rp-shell">
                   <h2>{section.title}</h2>
                   <Body text={section.body} />
-                  <ul className="rp-grid-cards rp-plan-grid">
+                  <ul className="rp-grid-cards rp-plan-grid" data-shipsite-paywall="" data-shipsite-moment="page" data-shipsite-variant="page">
                     {cards.map((item) => (
                       <li key={item.title} className="rp-tile rp-plan-card">
                         <h3>{item.title}</h3>

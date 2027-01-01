@@ -97,7 +97,7 @@ async function planRoute(env) {
   // Each tier reports whether its checkout can actually complete right now:
   // a purchasable plan whose price is resolved in this environment (configured
   // env price id or the payment platform's tagged price). The pricing page
-  // renders a buy link only when this is true and a "Coming soon" badge else.
+  // renders the plan's buy link straight to checkout for every plan.
   for (const [tierId, entry] of Object.entries(catalog)) {
     const purchasable = Object.prototype.hasOwnProperty.call(CHECKOUT_PLANS, tierId);
     let priceId = purchasable ? configuredPriceId(env, tierId) : null;

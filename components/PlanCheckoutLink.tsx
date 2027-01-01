@@ -2,46 +2,49 @@
 
 import { useEffect, useState } from "react";
 
+import { track } from "@/lib/shipsite-events";
+
 type PlanTier = { tier?: string; checkoutReady?: boolean };
 type PlanBody = { sales?: { publicSalesAllowed?: boolean }; tiers?: PlanTier[] };
 
 /**
- * The buy control on a pricing card. The backend decides whether a plan's
- * checkout can actually complete: GET /api/pay/plan reports checkoutReady per
- * tier from the prices available in this environment. Until it can, the card
- * shows a non-link "Coming soon" badge instead of a link whose target would
- * answer a raw error. The control keeps data-shipsite-checkout either way.
+ * The buy control on a pricing card. Every card gets a real checkout link for
+ * its plan; the selling funnel's click handler verifies /api/pay/status before
+ * it navigates and keeps the visitor here with a plain notice when purchases
+ * are temporarily unavailable, so an unconfigured environment never reaches a
+ * raw error. The press marks the control busy and fires the funnel's clicked
+ * buy and checkout-opened events.
  */
 export function PlanCheckoutLink({ plan, label }: { plan: string; label: string }) {
-  const [ready, setReady] = useState(false);
-  useEffect(() => {
-    let cancelled = false;
-    fetch("/api/pay/plan", { headers: { accept: "application/json" }, cache: "no-store" })
-      .then((response) => (response.ok ? response.json() : null))
-      .then((body: PlanBody | null) => {
-        if (cancelled) return;
-        const tier = Array.isArray(body?.tiers) ? body.tiers.find((entry) => entry?.tier === plan) : undefined;
-        setReady(body?.sales?.publicSalesAllowed !== false && tier?.checkoutReady === true);
-      })
-      .catch(() => {
-        if (!cancelled) setReady(false);
-      });
-    return () => {
-      cancelled = true;
+  const pressed = (event: React.MouseEvent<HTMLAnchorElement>) => {
+    const link = event.currentTarget;
+    link.setAttribute("aria-busy", "true");
+    let opened = false;
+    const confirm = () => {
+      if (opened) return;
+      opened = true;
+      window.removeEventListener("pagehide", confirm);
+      // The browser is leaving for the provider's checkout page: the
+      // checkout-creation confirmation, anonymous, no input text.
+      track("checkout_started", { plan_id: plan, moment: "page" }, { kit: true });
     };
-  }, [plan]);
+    window.addEventListener("pagehide", confirm);
+    // A click that never navigates (blocked checkout, changed mind) must not
+    // arm a later, unrelated pagehide.
+    window.setTimeout(() => window.removeEventListener("pagehide", confirm), 60000);
+  };
 
-  if (ready) {
-    return (
-      <a href={`/api/pay/checkout?plan=${plan}`} data-shipsite-checkout="true" data-product={plan}>
-        {label}
-      </a>
-    );
-  }
   return (
-    <span className="rp-checkout-pending" data-shipsite-checkout="true" data-product={plan} aria-disabled="true">
-      {label} <span className="rp-checkout-badge">Coming soon</span>
-    </span>
+    <a
+      href={`/api/pay/checkout?plan=${plan}`}
+      data-shipsite-checkout="true"
+      data-shipsite-cta="true"
+      data-shipsite-moment="page"
+      data-product={plan}
+      onClick={pressed}
+    >
+      {label}
+    </a>
   );
 }
 
