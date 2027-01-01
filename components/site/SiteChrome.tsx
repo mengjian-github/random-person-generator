@@ -57,13 +57,17 @@ export function SiteHeader({
 export function SiteFooter({ config = siteConfig }: { config?: SiteConfig }) {
   const footerGroups = config.footerGroups ?? [];
   const note = config.footerNote ?? null;
+  const pathname = usePathname() || "/";
+  const here = pathname.length > 1 && pathname.endsWith("/") ? pathname.slice(0, -1) : pathname;
+  const route = (config.routes ?? []).find((r) => (r.path === "/" ? "/" : r.path.replace(/\/$/, "")) === (here === "/" ? "/" : here));
+  const lastModified = route?.lastModified;
   return (
     <footer className="site-footer">
       <SiteEvents />
       <div className="site-footer-inner">
         <div className="site-footer-brand">
           {config.brandLogo ? (
-            <img src={config.brandLogo} alt="" width={26} height={26} className="site-brand-mark" />
+            <img src={config.brandLogo} alt="Random Person Generator" width={26} height={26} className="site-brand-mark" />
           ) : null}
           <p className="site-footer-name">Random Person Generator</p>
           {note ? <p className="site-footer-note">{note}</p> : null}
@@ -87,6 +91,14 @@ export function SiteFooter({ config = siteConfig }: { config?: SiteConfig }) {
       </div>
       <p className="site-footer-smallprint">
         © {new Date().getFullYear()} Random Person Generator. Every person on this site is fictional.
+        {lastModified ? (
+          <>
+            {" "}
+            <span className="site-footer-updated">
+              Last updated: <time dateTime={lastModified}>{lastModified}</time>
+            </span>
+          </>
+        ) : null}
       </p>
     </footer>
   );

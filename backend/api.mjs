@@ -160,12 +160,7 @@ function authReady(env) {
 // missing, so this endpoint never 4xx/5xxs a browser (it reports ready:false).
 async function authConfig(env) {
   const ready = authReady(env);
-  return json({
-    sign_in_ready: ready,
-    provider: "google",
-    required: true,
-    ready,
-  }, 200);
+  return json({ sign_in_ready: ready }, 200);
 }
 
 async function authStart(request, env) {
@@ -176,8 +171,8 @@ async function authStart(request, env) {
     // 409. Never a 4xx/5xx page for a browser.
     const wantsPage = (request.headers.get("accept") ?? "").includes("text/html");
     if (wantsPage) {
-      const origin = siteUrl(env, request);
-      return new Response(null, { status: 302, headers: { location: `${origin}/?sign_in=google_auth_not_configured` } });
+      const fixed = new URL("/?sign_in=google_auth_not_configured", request.url).toString();
+      return new Response(null, { status: 302, headers: { location: fixed } });
     }
     return json({ ok: false, error: "google_auth_not_configured", message: "Google sign-in is not configured yet." }, 409);
   }
@@ -205,8 +200,8 @@ async function authCallback(request, env) {
   const code = url.searchParams.get("code");
   const st = url.searchParams.get("state");
   if (!authReady(env)) {
-    const origin = siteUrl(env, request);
-    return new Response(null, { status: 302, headers: { location: `${origin}/?sign_in=google_auth_not_configured` } });
+    const fixed = new URL("/?sign_in=google_auth_not_configured", request.url).toString();
+    return new Response(null, { status: 302, headers: { location: fixed } });
   }
   if (!code || !st || st !== readCookie(request, `${SESSION_COOKIE}_oauth_state`)) {
     return json({ ok: false, error: "invalid_state", message: "The sign-in attempt could not be verified. Please try again." }, 400);

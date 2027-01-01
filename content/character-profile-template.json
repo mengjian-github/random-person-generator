@@ -2,7 +2,7 @@
   "title": "Character Profile Template — Fillable, With a Filled Example",
   "description": "A fillable character profile template for fiction writers: every field explained, a blank sheet to copy, and a worked example reproduced from the generator.",
   "h1": "Character Profile Template: Fillable Sheet With a Worked Example",
-  "heroText": "A character profile template gives you the fields a fictional character needs in one place: name, age band, occupation, three interests, a short bio, an example.com email, an ID, a seed and an illustrated avatar. Below is the blank sheet to copy, then the harbour-14 card filled in at count 1 so you can see every line in use. The sheet is fillable in the plain-text sense: select it, paste it into your document and type over the blanks. To reproduce the worked example, open the generator and type harbour-14 into its Seed field.",
+  "heroText": "A character profile template gives you the fields a fictional character needs in one place: name, age band, occupation, three interests, a short bio, an example.com email, an ID, a seed and an illustrated avatar. Below is the blank character profile template to copy, then the harbour-14 card filled in at count 1 so you can see every line in use. The sheet is fillable in the plain-text sense: select it, paste it into your document and type over the blanks. To reproduce the worked example, open the generator and type harbour-14 into its Seed field.",
   "ctas": [
     {
       "label": "Open the generator and type harbour-14",
@@ -14,7 +14,7 @@
     {
       "id": "fields-and-purpose",
       "title": "What a character profile template holds",
-      "body": "A character profile template works when every line has a job. The sheet below follows the order this site's generator returns, so you can compare a hand-filled profile with a generated card row by row. Read each field as a prompt: if the answer does not help the story, the mockup or the test data, leave it blank.",
+      "body": "A character profile template works when every line has a job. The sheet below follows the order this site's generator returns, so you can compare a hand-filled profile with a generated card row by row. Read each field on the character profile template as a prompt: if the answer does not help the story, the mockup or the test data, leave it blank.",
       "items": [
         {
           "title": "Name",
@@ -30,11 +30,11 @@
         },
         {
           "title": "Three interests",
-          "body": "Outside pursuits that show how unpaid time is spent and what the character notices. Three is enough to suggest texture without turning the sheet into a hobby list."
+          "body": "Outside pursuits that show how unpaid time is spent and what the character notices. Three is enough to suggest texture without turning the character profile template into a hobby list."
         },
         {
           "title": "Short bio",
-          "body": "One sentence that connects work and interests so the card reads as a person, not a list. It is a starting line for your own prose, not a plot summary."
+          "body": "One sentence that connects work and interests so the card reads as a person, not a list. It is a starting line for your own prose on a character profile template, not a plot summary."
         },
         {
           "title": "Example.com email",
@@ -50,25 +50,25 @@
         },
         {
           "title": "Illustrated avatar",
-          "body": "A code-drawn portrait that belongs to the same card and travels with it in exports. It is an illustration for a fictional profile, not a photograph of a real person."
+          "body": "A code-drawn portrait that belongs to the same card and travels with it in exports. The avatar in a character profile template is an illustration for a fictional profile, not a photograph of a real person."
         }
       ]
     },
     {
       "id": "blank-template",
       "title": "The blank fillable character profile template",
-      "body": "The block below is the blank fillable character profile template as plain selectable text. Copy the character sheet template into your own document and type over the underscores. It is fillable in that sense only: this page does not provide an interactive form or a PDF, and the blanks are there to make missing lines visible before you start. Leave a line empty rather than inventing a placeholder that looks like data.",
+      "body": "The block below is the blank fillable character profile template as plain selectable text. Copy the character profile template into your own document and type over the dotted lines. It is fillable in that sense only: this page does not provide an interactive form or a PDF, and the blanks are there to make missing lines visible before you start. Leave a line empty rather than inventing a placeholder that looks like data.",
       "items": [
         {
           "title": "Blank sheet to copy",
-          "body": "Name: ____________________\nAge band: ________________\nOccupation: ______________\nInterests: _______________, _______________, _______________\nShort bio: ________________________________________________\nEmail: ___________________@example.com\nID: ______________________\nSeed: ____________________\nAvatar: [illustrated avatar attached]"
+          "body": "Name: …………………………\nAge band: ……………………\nOccupation: …………………\nInterests: …………………, …………………, …………………\nShort bio: ………………………………………………………………\nEmail: ………………………@example.com\nID: ……………………………\nSeed: …………………………\nAvatar: [illustrated avatar attached]"
         }
       ]
     },
     {
       "id": "worked-example",
-      "title": "Worked example: harbour-14 filled into the same template",
-      "body": "The next block fills the same character profile template with the live generator's card for seed harbour-14 at count 1. These lines are the returned card, not a paraphrase, and at count 1 the card is position one of one. Use the field notes after the card to see where each value comes from and how to check a regenerated copy.",
+      "title": "Worked example: harbour-14 filled into the character profile template",
+      "body": "The next block fills the same character profile template with the live generator's card for seed harbour-14 at count 1. These lines are the returned card, not a paraphrase, and at count 1 the card is position one of one. Use the field notes after the card to see where each value in the character profile template comes from and how to check a regenerated copy.",
       "items": [
         {
           "title": "Filled card: harbour-14 at count 1",
@@ -79,7 +79,7 @@
     {
       "id": "field-notes",
       "title": "Where each value comes from, and how to check it",
-      "body": "Use this character profile template as a checklist, not only a writing sheet. On screen, the seed and ID sit under the biography; in exports, they travel with the record. Each note below names where a value comes from and the quickest check for a mismatch. The notes follow the card's order, with one practical batch note at the end.",
+      "body": "Use this character profile template as a checklist, not only a writing sheet. On screen, the seed and ID sit under the biography; in exports, they travel with the record. Each note below names where a value in the character profile template comes from and the quickest check for a mismatch. The notes follow the card's order, with one practical batch note at the end.",
       "items": [
         {
           "title": "Name",
@@ -115,7 +115,7 @@
         },
         {
           "title": "Illustrated avatar",
-          "body": "Source: the portrait drawn for the same card. Check: open the JSON and look for avatar_svg; the portrait is stored with the record rather than in a separate file name you choose later. The image is an illustration made for the card, not a photo asset to clear."
+          "body": "Source: the portrait drawn for the same card. Check: open the JSON and look for avatar_svg; the portrait is stored with the record rather than in a separate file name you choose later. The image stored with a character profile template is an illustration made for the card, not a photo asset to clear."
         },
         {
           "title": "Batch count and position",
@@ -126,7 +126,7 @@
     {
       "id": "writer-fields",
       "title": "Filling the three fields the generator does not supply",
-      "body": "The generator returns the card lines above, but it does not supply a motivation, a secret or a next decision. Those three belong to the writer, and they are where a character profile template starts turning a record into a story. The lines below continue the Delia Quinn sheet; they are the writer's own addition, not generator output, and they are not reproduced on the card. Use them as a model for your own three lines: one want, one thing withheld, one choice waiting.",
+      "body": "The generator returns the card lines above, but it does not supply a motivation, a secret or a next decision. Those three belong to the writer, and they are where a character profile template starts turning a record into a story. The lines below continue the Delia Quinn sheet; they are the writer's own addition, not generator output, and they are not reproduced on the card. Use them as a model for your own three lines in a character profile template: one want, one thing withheld, one choice waiting.",
       "items": [
         {
           "title": "Writer's addition to the Delia Quinn sheet",
@@ -134,18 +134,18 @@
         },
         {
           "title": "How to shape your own three lines",
-          "body": "Give the motivation a deadline so it can drive a scene. Make the secret something the character could lose by telling, not a fact the reader already knows. Put the next decision at the edge of the next scene or session, with two options the character could defend. Add these lines below the bio in your own copy; keep the generator's original card separate if you need it for comparison."
+          "body": "Give the motivation a deadline so it can drive a scene. Make the secret something the character could lose by telling, not a fact the reader already knows. Put the next decision at the edge of the next scene or session, with two options the character could defend. Add these lines below the bio in your own copy of the character profile template; keep the generator's original card separate if you need it for comparison."
         },
         {
           "title": "Prompts to copy into your document",
-          "body": "Motivation: ____________________\nSecret: ____________________\nNext decision: ____________________"
+          "body": "Motivation: …………………………\nSecret: …………………………\nNext decision: …………………………"
         }
       ]
     },
     {
       "id": "troubleshooting",
       "title": "Troubleshooting a regenerated card that does not match",
-      "body": "If a regenerated card does not match the one you saved, the most common cause is a tiny difference in the seed or a batch position you did not intend. Check the sheet in this order before you edit anything. The goal is to reproduce the same record, not to rebuild it by hand.",
+      "body": "If a card produced from this character profile template does not match the one you saved, the most common cause is a tiny difference in the seed or a batch position you did not intend. Check the sheet in this order before you edit anything. The goal is to reproduce the same record from the character profile template, not to rebuild it by hand.",
       "items": [
         {
           "title": "Trim leading and trailing spaces",
@@ -153,7 +153,7 @@
         },
         {
           "title": "Keep capitalisation, digits and hyphens",
-          "body": "Leave the seed exactly as it was written: capitals, lowercase letters, digits and hyphens all count. In a test on this site, changing the first letter of harbour-14 to an uppercase H returned Sofia Nwosu instead of Delia Quinn. If your card changes after a retype, compare the seed character by character before changing any other setting."
+          "body": "Leave the seed exactly as it was written: capitals, lowercase letters, digits and hyphens all count. In a test on this site, changing the first letter of harbour-14 to an uppercase H returned Sofia Nwosu instead of Delia Quinn. If your card changes after a retype, compare the seed character by character before changing any other setting. The seed line on the character profile template has to match the original exactly."
         },
         {
           "title": "Confirm the count and the position",
@@ -168,7 +168,7 @@
     {
       "id": "next-steps",
       "title": "Next steps",
-      "body": "When the sheet is full, move from template to working character. The full fictional character profiles at [the random character generator](/random-character-generator/) give you a generated card with its illustrated avatar, seed and ID to compare against your draft. The [home tool](/) is where you reproduce the harbour-14 example or start a different card. If you need a batch of names for a crowd scene, use [batch names](/character-name-generator/); if your project needs social handles rather than people, try [handles](/random-username-generator/). For a side-by-side look at what this kind of card does and does not replace, read [the comparison](/compare/)."
+      "body": "When the character profile template is full, move from sheet to working character. The full fictional character profiles at [the random character generator](/random-character-generator/) give you a generated card with its illustrated avatar, seed and ID to compare against your draft. The [home tool](/) is where you reproduce the harbour-14 example or start a different card. If you need a batch of names for a crowd scene, use [batch names](/character-name-generator/); if your project needs social handles rather than people, try [handles](/random-username-generator/). For a side-by-side look at what a character profile template does and does not replace, read [the comparison](/compare/)."
     }
   ],
   "faq": [

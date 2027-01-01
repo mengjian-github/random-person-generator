@@ -1,6 +1,6 @@
 {
   "title": "Random Person Generator — Free Profile Cards With Original Avatars",
-  "description": "A random person generator with picture: name, age, job, interests, bio and an original illustrated avatar, reproducible by seed, free in your browser.",
+  "description": "Generate a free random person: name, age, job, interests, a short bio and an original avatar, ready to copy or export. Runs in your browser, no sign-up.",
   "h1": "Random Person Generator",
   "heroHint": "Press the button or type a seed — every card comes with an illustrated picture.",
   "heroText": "Build a fictional profile with the random person generator. Type a seed to repeat the same card later. Use JSON to keep the illustration with the profile, CSV to open the details in a spreadsheet or Avatar PNG for a single portrait. With two people selected, the PNG shows the first card.",
