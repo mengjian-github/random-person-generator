@@ -1418,3 +1418,7 @@ li {
 
 .rp-name-page [data-tool="username-generator"] .rp-card .rp-exports { margin-block-start:1rem; }
 
+
+.rp-closing .rp-cta-link:focus-visible {
+  outline-color: currentColor;
+}
