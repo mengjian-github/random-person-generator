@@ -1418,3 +1418,25 @@ li {
 
 .rp-name-page [data-tool="username-generator"] .rp-card .rp-exports { margin-block-start:1rem; }
 
+
+.rp-closing .rp-cta-link:focus-visible {
+  outline-color: currentColor;
+}
+
+/* Keep batch actions within reach before a tall stack of profiles. */
+@media (max-width: 860px) {
+  [data-tool="profile-card-generator"] .rp-tool-cards:has(> .rp-card + .rp-card) + .rp-tool-controls {
+    order: -1;
+  }
+  [data-tool="profile-card-generator"] .rp-exports {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 4px 8px;
+  }
+  [data-tool="profile-card-generator"] .rp-exports > span[aria-hidden="true"] {
+    display: none;
+  }
+  [data-tool="profile-card-generator"] .rp-export-btn {
+    min-height: 44px;
+  }
+}

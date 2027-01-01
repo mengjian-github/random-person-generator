@@ -179,6 +179,15 @@ function sanitizeProse(value: string): string {
     .trim();
 }
 
+// A profile card has one labelled field per line. Preserve the separator after a full sentence.
+function sanitizeItemBody(value: string): string {
+  const lines = typeof value === "string" ? value.split(/\r?\n/) : [];
+  if (lines.length >= 3 && lines.every((line) => /^[A-Za-z][A-Za-z -]{0,31}:[ \t]+\S/.test(line))) {
+    return lines.map(sanitizeProse).filter(Boolean).join("\n");
+  }
+  return sanitizeProse(value);
+}
+
 export function sanitizePageContent(page: PageContent): PageContent {
   return {
     ...page,
@@ -194,7 +203,7 @@ export function sanitizePageContent(page: PageContent): PageContent {
       ...section,
       title: sanitizeHeading(section.title) || "Overview",
       body: sanitizeProse(section.body),
-      items: section.items?.map((item) => ({ ...item, title: sanitizeHeading(item.title), body: sanitizeProse(item.body) })),
+      items: section.items?.map((item) => ({ ...item, title: sanitizeHeading(item.title), body: sanitizeItemBody(item.body) })),
       steps: section.steps?.map((step) => ({ ...step, title: sanitizeHeading(step.title), body: sanitizeProse(step.body) })),
       table: section.table
         ? { ...section.table, caption: section.table.caption ? sanitizeHeading(section.table.caption) : section.table.caption }
