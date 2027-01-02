@@ -10,6 +10,7 @@ import CharacterNamePage from "./CharacterNamePage";
 import ComparePage from "./ComparePage";
 import CharacterProfilePage from "./CharacterProfilePage";
 import RandomUsernamePage from "./RandomUsernamePage";
+import FakePersonPage from "./FakePersonPage";
 import ContactPage from "./ContactPage";
 import CookiesPage from "./CookiesPage";
 import PricingPage from "./PricingPage";
@@ -34,6 +35,7 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/compare/": ComparePage,
   "/character-profile-template/": CharacterProfilePage,
   "/random-username-generator/": RandomUsernamePage,
+  "/fake-person-generator/": FakePersonPage,
   "/contact/": ContactPage,
   "/cookies/": CookiesPage,
   "/pricing/": PricingPage,
